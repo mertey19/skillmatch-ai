@@ -65,7 +65,7 @@ class Settings(BaseSettings):
 
     # ---------------------------------------------------------------- app
     app_env: Literal["development", "test", "production"] = "development"
-    app_name: str = "CV Job Matcher"
+    app_name: str = "SkillMatch AI"
     app_version: str = "1.0.0"
     api_v1_prefix: str = "/api/v1"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"

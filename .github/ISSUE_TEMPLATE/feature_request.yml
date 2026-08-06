@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest a capability or an improvement
+title: '[Feature] '
+labels: ['enhancement', 'needs-triage']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can a user not do today, and why does that matter?
+      placeholder: >
+        Non-Turkish speakers cannot use the interface, so the project is
+        effectively unusable outside Turkey despite the engine being bilingual.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should change? Be concrete about the user-visible behaviour.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend / UI
+        - Backend / API
+        - NLP and extraction
+        - Matching and scoring
+        - Recommendations
+        - Reports (JSON / PDF)
+        - Privacy and security
+        - Evaluation and datasets
+        - DevOps / CI
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      description: >
+        These three rules are why the project exists rather than being another
+        keyword counter. Confirm the proposal respects them.
+      options:
+        - label: It does not require fabricating or hard-coding any score or metric
+          required: true
+        - label: It does not silently degrade result quality without telling the user
+          required: true
+        - label: It does not require storing user documents or scoring personal attributes
+          required: true

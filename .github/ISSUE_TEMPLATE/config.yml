@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mertey19/skillmatch-ai/security/advisories/new
+    about: Report privately. Please do not open a public issue for a security problem.
+  - name: Question or idea
+    url: https://github.com/mertey19/skillmatch-ai/discussions
+    about: Ask about scoring, the NLP approach or deployment.
+  - name: Contributing guide
+    url: https://github.com/mertey19/skillmatch-ai/blob/main/CONTRIBUTING.md
+    about: Development setup, coding standards and the checks a PR must pass.

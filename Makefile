@@ -1,4 +1,4 @@
-# CV Job Matcher — developer entry points.
+# SkillMatch AI — developer entry points.
 # Every target below is expected to actually run; nothing here is decorative.
 
 SHELL := /bin/sh

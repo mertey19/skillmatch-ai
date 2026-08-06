@@ -27,7 +27,7 @@ logger = get_logger(__name__)
 
 #: Subdirectory created inside the temp root so a sweep can never touch
 #: unrelated files belonging to other processes.
-TEMP_SUBDIRECTORY = "cv-job-matcher"
+TEMP_SUBDIRECTORY = "skillmatch-ai"
 #: Owner-only permissions for the directory and the files inside it.
 DIRECTORY_MODE = 0o700
 FILE_MODE = 0o600

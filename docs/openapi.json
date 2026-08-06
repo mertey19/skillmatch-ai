@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "CV Job Matcher",
+    "title": "SkillMatch AI",
     "summary": "Açıklanabilir CV / iş ilanı uyum motoru.",
     "description": "CV ile iş ilanı arasındaki teknik uyumu **açıklanabilir** biçimde ölçen API. Her skor bir alt skor kırılımına, her alt skor kanıta ve bir güven değerine bağlıdır.\n\nBu bir işe alım karar aracı değildir: cinsiyet, yaş, uyruk, medeni durum gibi kişisel özellikler maskelenir ve hiçbir skora girmez. Yüklenen belgeler kalıcı olarak saklanmaz; sonuçlar yalnızca yapılandırılan TTL boyunca bellekte tutulur ve `DELETE /analyses/{analysis_id}` ile hemen silinebilir.\n\nBaşarısız her istek aynı zarfı döner: `{\"error\": {\"code\", \"message\", \"details\", \"request_id\"}}`.",
     "version": "1.0.0"

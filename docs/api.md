@@ -54,7 +54,7 @@ Traceback hiçbir zaman istemciye gönderilmez.
 Süreç ayakta mı. Model yüklenmemiş olsa bile `200` döner.
 
 ```json
-{ "status": "ok", "app_name": "CV Job Matcher", "version": "1.0.0", "environment": "production" }
+{ "status": "ok", "app_name": "SkillMatch AI", "version": "1.0.0", "environment": "production" }
 ```
 
 ### `GET /api/v1/readiness`

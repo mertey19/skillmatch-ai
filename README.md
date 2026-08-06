@@ -1,58 +1,62 @@
-# CV Job Matcher — Açıklanabilir CV / İş İlanı Uyum Analizi
+English | [Türkçe](README.tr.md)
 
-> Bir CV ile bir iş ilanını karşılaştırır; **neden** o puanı aldığını açıklayan
-> yedi alt skor, eşleşen/eksik yetkinlik dökümü ve uygulanabilir CV geliştirme
-> önerileri üretir. Anahtar kelime saymaz, tek bir kosinüs benzerliği göstermez.
+# SkillMatch AI
+
+> Explainable, multilingual and privacy-first CV–job matching platform.
+> It compares a CV against a job posting and explains **why** it produced that
+> score: seven weighted sub-scores, matched vs. missing skills with evidence,
+> and actionable CV improvement suggestions. No keyword counting, no single
+> opaque cosine similarity.
 
 <p align="left">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white">
+  <img alt="Node" src="https://img.shields.io/badge/Node-20%2B-5FA04E?logo=nodedotjs&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7%20strict-3178C6?logo=typescript&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
 ---
 
-## Problem
+## The problem
 
-İş arayanlar bir ilana başvururken CV'lerinin o ilana ne kadar uyduğunu
-göremez. Piyasadaki çoğu "ATS uyum" aracı ya bir anahtar kelime sayacıdır ya da
-tek bir yapay zekâ puanı verip nedenini açıklamaz. İkisi de aynı iki sorunu
-üretir: **hangi becerinin eksik olduğu belli değildir** ve **puanın nereden
-geldiği doğrulanamaz**.
+Job seekers cannot see how well their CV fits a posting before they apply.
+Most "ATS compatibility" tools are either keyword counters or black boxes that
+hand you a single AI score with no justification. Both leave the same two
+questions unanswered: **which skill is actually missing**, and **where does
+that number come from**.
 
-Bu proje şu soruya cevap verir: *"CV'm bu ilana neden %72 uyuyor, %100
-uymuyor?"*
+SkillMatch AI answers: *"why is my CV a 72% fit for this role, and not 100%?"*
 
-## Bu proje ne yapar
+## What it does
 
-- CV'yi (PDF/DOCX) ve iş ilanını (metin, PDF, DOCX, TXT) ayrıştırır.
-- Türkçe ve İngilizce belgeleri, **karışık dil çiftleri dahil** destekler
-  (Türkçe CV ↔ İngilizce ilan).
-- 199 kanonik beceriden oluşan bir taksonomi ve alias sözlüğü ile yetkinlik
-  çıkarır (`Postgres → PostgreSQL`, `K8s → Kubernetes`, `makine öğrenmesi →
+- Parses a CV (PDF/DOCX) and a job posting (text, PDF, DOCX, TXT).
+- Supports Turkish and English documents, **including cross-language pairs**
+  (Turkish CV ↔ English posting).
+- Extracts skills through a 199-entry canonical taxonomy with aliases
+  (`Postgres → PostgreSQL`, `K8s → Kubernetes`, `makine öğrenmesi →
   Machine Learning`).
-- Zorunlu ve tercih edilen beceri beklentilerini ilan metninden ayırır.
-- Deneyim sürelerini örtüşen dönemleri tek kez sayarak hesaplar; stajı ayrı
-  tutar.
-- Eğitim uyumunu **yalnızca ilan gereksinimi** üzerinden değerlendirir
-  (üniversite adı/prestij kullanılmaz).
-- Yedi ayrı alt skoru ağırlıklandırarak 0–100 arası bir genel puan üretir.
-- Her alt skoru, kanıtlarıyla birlikte açıklar.
-- Yalan bilgi eklemeyi asla önermeyen CV geliştirme önerileri üretir.
-- Sonucu JSON ve PDF olarak dışa aktarır.
-- Kullanıcı belgelerini **kalıcı olarak saklamaz**.
+- Separates *required* from *preferred* expectations in the posting.
+- Computes total experience by merging overlapping date ranges once, keeping
+  internships separate.
+- Judges education **only against the posting's stated requirement** —
+  university name and prestige are never used.
+- Produces a 0–100 score from seven independently weighted sub-scores.
+- Explains every sub-score with the evidence behind it.
+- Generates CV suggestions that never tell you to claim a skill you lack.
+- Exports the result as JSON and PDF.
+- **Never stores your documents.**
 
-## Bu proje ne yapmaz
+## What it does not do
 
-- Bir adayı "uygun / uygun değil" olarak sınıflandırmaz; işe alım kararı aracı
-  değildir.
-- Taranmış (görüntü tabanlı) PDF'leri okumaz — OCR bu sürümde yoktur, ancak
-  tespit edilip kullanıcıya açıkça bildirilir.
-- İsim, yaş, cinsiyet, uyruk, fotoğraf gibi kişisel özellikleri puanlamaz.
-- Sahip olmadığınız bir beceriyi CV'nize eklemenizi önermez.
+- It does not classify a candidate as "suitable" or "unsuitable"; it is not a
+  hiring decision tool.
+- It does not read scanned (image-only) PDFs — there is no OCR in this version,
+  but scanned files are detected and reported clearly.
+- It does not score name, age, gender, nationality or photo.
+- It does not suggest adding a skill you do not have.
 
 ---
 
@@ -60,50 +64,47 @@ uymuyor?"*
 
 | | |
 |---|---|
-| ![Ana sayfa](docs/screenshots/01-home.png) | ![Yükleme ekranı](docs/screenshots/02-analysis-form.png) |
-| **Ana sayfa** — problem, özellikler ve tek tıkla demo | **Analiz ekranı** — CV yükleme + ilan metni/dosyası |
-| ![Sonuç](docs/screenshots/04-results.png) | ![Karşılaştırma](docs/screenshots/05-comparison.png) |
-| **Sonuç** — genel skor, yedi alt skor, radar ve bar grafikleri | **Detaylı karşılaştırma** — eşleşen / kısmi / eksik yetkinlikler |
-| ![Öneriler](docs/screenshots/06-recommendations.png) | ![Metodoloji](docs/screenshots/07-methodology.png) |
-| **CV önerileri** — önceliklendirilmiş, gerekçeli | **Metodoloji** — ağırlıklar, kalibrasyon, gerçek metrikler |
+| ![Home](docs/screenshots/01-home.png) | ![Upload](docs/screenshots/02-analysis-form.png) |
+| **Landing** — problem, features and one-click demos | **Analysis** — CV upload + posting text/file |
+| ![Results](docs/screenshots/04-results.png) | ![Comparison](docs/screenshots/05-comparison.png) |
+| **Results** — overall score, seven sub-scores, radar and bar charts | **Detailed comparison** — matched / partial / missing skills |
+| ![Recommendations](docs/screenshots/06-recommendations.png) | ![Methodology](docs/screenshots/07-methodology.png) |
+| **CV suggestions** — prioritised, each with a reason | **Methodology** — weights, calibration, real metrics |
 
-Ayrıca: [analiz ilerleme ekranı](docs/screenshots/03-progress.png),
-[mobil ana sayfa](docs/screenshots/08-mobile-home.png),
-[mobil sonuç ekranı](docs/screenshots/09-mobile-results.png).
+Also: [progress screen](docs/screenshots/03-progress.png),
+[mobile home](docs/screenshots/08-mobile-home.png),
+[mobile results](docs/screenshots/09-mobile-results.png).
 
-> Ekran görüntüleri, çalışan yığına karşı Playwright ile otomatik olarak
-> alınmıştır; hiçbiri mockup değildir. Aşağıdaki sayılar da bu depodaki üç
-> sentetik demo senaryosunun **gerçek** çalıştırma çıktısıdır.
+> Screenshots are captured automatically with Playwright against the running
+> stack — none of them are mockups. The numbers below are the **real** output of
+> the three synthetic demo scenarios bundled in this repository.
 
-Üç senaryo da kullanıcı yüklemesiyle **aynı boru hattından** geçer; hiçbir
-sonuç önceden hesaplanmış değildir.
-
-| Senaryo | Rol | Genel skor | Bant | Güven |
+| Scenario | Role | Score | Band | Confidence |
 |---|---|---|---|---|
-| `strong-python-backend` | Junior Python Backend Developer | **78.5** | Güçlü uyum | 0.94 |
-| `moderate-ml-engineer` | Machine Learning Engineer | **51.5** | Geliştirilebilir | 0.89 |
-| `weak-devops-frontend` | Senior DevOps Engineer | **15.6** | Düşük uyum | 0.80 |
+| `strong-python-backend` | Junior Python Backend Developer | **78.5** | Strong fit | 0.94 |
+| `moderate-ml-engineer` | Machine Learning Engineer | **51.5** | Improvable | 0.89 |
+| `weak-devops-frontend` | Senior DevOps Engineer | **15.6** | Low fit | 0.80 |
 
-Alt skor kırılımı (aynı çalıştırma, `sentence-transformers` backend'i):
+Sub-score breakdown from the same run (`sentence-transformers` backend):
 
-| Alt skor | strong | moderate | weak |
+| Sub-score | strong | moderate | weak |
 |---|---|---|---|
-| Semantik uyum | 71.5 | 50.5 | 28.6 |
-| Zorunlu yetkinlikler | 98.5 | 48.4 | 2.3 |
-| Tercih edilen yetkinlikler | 61.9 | 0.0 | 0.0 |
-| Deneyim | 100.0 | 98.4 | 34.4 |
-| Eğitim | 100.0 | 75.0 | 0.0 |
-| Anahtar kelime kapsamı | 32.1 | 48.1 | 3.6 |
-| Proje uygunluğu | 45.4 | 26.2 | 11.9 |
+| Semantic fit | 71.5 | 50.5 | 28.6 |
+| Required skills | 98.5 | 48.4 | 2.3 |
+| Preferred skills | 61.9 | 0.0 | 0.0 |
+| Experience | 100.0 | 98.4 | 34.4 |
+| Education | 100.0 | 75.0 | 0.0 |
+| Keyword coverage | 32.1 | 48.1 | 3.6 |
+| Project relevance | 45.4 | 26.2 | 11.9 |
 
-Aynı üç senaryo sözlüksel yedek backend ile (model indirilmeden) çalıştırıldığında
-sırasıyla **59.5 / 35.7 / 4.9** üretir. Sıralama korunur ama semantik bileşen
-çöker — bu yüzden yedek backend kullanıldığında sonuç `is_degraded` işaretiyle
-döner ve arayüzde uyarı gösterilir.
+The same three scenarios on the lexical fallback backend (no model download)
+produce **59.5 / 35.7 / 4.9**. The ordering holds but the semantic component
+collapses — which is exactly why a fallback run is returned with
+`is_degraded: true` and flagged in the UI.
 
 ---
 
-## Mimari
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -126,92 +127,91 @@ flowchart LR
     O --> PDF[PDF Report]
 ```
 
-Katman kuralı: `app/api/routes/*` içinde **hiçbir** NLP, ayrıştırma veya
-skorlama kodu bulunmaz; route'lar yalnızca `AnalysisService`'i çağırır. Domain
-katmanı FastAPI'yi import etmez, bu yüzden HTTP olmadan test edilebilir.
-Ayrıntı: [`docs/architecture.md`](docs/architecture.md).
+Layering rule: there is **no** NLP, parsing or scoring code inside
+`app/api/routes/*`; routes only call `AnalysisService`. The domain layer never
+imports FastAPI, so it is testable without HTTP. Details:
+[`docs/architecture.md`](docs/architecture.md).
 
-### Analiz aşamaları
+### Pipeline stages
 
 ```
 queued → extracting_text → parsing_documents → extracting_features
        → matching → generating_recommendations → generating_report → completed
 ```
 
-Arayüzdeki ilerleme çubuğu bu aşama sırasından türetilir
-(`progress_ratio`), bir zamanlayıcıdan değil. Sahte ilerleme animasyonu yoktur.
+The progress bar is derived from this stage ordering (`progress_ratio`), never
+from a timer. There is no simulated progress anywhere in the app.
 
 ---
 
-## Teknoloji yığını
+## Tech stack
 
-**Frontend** — React 19, TypeScript (strict), Vite 6, Tailwind CSS 3.4,
-Radix UI primitifleri (shadcn/ui deseni), React Router 7, TanStack Query 5,
-React Hook Form + Zod, Axios, Recharts, lucide-react, Framer Motion.
+**Frontend** — React 19, TypeScript (strict), Vite 6, Tailwind CSS 3.4, Radix
+UI primitives (shadcn/ui pattern), React Router 7, TanStack Query 5, React Hook
+Form + Zod, Axios, Recharts, lucide-react, Framer Motion.
 
 **Backend** — Python 3.12+, FastAPI, Uvicorn, Pydantic v2, pydantic-settings,
-PyMuPDF (+ pypdf yedeği), python-docx, RapidFuzz, scikit-learn, NumPy,
-sentence-transformers / Hugging Face Transformers / PyTorch (opsiyonel),
+PyMuPDF (with a pypdf fallback), python-docx, RapidFuzz, scikit-learn, NumPy,
+sentence-transformers / Hugging Face Transformers / PyTorch (optional),
 ReportLab, tenacity.
 
-**Kalite** — pytest + pytest-cov + httpx, Ruff, mypy (strict), Vitest +
+**Quality** — pytest + pytest-cov + httpx, Ruff, mypy (strict), Vitest +
 React Testing Library, Playwright, ESLint, Prettier.
 
-**DevOps** — Docker multi-stage build, Docker Compose, Nginx, GitHub Actions,
-healthcheck, non-root container kullanıcıları.
+**DevOps** — multi-stage Docker builds, Docker Compose, Nginx, GitHub Actions,
+healthchecks, non-root container users.
 
 ---
 
-## NLP yaklaşımı
+## NLP approach
 
-### Embedding katmanı — üç kademeli
+### Three-tier embedding layer
 
-`ModelManager` süreç başına **bir kez** en iyi mevcut backend'i seçer:
+`ModelManager` picks the best available backend **once per process**:
 
-| Öncelik | Backend | Koşul | Sonuç |
+| Priority | Backend | Condition | Result |
 |---|---|---|---|
-| 1 | `sentence_transformers` | paket kurulu, model erişilebilir | tam kalite |
-| 2 | `transformers_mean_pooling` | `transformers` + `torch` var | tam kalite |
-| 3 | `lexical_tfidf` | model yok veya kapalı | `is_degraded = true` |
+| 1 | `sentence_transformers` | package installed, model reachable | full quality |
+| 2 | `transformers_mean_pooling` | `transformers` + `torch` present | full quality |
+| 3 | `lexical_tfidf` | no model, or explicitly disabled | `is_degraded = true` |
 
-Üçüncü seçenek hash'lenmiş karakter n-gram + kelime n-gram vektörleri üretir;
-tamamen deterministik ve çevrimdışıdır. CI bu backend'le çalışır (470 MB model
-indirmez), ancak bir kullanıcıya asla sessizce düşük kaliteli sonuç
-gösterilmez — arayüz ve rapor bunu açıkça belirtir.
+Tier 3 builds hashed character- and word-n-gram vectors: fully deterministic and
+offline. CI runs on it so no 470 MB download is needed — but a user is **never**
+silently served a degraded result; both the UI and the report say so.
 
 Model: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
-(384 boyut, çok dilli). Türkçe CV ↔ İngilizce ilan karşılaştırması bu modelin
-çok dilli hizalaması sayesinde çalışır.
+(384 dimensions, multilingual). The cross-language comparison works because of
+that model's multilingual alignment.
 
-### Yetkinlik eşleştirme — altı teknikli kademe
+### Six-technique skill matching cascade
 
-Yalnızca tam metin eşleşmesi kullanılmaz. Her ilan gereksinimi için sırayla:
+Exact string matching alone is not used. For each posting requirement, in order:
 
-1. **exact** — kanonik ad eşitliği (tavan güven 1.00)
-2. **normalized** — noktalama/boşluk normalize edilmiş eşleşme (0.99)
-3. **alias** — taksonomi eş anlamlısı, `Postgres → PostgreSQL` (0.98)
-4. **token** — kelime kapsaması (0.92)
+1. **exact** — canonical name equality (confidence ceiling 1.00)
+2. **normalized** — punctuation/whitespace-normalised match (0.99)
+3. **alias** — taxonomy synonym, `Postgres → PostgreSQL` (0.98)
+4. **token** — word containment (0.92)
 5. **fuzzy** — RapidFuzz `token_set_ratio` (0.88)
-6. **semantic** — embedding kosinüsü (0.82)
+6. **semantic** — embedding cosine (0.82)
 
-Bir eşleşmenin güveni onu üreten tekniğin tavanını **aşamaz**. Eşik altındaki
-adaylar `matched` sayılmaz; `PARTIAL_MATCH_THRESHOLD` ile eşik arası `partial`
-olur.
+A match's confidence can **never** exceed the ceiling of the technique that
+produced it. Candidates below the threshold are not counted as `matched`;
+those between the partial and match thresholds become `partial`.
 
-Bağlam duyarlılığı: `CV`, `R`, `C`, `Go`, `AI`, `ML` gibi kısa/çok anlamlı
-tokenlar yalnızca `skill_aliases.json` içindeki bağlam koşulu sağlandığında
-kabul edilir. `"CV'mi ekte gönderiyorum"` cümlesi *Computer Vision* üretmez.
-`"Kubernetes bilgisi aranmamaktadır"` bir gereksinim üretmez.
+Context awareness: short or overloaded tokens such as `CV`, `R`, `C`, `Go`,
+`AI`, `ML` are only accepted when the context rule in `skill_aliases.json` is
+satisfied. The sentence *"CV'mi ekte gönderiyorum"* does not yield *Computer
+Vision*. *"Kubernetes bilgisi aranmamaktadır"* does not create a requirement.
 
 ---
 
-## Skor hesaplama
+## Scoring
 
 ```
 overall = Σ ( sub_score_i × effective_weight_i )
 ```
 
-| Bileşen | Ağırlık |
+| Component | Weight |
 |---|---|
 | `semantic_similarity` | 0.25 |
 | `required_skills` | 0.25 |
@@ -221,99 +221,102 @@ overall = Σ ( sub_score_i × effective_weight_i )
 | `keyword_coverage` | 0.07 |
 | `project_relevance` | 0.10 |
 
-Ağırlıklar `MATCHING_WEIGHTS` ortam değişkeninden değiştirilebilir. **Toplam
-1.0 değilse uygulama başlangıçta hata verip durur** — bu bir unit test ile de
-doğrulanır.
+Weights are overridable through the `MATCHING_WEIGHTS` environment variable.
+**If they do not sum to 1.0 the application refuses to start** — and a unit test
+asserts it.
 
-### Eksik veri politikası
+### Missing-data policy
 
-İlan eğitim gereksinimi belirtmiyorsa "eğitim uyumu 0" verilmez: bileşen
-`data_available=false` işaretlenir ve ağırlığı kalan bileşenlere oranlarınca
-dağıtılır. Dağıtılmış ağırlıklar `weights_used` alanında raporlanır.
+If the posting states no education requirement, "education = 0" is not
+assigned: the component is flagged `data_available=false` and its weight is
+redistributed proportionally across the remaining components. The redistributed
+weights are reported in `weights_used`.
 
-### Semantik kalibrasyon
+### Semantic calibration
 
-Ham kosinüs doğrudan yüzdeye çevrilmez. Çok dilli MiniLM'de ilgisiz iki teknik
-metin bile ~0.15–0.30 bandında kosinüs üretir:
+Raw cosine is never mapped straight to a percentage. On multilingual MiniLM even
+two unrelated technical texts sit around 0.15–0.30:
 
 ```
 calibrated = clamp( (raw − 0.15) / (0.78 − 0.15), 0, 1 )
 ```
 
-Bu depoda ölçülen gerçek değerler (`paraphrase-multilingual-MiniLM-L12-v2`):
+Values measured in this repository (`paraphrase-multilingual-MiniLM-L12-v2`):
 
-| Metin çifti | Ham kosinüs | Kalibre skor |
+| Text pair | Raw cosine | Calibrated |
 |---|---|---|
-| Alakasız (TR blog ↔ EN DevOps ilanı) | −0.035 | 0.0 |
-| Alakasız (restoran müdürü ↔ DevOps) | 0.283 | 21.1 |
-| Zayıf (frontend CV ↔ DevOps ilanı) | 0.242 | 14.6 |
-| Orta (ML CV ↔ ML ilanı, eksik araçlar) | 0.564 | 65.7 |
-| Güçlü (TR backend CV ↔ EN backend ilanı) | 0.640 | 77.7 |
-| Çok güçlü (EN backend CV ↔ EN backend ilanı) | 0.730 | 92.1 |
+| Unrelated (TR blog ↔ EN DevOps posting) | −0.035 | 0.0 |
+| Unrelated (restaurant manager ↔ DevOps) | 0.283 | 21.1 |
+| Weak (frontend CV ↔ DevOps posting) | 0.242 | 14.6 |
+| Moderate (ML CV ↔ ML posting, tooling gaps) | 0.564 | 65.7 |
+| Strong (TR backend CV ↔ EN backend posting) | 0.640 | 77.7 |
+| Very strong (EN backend CV ↔ EN backend posting) | 0.730 | 92.1 |
 
-Tam formüller, deneyim/eğitim tabloları ve güven hesabı:
+Full formulas, the experience/education tables and the confidence model:
 [`docs/scoring.md`](docs/scoring.md).
 
-### Skor bantları
+### Score bands
 
-| Aralık | Bant |
+| Range | Band |
 |---|---|
-| 0–39 | Düşük uyum |
-| 40–59 | Geliştirilebilir |
-| 60–74 | Orta uyum |
-| 75–89 | Güçlü uyum |
-| 90–100 | Çok güçlü uyum |
+| 0–39 | Low fit |
+| 40–59 | Improvable |
+| 60–74 | Moderate fit |
+| 75–89 | Strong fit |
+| 90–100 | Excellent fit |
 
 ---
 
-## Gizlilik
+## Privacy
 
-- Yüklenen belgeler geçici dosyada işlenir ve `finally` bloğunda silinir.
-- `ParsedCV` / `AnalysisResult` şemalarında **ham metin alanı yoktur** — bu bir
-  politika değil, tip düzeyinde bir kısıttır.
-- PII (e-posta, telefon, adres, T.C. kimlik, doğum tarihi, cinsiyet/medeni
-  durum/uyruk/din) ayrıştırmadan **önce** maskelenir ve hiçbir alt skora girmez.
-- Analiz sonucu bellekte, varsayılan 30 dakika TTL ile tutulur; süre dolunca
-  otomatik silinir. `DELETE /api/v1/analyses/{id}` ile anında silinebilir.
-- Loglarda belge metni, isim, e-posta, telefon veya kanıt alıntısı bulunmaz;
-  bu kural `assert_no_document_text()` ile test edilir.
-- Tarayıcıda CV içeriği `localStorage`'a yazılmaz; üçüncü taraf analitik yoktur.
+- Uploads are processed in a temporary file that is deleted in a `finally`
+  block.
+- The `ParsedCV` / `AnalysisResult` schemas have **no raw-text field** — this is
+  a type-level constraint, not a policy note.
+- PII (e-mail, phone, address, national ID, date of birth, gender / marital
+  status / nationality / religion) is masked **before** parsing and never
+  reaches any sub-score.
+- Results live in memory with a 30-minute default TTL and are purged
+  automatically; `DELETE /api/v1/analyses/{id}` removes one instantly.
+- Logs contain no document text, name, e-mail, phone or evidence excerpt — a
+  unit test enforces this via `assert_no_document_text()`.
+- The browser never writes CV content to `localStorage`; there is no
+  third-party analytics.
 
-Ayrıntı: [`docs/privacy.md`](docs/privacy.md).
+Details: [`docs/privacy.md`](docs/privacy.md).
 
-### Dosya güvenliği
+### File safety
 
-Uzantıya tek başına güvenilmez: PDF için `%PDF-` imzası, DOCX için geçerli ZIP
-+ `word/document.xml` varlığı doğrulanır. Zip-slip ve zip-bomb kontrolü,
-dosya adı temizliği (path traversal koruması), boyut limitleri (CV 10 MB,
-ilan 5 MB) uygulanır.
+The extension is never trusted alone: PDFs must carry the `%PDF-` signature,
+DOCX files must be a valid ZIP containing `word/document.xml`. Zip-slip and
+zip-bomb guards, filename sanitisation (path-traversal protection) and size
+limits (CV 10 MB, posting 5 MB) all apply.
 
 ---
 
-## Kurulum
+## Getting started
 
-### Docker (önerilen)
+### Docker (recommended)
 
 ```bash
 docker compose up --build
 ```
 
-- Arayüz: <http://localhost:8080>
-- API dokümantasyonu: <http://localhost:8000/docs>
+- UI: <http://localhost:8080>
+- API docs: <http://localhost:8000/docs>
 
-İlk çalıştırmada backend konteyneri embedding modelini (~470 MB) indirir; bu
-indirme `model-cache` adlı bir Docker volume'unda saklandığı için sonraki
-kalkışlar hızlıdır. Modelsiz, küçük bir imaj istiyorsanız
-`docker-compose.yml` içindeki `INSTALL_ML` argümanını `"false"` yapın — sistem
-sözlüksel yedek backend'le çalışır ve sonuçları `is_degraded` olarak işaretler.
+On first run the backend container downloads the embedding model (~470 MB) into
+a named Docker volume, so subsequent starts are fast. For a small, model-free
+image set `INSTALL_ML` to `"false"` in `docker-compose.yml`; the system then
+runs on the lexical fallback and marks every result as degraded.
 
-### Yerel kurulum
+### Local
 
-Gereksinimler: Python 3.12+, Node.js 20+.
+Requirements: Python 3.12+, Node.js 20+.
 
 ```bash
-make install        # backend + frontend bağımlılıkları
-make install-ml     # opsiyonel: torch + sentence-transformers
+make install        # backend + frontend dependencies
+make install-ml     # optional: torch + sentence-transformers
 ```
 
 ```bash
@@ -321,10 +324,10 @@ make backend        # http://127.0.0.1:8000
 ```
 
 ```bash
-make frontend       # http://127.0.0.1:5173  (/api isteklerini backend'e proxy'ler)
+make frontend       # http://127.0.0.1:5173  (proxies /api to the backend)
 ```
 
-Modeli önceden indirmek için:
+Pre-download the model:
 
 ```bash
 cd backend && python scripts/download_models.py
@@ -332,33 +335,34 @@ cd backend && python scripts/download_models.py
 
 ---
 
-## Komutlar
+## Commands
 
-| Komut | Ne yapar |
+| Command | What it does |
 |---|---|
-| `make install` | Tüm bağımlılıkları kurar |
-| `make backend` / `make frontend` | Geliştirme sunucularını çalıştırır |
-| `make test` | Backend + frontend testlerini çalıştırır |
+| `make install` | Install every dependency |
+| `make backend` / `make frontend` | Run the dev servers |
+| `make test` | Backend + frontend tests |
 | `make lint` | Ruff + ESLint |
 | `make typecheck` | mypy (strict) + tsc |
 | `make format` | Ruff format + Prettier |
-| `make e2e` | Playwright uçtan uca testleri |
-| `make evaluate` | Değerlendirme script'ini çalıştırır |
-| `make openapi` | OpenAPI şemasını `docs/openapi.json` dosyasına yazar |
-| `make docker-up` / `make docker-down` | Docker Compose yığını |
+| `make e2e` | Playwright end-to-end tests |
+| `make evaluate` | Evaluation with the real model |
+| `make evaluate-lexical` | Evaluation with the offline fallback |
+| `make openapi` | Export the OpenAPI schema to `docs/openapi.json` |
+| `make docker-up` / `make docker-down` | Docker Compose stack |
 
 ---
 
 ## API
 
-Tam referans: [`docs/api.md`](docs/api.md). Etkileşimli doküman: `/docs`.
+Full reference: [`docs/api.md`](docs/api.md). Interactive docs at `/docs`.
 
 ```http
 GET    /api/v1/health
 GET    /api/v1/readiness
 POST   /api/v1/analyses                                  # multipart/form-data
-GET    /api/v1/analyses/{id}/status                      # hafif durum sorgusu
-GET    /api/v1/analyses/{id}                             # tamamlanmış sonuç
+GET    /api/v1/analyses/{id}/status                      # lightweight polling
+GET    /api/v1/analyses/{id}                             # completed result
 DELETE /api/v1/analyses/{id}
 GET    /api/v1/demo-scenarios
 POST   /api/v1/demo-scenarios/{scenario_id}/analyses
@@ -366,12 +370,12 @@ GET    /api/v1/analyses/{id}/reports/json
 GET    /api/v1/analyses/{id}/reports/pdf
 ```
 
-`POST /analyses` alanları: `cv_file` (zorunlu), `job_file`, `job_text`,
-`language_preference`, `include_optional_skills`. `job_file` ve `job_text`'ten
-en az biri zorunludur; ikisi birlikte gönderilirse **dosya kullanılır** ve
-sonuçtaki `job.parse_warnings` içine bir uyarı eklenir.
+`POST /analyses` fields: `cv_file` (required), `job_file`, `job_text`,
+`language_preference`, `include_optional_skills`. At least one of `job_file` /
+`job_text` is required; if both are sent **the file wins** and a warning is
+appended to `job.parse_warnings`.
 
-Her hata aynı zarfı döner:
+Every error uses the same envelope:
 
 ```json
 { "error": { "code": "SCANNED_PDF_UNSUPPORTED", "message": "…", "details": null, "request_id": "…" } }
@@ -379,115 +383,124 @@ Her hata aynı zarfı döner:
 
 ---
 
-## Proje yapısı
+## Project structure
 
 ```
-cv-job-matcher/
+skillmatch-ai/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # route'lar, bağımlılıklar, hata zarfı (iş mantığı yok)
+│   │   ├── api/            # routes, dependencies, error envelope (no business logic)
 │   │   ├── core/           # config, logging, exceptions, security
-│   │   ├── domain/         # enum'lar + AnalysisService / DemoService
-│   │   ├── schemas/        # Pydantic sözleşmeleri
+│   │   ├── domain/         # enums + AnalysisService / DemoService
+│   │   ├── schemas/        # Pydantic contracts
 │   │   ├── parsers/        # PDF / DOCX / TXT → ParsedCV, ParsedJobDescription
-│   │   ├── nlp/            # dil, bölüm, beceri, deneyim, eğitim, anahtar kelime
-│   │   ├── matching/       # 6 eşleştirici + skor hesaplayıcı + açıklama üretici
+│   │   ├── nlp/            # language, sections, skills, experience, education, keywords
+│   │   ├── matching/       # 6 matchers + score calculator + explanation generator
 │   │   ├── recommendations/
-│   │   ├── reports/        # JSON + PDF dışa aktarım
-│   │   ├── privacy/        # dosya doğrulama, PII filtresi, temp dosya yönetimi
-│   │   ├── repositories/   # TTL'li bellek içi analiz deposu
-│   │   └── data/           # taksonomi, alias, bölüm başlıkları, demo senaryoları
+│   │   ├── reports/        # JSON + PDF export
+│   │   ├── privacy/        # file validation, PII filter, temp file lifecycle
+│   │   ├── repositories/   # TTL'd in-memory analysis store
+│   │   └── data/           # taxonomy, aliases, section headings, demo scenarios
 │   ├── tests/              # unit / api / integration
-│   └── scripts/            # model indirme, OpenAPI dışa aktarma, değerlendirme
+│   └── scripts/            # model download, OpenAPI export, evaluation
 ├── frontend/
 │   ├── src/
 │   │   ├── app/            # App, providers, router
-│   │   ├── pages/          # 8 sayfa (route bazlı code splitting)
+│   │   ├── pages/          # 8 pages (route-based code splitting)
 │   │   ├── components/     # layout, upload, analysis, charts, skills, recommendations, ui
-│   │   ├── features/       # analiz API'si, hook'lar, Zod şemaları
+│   │   ├── features/       # analysis API, hooks, Zod schemas
 │   │   ├── lib/            # api-client, query-client, formatters, constants
-│   │   └── styles/         # tasarım token'ları
+│   │   └── styles/         # design tokens
 │   └── tests/e2e/          # Playwright
-├── evaluation/             # sentetik veri seti + gerçek metrikler
-├── docs/                   # mimari, API, skorlama, gizlilik
+├── evaluation/             # synthetic dataset + real metrics
+├── docs/                   # architecture, API, scoring, privacy
 └── docker-compose.yml
 ```
 
 ---
 
-## Değerlendirme
+## Evaluation
 
-`evaluation/datasets/synthetic_pairs.json` içinde **32 etiketli sentetik
-CV–ilan çifti** bulunur (11 `high`, 11 `medium`, 10 `low`; 15 TR, 11 EN, 6
-karışık dil). `make evaluate` bu çiftleri **gerçek boru hattından** geçirir ve
-metrikleri hesaplar. Aşağıdaki tablo `evaluation/results/latest.json`
-dosyasından alınmıştır; hiçbiri elle yazılmamıştır.
+`evaluation/datasets/synthetic_pairs.json` holds **32 labelled synthetic
+CV/posting pairs** (11 `high`, 11 `medium`, 10 `low`; 15 TR, 11 EN, 6
+cross-language). `make evaluate` runs them through the **real pipeline**. The
+table below is taken from `evaluation/results/latest.json`; nothing is
+hand-written.
 
-**Backend: `sentence_transformers` — 32/32 çift, 2026-08-06**
+**Backend: `sentence_transformers` — 32/32 pairs, 2026-08-06**
 
-| Metrik | Değer |
+| Metric | Value |
 |---|---|
-| MAE (beklenen aralığın orta noktasına göre) | **8.50** |
+| MAE (vs. expected range midpoint) | **8.50** |
 | RMSE | 9.70 |
-| Beklenen aralığa düşen tahmin | 18/32 (%56.2) |
-| Spearman ρ (skor ↔ etiket sırası) | **0.9344** |
-| Bant doğruluğu | **%81.2** |
+| Predictions inside the expected range | 18/32 (56.2%) |
+| Spearman ρ (score ↔ label rank) | **0.9344** |
+| Band accuracy | **81.2%** |
 | Macro-F1 | **0.8130** |
-| Zorunlu beceri çıkarımı P / R / F1 | 0.972 / 0.949 / **0.960** |
+| Required-skill extraction P / R / F1 | 0.972 / 0.949 / **0.960** |
 
-Skor dağılımı gerçekçi bir yayılım gösteriyor — `low` ortalama 29.9, `medium`
-55.1, `high` 74.4; hiçbir skor 80–100 aralığına yapay olarak sıkıştırılmadı.
+The score distribution spreads realistically — `low` mean 29.9, `medium` 55.1,
+`high` 74.4; nothing is artificially compressed into 80–100.
 
-Aynı veri seti sözlüksel yedek backend ile çalıştırıldığında MAE 18.34,
-macro-F1 0.38 ve `high` recall 0.000 üretir (`evaluation/results/lexical/`).
-Sıralama korunur (ρ = 0.94) ama mutlak kalibrasyon çöker — sonucun
-`is_degraded` ile işaretlenmesinin nedeni budur.
+On the same dataset the lexical fallback yields MAE 18.34, macro-F1 0.38 and a
+`high` recall of 0.000 (`evaluation/results/lexical/`). Ranking survives
+(ρ = 0.94) but absolute calibration collapses — hence the `is_degraded` flag.
 
-Dürüst sınırlamalar ve sınıf bazında kırılım:
+Honest limitations and the per-class breakdown:
 [`evaluation/README.md`](evaluation/README.md).
 
 ---
 
-## Bilinen sınırlamalar
+## Known limitations
 
-- **OCR yok.** Taranmış PDF tespit edilir ve kullanıcıya bildirilir, ancak
-  okunamaz.
-- **Sadece TR ve EN.** Dil tespiti bu ikisi arasında ikili bir karardır.
-- **Sentetik değerlendirme.** Veri seti elle yazılmış sentetik çiftlerden
-  oluşur; gerçek dünya CV dağılımını temsil etmez.
-- **Düzeni bozuk CV'ler.** Başlıksız bir CV'de beceri ve anahtar kelime çıkarımı
-  çalışır, ancak deneyim/eğitim/proje listeleri boş kalır — sistem etiketsiz
-  metinden iş geçmişi *tahmin etmez* ve bunu `parse_warnings` ile bildirir.
-- **Bellek içi depolama.** Analizler süreç belleğinde tutulur; birden fazla
-  worker ile yatay ölçekleme için depo katmanının Redis'e taşınması gerekir
-  (arayüz bunun için protokol olarak tanımlanmıştır).
-- **Sözlüksel yedek backend zayıftır.** Diller arası ve yeniden ifade edilmiş
-  eşleşmeleri yakalayamaz; bu yüzden kullanıldığında sonuç açıkça
-  `is_degraded` olarak işaretlenir.
-- **Yumuşak beceriler** ilanlardan çıkarılır ancak zorunlu/tercih edilen beceri
-  listelerine dahil edilmez; ayrı bir alanda raporlanır.
+- **No OCR.** Scanned PDFs are detected and reported, but cannot be read.
+- **Turkish and English only.** Language detection is a binary decision between
+  the two.
+- **Synthetic evaluation.** The dataset is hand-written and does not represent
+  the real-world CV distribution.
+- **Layout-broken CVs.** Skill and keyword extraction still work on a
+  heading-less CV, but the experience/education/project lists stay empty — the
+  system does not *guess* work history from unlabelled text, and it says so via
+  `parse_warnings`.
+- **In-memory storage.** Analyses live in process memory; horizontal scaling
+  across workers needs the repository layer moved to Redis (it is already
+  defined as a protocol for exactly this).
+- **The lexical fallback is weak.** It cannot capture cross-language or
+  paraphrased matches, which is why its results are explicitly flagged.
+- **Soft skills** are extracted from postings but kept out of the
+  required/preferred lists; they are reported in a separate field.
+- **The UI is Turkish-only today.** An English interface is the next planned
+  feature.
 
-## Gelecek geliştirmeler
+## Roadmap
 
-- Taranmış PDF'ler için OCR (Tesseract) desteği
-- Redis + Celery tabanlı kuyruk ve çok worker'lı dağıtım
-- Beceri taksonomisinin ESCO/O*NET ile eşlenmesi
-- Birden fazla ilanı aynı CV ile karşılaştıran toplu mod
-- Gerçek (anonimleştirilmiş, izinli) veriyle kalibrasyon doğrulaması
-- Arayüzde İngilizce dil seçeneği
+- English interface (highest priority)
+- OCR support for scanned PDFs (Tesseract)
+- Redis + Celery queue and multi-worker deployment
+- Skill taxonomy mapped to ESCO / O*NET
+- Batch mode: one CV against many postings
+- Calibration validation on real (anonymised, consented) data
 
 ---
 
-## Katkı
+## Contributing
 
-1. Bir issue açın ve değişikliği tartışın.
-2. `main` üzerinden bir dal oluşturun.
-3. `make lint typecheck test` komutlarının tamamının geçtiğinden emin olun.
-4. Pull request açın; CI (backend, frontend, docker, e2e) yeşil olmalıdır.
+Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+development workflow, coding standards and the checks a PR must pass.
+Security issues: [`SECURITY.md`](SECURITY.md). Community expectations:
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-Skorlama davranışını değiştiren her PR, `docs/scoring.md` dosyasını ve ilgili
-testleri de güncellemelidir.
+Any PR that changes scoring behaviour must also update `docs/scoring.md` and the
+corresponding tests.
 
-## Lisans
+## Disclosure
+
+This project was built in a pair-programming workflow with an AI coding
+assistant (Claude); the commit trailers record it. Architecture decisions,
+scoring design, calibration anchors and the evaluation methodology were reviewed
+and are documented in `docs/` — read those if you want to judge the engineering
+rather than the line count.
+
+## License
 
 [MIT](LICENSE) © Mert Erdoğan Yıldırım
