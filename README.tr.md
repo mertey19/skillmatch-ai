@@ -311,6 +311,9 @@ kalkışlar hızlıdır. Modelsiz, küçük bir imaj istiyorsanız
 `docker-compose.yml` içindeki `INSTALL_ML` argümanını `"false"` yapın — sistem
 sözlüksel yedek backend'le çalışır ve sonuçları `is_degraded` olarak işaretler.
 
+Üretim TLS, hız sınırlama, hazırlık kontrolleri ve tek işlem kısıtı için
+[`docs/deployment.md`](docs/deployment.md) bölümüne bakın.
+
 ### Yerel kurulum
 
 Gereksinimler: Python 3.12+, Node.js 20+.
