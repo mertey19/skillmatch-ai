@@ -419,7 +419,9 @@ def compute_metrics(
     predictions: Sequence[Prediction], vocabulary: frozenset[str]
 ) -> dict[str, Any]:
     """Derive every published number from the collected predictions."""
-    from scipy.stats import spearmanr
+    # scipy ships no type stubs; scikit-learn, which pulls it in, is already
+    # listed as untyped in the project's mypy overrides.
+    from scipy.stats import spearmanr  # type: ignore[import-untyped]
     from sklearn.metrics import (
         accuracy_score,
         confusion_matrix,
@@ -1056,6 +1058,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_BAD_DATASET
 
     if arguments.limit > 0:
+        if arguments.output_dir is None:
+            # A partial run must never land in a published directory under the
+            # name "latest": four pairs would masquerade as the whole dataset.
+            print(
+                "ERROR: --limit needs an explicit --output-dir so a partial run cannot "
+                "overwrite the published results.",
+                file=sys.stderr,
+            )
+            return EXIT_BAD_DATASET
         pairs = pairs[: arguments.limit]
 
     configure_backend(use_transformer=arguments.transformer)
