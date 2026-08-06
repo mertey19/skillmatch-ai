@@ -1,0 +1,35 @@
+Machine Learning Engineer
+
+ABOUT US
+We operate a recommendation and ranking platform used by several e-commerce marketplaces. Models are retrained daily and served behind a low latency API, so the team owns both the modelling and the infrastructure that keeps it running.
+
+WHAT YOU WILL DO
+- Design, train and evaluate deep learning models with PyTorch for ranking and recommendation.
+- Take a model from a notebook to a versioned, monitored production service.
+- Build and maintain reproducible training pipelines with Apache Airflow and MLflow.
+- Package model services with Docker and operate them on Kubernetes.
+- Define offline and online evaluation metrics and run controlled A/B tests.
+- Profile inference latency and reduce serving cost without hurting ranking quality.
+- Collaborate with backend engineers on the feature store and the serving API.
+
+REQUIREMENTS
+- At least 3 years of experience building machine learning systems in production.
+- Strong Python and SQL are required.
+- Production experience with PyTorch is mandatory; a research-only background is not sufficient.
+- Hands-on MLOps experience is required: experiment tracking, model registry, automated retraining.
+- Docker and Kubernetes are required for packaging and operating model services.
+- Experience with a major cloud provider such as AWS is required.
+- Experience with Apache Airflow or a comparable orchestrator is required.
+- Solid grounding in model evaluation, feature engineering and statistics.
+- A bachelor's degree in Computer Science, Statistics or a related field.
+- Professional working proficiency in English.
+
+NICE TO HAVE
+- Experience with recommendation systems at scale is a plus.
+- Familiarity with Apache Spark for large scale feature computation is desirable.
+- Knowledge of vector databases and embedding retrieval is nice to have.
+- Exposure to Prometheus and Grafana for model monitoring is a plus.
+- Contributions to open source machine learning tooling are appreciated.
+
+WHAT WE OFFER
+Remote-first working, a yearly conference budget and dedicated GPU capacity for experiments.

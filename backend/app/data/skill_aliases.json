@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "description": "Supplementary alias map and disambiguation rules layered on top of skill_taxonomy.json.",
+  "extra_aliases": {
+    "amazon web services": "AWS",
+    "google cloud platform": "GCP",
+    "microsoft azure": "Azure",
+    "continuous integration": "CI/CD",
+    "continuous deployment": "CI/CD",
+    "machine learning": "Machine Learning",
+    "artificial intelligence": "Machine Learning",
+    "yapay zeka": "Machine Learning",
+    "yapay zekâ": "Machine Learning",
+    "natural language processing": "Natural Language Processing",
+    "computer vision": "Computer Vision",
+    "k8s": "Kubernetes",
+    "github ci": "GitHub Actions",
+    "restful api": "REST API",
+    "nesne yönelimli programlama": "Object Oriented Programming",
+    "object oriented programming": "Object Oriented Programming",
+    "oop": "Object Oriented Programming",
+    "veri yapıları": "Data Structures",
+    "data structures": "Data Structures",
+    "algoritmalar": "Algorithms",
+    "algorithms": "Algorithms",
+    "tasarım desenleri": "Design Patterns",
+    "design patterns": "Design Patterns",
+    "solid prensipleri": "Design Patterns",
+    "solid principles": "Design Patterns",
+    "clean code": "Design Patterns",
+    "temiz kod": "Design Patterns"
+  },
+  "synthetic_skills": [
+    {"canonical_name": "Object Oriented Programming", "category": "Programming Languages", "aliases": ["oop", "nesne yönelimli programlama", "object-oriented programming"]},
+    {"canonical_name": "Data Structures", "category": "Programming Languages", "aliases": ["veri yapıları", "data structures and algorithms"]},
+    {"canonical_name": "Algorithms", "category": "Programming Languages", "aliases": ["algoritmalar", "algorithm design", "algoritma analizi"]},
+    {"canonical_name": "Design Patterns", "category": "Programming Languages", "aliases": ["tasarım desenleri", "solid", "clean architecture", "temiz mimari"]}
+  ],
+  "ambiguous_terms": {
+    "cv": {
+      "canonical_name": "Computer Vision",
+      "require_context": ["computer vision", "image", "görüntü", "opencv", "yolo", "segmentation", "detection", "kamera", "camera", "vision"],
+      "note": "Bu projede 'CV' kelimesi özgeçmiş anlamına da geldiği için bağlam zorunlu."
+    },
+    "r": {
+      "canonical_name": "R",
+      "require_context": ["rstudio", "ggplot", "dplyr", "tidyverse", "r programlama", "r language", "r dili", "cran", "shiny"],
+      "note": "Tek harfli token; yalnızca R ekosistemi bağlamında kabul edilir."
+    },
+    "c": {
+      "canonical_name": "C",
+      "require_context": ["embedded", "gömülü", "pointer", "malloc", "gcc", "c programlama", "c language", "c dili", "makefile", "posix"],
+      "note": "Tek harfli token; C++/C# ile karışmaması için bağlam zorunlu."
+    },
+    "go": {
+      "canonical_name": "Go",
+      "require_context": ["golang", "goroutine", "gin framework", "go modules", "go dili", "go language", "echo framework"],
+      "note": "İngilizce 'go' fiiliyle karışmaması için bağlam zorunlu."
+    },
+    "ai": {
+      "canonical_name": "Machine Learning",
+      "require_context": ["artificial intelligence", "yapay zeka", "yapay zekâ", "model", "machine learning", "makine öğrenmesi", "deep learning", "derin öğrenme"],
+      "note": "İki harfli token."
+    },
+    "sh": {
+      "canonical_name": "Bash",
+      "require_context": ["shell", "script", "bash", "linux", "unix", "terminal"],
+      "note": "İki harfli token."
+    },
+    "py": {
+      "canonical_name": "Python",
+      "require_context": ["python", "pip", "django", "flask", "pandas", "numpy"],
+      "note": "İki harfli token."
+    },
+    "ts": {
+      "canonical_name": "TypeScript",
+      "require_context": ["typescript", "javascript", "react", "angular", "node", "tsconfig", "frontend"],
+      "note": "İki harfli token."
+    },
+    "ml": {
+      "canonical_name": "Machine Learning",
+      "require_context": ["machine learning", "makine öğrenmesi", "model", "training", "eğitim", "dataset", "veri seti", "mlops", "deep learning"],
+      "note": "İki harfli token."
+    },
+    "cd": {
+      "canonical_name": "CI/CD",
+      "require_context": ["ci", "continuous", "sürekli", "pipeline", "deployment", "dağıtım", "jenkins", "github actions"],
+      "note": "İki harfli token."
+    },
+    "dl": {
+      "canonical_name": "Deep Learning",
+      "require_context": ["deep learning", "derin öğrenme", "neural", "sinir ağı", "pytorch", "tensorflow", "keras"],
+      "note": "İki harfli token."
+    }
+  },
+  "negative_contexts": [
+    "aranmıyor",
+    "gerekmiyor",
+    "not required",
+    "no experience with",
+    "bilgisi aranmamaktadır"
+  ]
+}

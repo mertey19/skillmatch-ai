@@ -1,0 +1,873 @@
+{
+  "version": "1.0.0",
+  "description": "Fully synthetic CV / job-posting pairs used to evaluate the matching engine. Every candidate is called 'Aday A'..'Aday Z' or 'Candidate A'..'Candidate Z'; no real person, company employee, e-mail address, phone number or link appears anywhere in the file. Each pair carries a human-assigned compatibility label (low / medium / high), the 0-100 range a human reviewer would consider correct for that label under docs/scoring.md, and the list of skills the posting genuinely requires. The labels and ranges express reviewer judgement about the pair, not the engine's output: they were written before the evaluation script was ever run and are not adjusted to improve a metric.",
+  "pairs": [
+    {
+      "id": "pair-01",
+      "role": "Junior Python Backend Developer",
+      "domain": "backend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın zorunlu yığınının tamamını (Python, FastAPI, PostgreSQL, Docker, Git, birim testi) üretim ortamında kullanmış ve istenen asgari süreyi karşılıyor.",
+      "cv_text": "Aday A\nBackend Geliştirici\n\nHAKKIMDA\nPython ve FastAPI ile REST API servisleri geliştiren, iki buçuk yıllık üretim deneyimine sahip bir backend geliştiricisiyim. PostgreSQL üzerinde veri modeli tasarlamayı, servisleri Docker ile paketlemeyi ve her değişikliği birim testiyle korumayı alışkanlık hâline getirdim.\n\nTEKNİK YETKİNLİKLER\nDiller: Python, SQL, Bash\nBackend: FastAPI, Flask, REST API, ORM, JWT\nVeritabanı: PostgreSQL, Redis\nAraçlar: Docker, Git, GitHub Actions, Linux\nTest: Unit Testing, Integration Testing\n\nİŞ DENEYİMİ\nBackend Geliştirici | Mavi Bulut Yazılım | Mart 2023 - Günümüz\n- FastAPI ile abonelik yönetimi servisini yazdım; günlük 90 bin isteği tek konteynerde karşıladı.\n- PostgreSQL tarafında kapsayıcı indeks tasarlayarak fatura raporunun süresini 14 saniyeden 1,8 saniyeye indirdim.\n- Docker Compose ile yerel geliştirme ortamını standartlaştırdım; yeni geliştiricinin kurulum süresi bir günden yarım güne indi.\n- Yazdığım her uç nokta için birim ve entegrasyon testi ekledim; servis kapsamı yüzde 88'e çıktı.\n\nJunior Backend Geliştirici | Ege Dijital | Şubat 2022 - Şubat 2023\n- Flask tabanlı iç raporlama API'sini geliştirdim ve kırk birim testi yazdım.\n- GitHub Actions üzerinde test ve linter adımlarını kurdum; hatalı birleştirme sayısı belirgin biçimde azaldı.\n\nSTAJ\nYazılım Stajyeri | Ankara Teknokent Kuluçka Merkezi | Temmuz 2021 - Eylül 2021\n- Python ile veri temizleme betikleri yazdım ve bunları Linux sunucusunda zamanlanmış görev olarak çalıştırdım.\n\nPROJELER\n- Kısa Bağlantı Servisi - FastAPI, PostgreSQL ve Redis ile yazılmış bağlantı kısaltma servisi; Redis önbelleği yönlendirme gecikmesini 45 ms'den 6 ms'ye düşürdü.\n- Nöbet Takvimi API'si - JWT tabanlı yetkilendirme kullanan, Docker ile paketlenmiş küçük bir takvim servisi; hastane stajında iki servis tarafından kullanıldı.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Karadeniz Teknik Üniversitesi | 2017 - 2021\nNot ortalaması: 3.18/4.00",
+      "job_text": "Junior Python Backend Geliştirici\n\nŞİRKET HAKKINDA\nLojistik sektörüne bulut tabanlı sipariş takip servisleri geliştiren kırk kişilik bir ürün ekibiyiz.\n\nSORUMLULUKLAR\n- Python ve FastAPI ile yeni REST API uç noktaları geliştirmek\n- PostgreSQL üzerinde veri modelini genişletmek ve sorgu performansını izlemek\n- Servisleri Docker imajları hâlinde paketlemek ve CI hattından geçirmek\n- Geliştirdiğiniz her uç nokta için birim testi yazmak\n- Ekip arkadaşlarınızın kod incelemelerine katılmak\n\nARANAN NİTELİKLER\n- En az 2 yıl Python ile backend geliştirme deneyimi\n- FastAPI veya Flask ile REST API geliştirmiş olmak zorunludur\n- PostgreSQL ve SQL bilgisi gereklidir\n- Docker ile servis paketleme deneyimi\n- Git ile sürüm kontrolü kullanımı\n- Unit Testing yazma alışkanlığı\n- Bilgisayar Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- Redis veya benzeri bir önbellek çözümü deneyimi tercih sebebidir\n- GitHub Actions ile CI/CD hattı kurmuş olmak avantajdır\n- Kubernetes'e aşinalık artıdır\n\nYAN HAKLAR\n- Haftada iki gün ofis, üç gün uzaktan çalışma düzeni\n- Yıllık eğitim bütçesi ve konferans katılım desteği\n- Özel sağlık sigortası, yemek kartı ve ulaşım desteği\n- Ekip içi teknik paylaşım saatleri ve kod okuma günleri",
+      "required_skills_truth": [
+        "Python",
+        "FastAPI",
+        "Flask",
+        "REST API",
+        "PostgreSQL",
+        "SQL",
+        "Docker",
+        "Git",
+        "Unit Testing"
+      ]
+    },
+    {
+      "id": "pair-02",
+      "role": "Senior Java Backend Engineer",
+      "domain": "backend",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52,
+        68
+      ],
+      "rationale": "Core Java/Spring Boot depth matches, but the posting's event-driven and cloud-native half (Kafka, Kubernetes, AWS) is entirely absent from the CV.",
+      "cv_text": "Candidate B\nJava Backend Engineer\n\nSUMMARY\nBackend engineer with six years of experience building transactional services for retail banking. I work mainly with Java and Spring Boot on Oracle Database, and I have owned the release process of a monolith serving 2.5 million customers.\n\nTECHNICAL SKILLS\nLanguages: Java, SQL, Bash\nFrameworks: Spring Boot, Hibernate, ORM, REST API\nDatabases: Oracle Database, Microsoft SQL Server, Redis\nTooling: Maven, Jenkins, Git, Bitbucket, Linux\nTesting: Unit Testing, Integration Testing, TDD\n\nEXPERIENCE\nSenior Java Developer | Meridyen Finansal Teknolojiler | September 2020 - Present\n- Rewrote the card authorisation module in Spring Boot; peak throughput rose from 380 to 1,450 transactions per second.\n- Tuned Oracle Database execution plans and partitioning for the settlement batch, cutting the nightly window from 5 hours to 95 minutes.\n- Introduced TDD to a team of nine and raised line coverage on the payments module from 34% to 81%.\n- Maintained the Jenkins pipeline that builds and promotes eleven artefacts per release.\n\nJava Developer | Tuna Bilişim | July 2018 - August 2020\n- Built REST API integrations with four clearing houses using Spring Boot and Hibernate.\n- Wrote the reconciliation service that flags mismatched ledger entries; manual reconciliation effort dropped by 60%.\n\nPROJECTS\n- Ledger Diff Tool - A Java command line tool that compares two ledger exports and reports discrepancies; used by the finance team every month end.\n\nEDUCATION\nBSc, Computer Engineering | Yıldız Technical University | 2014 - 2018",
+      "job_text": "Senior Java Backend Engineer\n\nTHE ROLE\nWe are breaking a payments monolith into event-driven services and need an engineer who has already done this at least once.\n\nRESPONSIBILITIES\n- Design and build microservices in Java and Spring Boot\n- Publish and consume domain events over Apache Kafka\n- Run services on Kubernetes and keep their deployment manifests healthy\n- Instrument services with Prometheus metrics and act on the dashboards\n- Review code and mentor two mid-level engineers\n\nREQUIREMENTS\n- At least 5 years of professional Java development experience\n- Strong Spring Boot and REST API design skills are mandatory\n- Production experience with Apache Kafka is required\n- Must have hands-on Kubernetes and Docker experience\n- Working knowledge of PostgreSQL and SQL tuning\n- Experience running workloads on AWS\n- Microservices architecture experience is essential\n- Bachelor's degree in Computer Science or a related field\n\nPREFERRED QUALIFICATIONS\n- Familiarity with Terraform is a plus\n- Experience with gRPC would be great\n- Grafana dashboard authoring is nice to have\n\nBENEFITS\n- Flexible start times and a hybrid working model\n- A yearly budget for books, courses and certifications\n- Private health insurance including family cover\n- A retrospective after every release, with time to act on it",
+      "required_skills_truth": [
+        "Java",
+        "Spring Boot",
+        "REST API",
+        "Apache Kafka",
+        "Kubernetes",
+        "Docker",
+        "PostgreSQL",
+        "SQL",
+        "AWS",
+        "Microservices"
+      ]
+    },
+    {
+      "id": "pair-03",
+      "role": "Node.js Backend Developer",
+      "domain": "backend",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        32
+      ],
+      "rationale": "Aday kurumsal web sitesi kuran bir PHP/WordPress geliştiricisi; ilanın istediği Node.js, TypeScript ve mikroservis dünyasıyla neredeyse hiç kesişmiyor.",
+      "cv_text": "Aday C\nWeb Geliştirici\n\nHAKKIMDA\nKüçük ve orta ölçekli işletmeler için kurumsal web siteleri ve e-ticaret mağazaları kuran, üç yıllık deneyime sahip bir web geliştiricisiyim. Çalışmalarımın büyük bölümü WordPress tema ve eklenti geliştirme üzerine yoğunlaşıyor.\n\nTEKNİK YETKİNLİKLER\nDiller: PHP, HTML, CSS, JavaScript\nİçerik yönetimi: WordPress, WooCommerce, Elementor\nKütüphaneler: jQuery, Bootstrap\nVeritabanı: MySQL\nAraçlar: cPanel, FileZilla, Git\n\nİŞ DENEYİMİ\nWeb Geliştirici | Sedef Ajans | Nisan 2022 - Günümüz\n- Otuz iki müşteri için WordPress teması özelleştirdim; ortalama teslim süresi on iş gününden altı iş gününe indi.\n- WooCommerce mağazalarında ödeme sağlayıcı entegrasyonlarını PHP ile kurdum.\n- Sayfa yüklenme sürelerini görsel optimizasyonu ve önbellek eklentileriyle ortalama 4,1 saniyeden 2,3 saniyeye düşürdüm.\n\nJunior Web Geliştirici | Kıyı Reklam | Mayıs 2021 - Mart 2022\n- Hazır HTML şablonlarını müşteri kurumsal kimliğine uyarladım.\n- jQuery ile form doğrulama ve kaydırmalı galeri bileşenleri yazdım.\n\nPROJELER\n- Mahalle Pazarı - WordPress ve WooCommerce üzerine kurulmuş, yerel üreticileri listeleyen bir e-ticaret sitesi; ilk altı ayda 900 sipariş aldı.\n- Etkinlik Takvimi Eklentisi - PHP ile yazılmış, yönetici panelinden etkinlik girilebilen küçük bir WordPress eklentisi.\n\nEĞİTİM\nÖn Lisans, Bilgisayar Programcılığı | Uşak Üniversitesi Meslek Yüksekokulu | 2018 - 2020\n\nSERTİFİKALAR\nWordPress ile Profesyonel Site Kurulumu - çevrim içi kurs, 2021",
+      "job_text": "Node.js Backend Developer\n\nABOUT US\nWe run a subscription marketplace and our backend is a set of TypeScript services deployed on Kubernetes.\n\nWHAT YOU WILL DO\n- Build and maintain REST API and gRPC services in Node.js and TypeScript\n- Model data in MongoDB and PostgreSQL and keep migrations reversible\n- Package services as Docker images and ship them through GitLab CI\n- Write integration tests that run against ephemeral environments\n- Take part in the on-call rotation for the services you own\n\nREQUIREMENTS\n- At least 3 years of professional Node.js development is required\n- Strong TypeScript skills are mandatory\n- Experience with Express.js or NestJS building REST API services\n- MongoDB experience is essential\n- Must have worked with Docker in production\n- Familiarity with microservices architecture\n- Integration Testing discipline\n\nNICE TO HAVE\n- Kubernetes operating experience is a plus\n- Redis caching patterns\n- GraphQL schema design would be great\n\nWHAT WE OFFER\n- Remote first working with a monthly team day in the office\n- Hardware of your choice and a refresh budget every two years\n- Private health insurance and a commuting allowance\n- A mentoring programme and a career conversation twice a year",
+      "required_skills_truth": [
+        "Node.js",
+        "TypeScript",
+        "Express.js",
+        "NestJS",
+        "REST API",
+        "MongoDB",
+        "Docker",
+        "Microservices",
+        "Integration Testing"
+      ]
+    },
+    {
+      "id": "pair-04",
+      "role": "React Frontend Developer",
+      "domain": "frontend",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        78,
+        92
+      ],
+      "rationale": "Every mandatory item (React, TypeScript, Redux, CSS, REST API, testing, accessibility) is evidenced with concrete production work and the seniority matches.",
+      "cv_text": "Candidate D\nFrontend Developer\n\nSUMMARY\nFrontend developer with four years of experience building accessible, data-heavy interfaces for logistics dashboards. I care about render performance, typed contracts between the client and the API, and keeping component libraries small enough to be understood.\n\nTECHNICAL SKILLS\nLanguages: JavaScript, TypeScript, HTML, CSS\nFrameworks: React, Next.js, Redux\nStyling: Sass, Tailwind CSS, Responsive Design, Web Accessibility\nTooling: Vite, Webpack, Git, GitHub Actions\nTesting: Unit Testing, End-to-End Testing\n\nEXPERIENCE\nFrontend Developer | Rota Lojistik Teknolojileri | June 2022 - Present\n- Rebuilt the shipment tracking dashboard in React and TypeScript; first contentful paint dropped from 3.4 s to 1.1 s.\n- Migrated 60 components from untyped JavaScript to TypeScript with no regressions reported in the following release.\n- Introduced a Redux slice pattern that removed 40% of the duplicated fetch logic across five screens.\n- Brought the customer portal to WCAG 2.1 AA on keyboard navigation and colour contrast after an external audit.\n\nJunior Frontend Developer | Piksel Yazılım | August 2020 - May 2022\n- Built responsive marketing pages with React, Sass and Tailwind CSS for six client brands.\n- Wrote component unit tests and a small end-to-end suite covering the checkout flow.\n\nPROJECTS\n- Chart Kit - An open source React chart wrapper with typed props and a keyboard accessible tooltip; used in three internal dashboards.\n- Form Builder - A Next.js demo that renders a form from a JSON schema and validates it against the same schema on submit.\n\nEDUCATION\nBSc, Software Engineering | İzmir University of Economics | 2016 - 2020",
+      "job_text": "React Frontend Developer\n\nTHE ROLE\nYou will own the customer facing side of our fleet management product together with two other frontend developers.\n\nRESPONSIBILITIES\n- Build and maintain screens in React and TypeScript\n- Keep shared state predictable with Redux\n- Consume REST API endpoints and handle their loading and error states honestly\n- Keep the interface responsive and accessible on tablets used in the field\n- Write unit tests for the components you ship\n\nREQUIREMENTS\n- At least 3 years of professional React development is required\n- Strong TypeScript, HTML and CSS fundamentals are mandatory\n- Experience with Redux or a comparable state container\n- Must be comfortable integrating REST API services\n- Responsive Design experience is essential\n- Unit Testing discipline\n- Git based collaboration\n\nPREFERRED QUALIFICATIONS\n- Next.js experience is a plus\n- Tailwind CSS familiarity is nice to have\n- Web Accessibility knowledge would be great\n- End-to-End Testing with Playwright or Cypress is desirable\n\nPERKS\n- Four weeks of fully remote work anywhere each year\n- A dedicated budget for conferences and technical training\n- Private health insurance, meal card and childcare support\n- One day a month reserved for open source contribution",
+      "required_skills_truth": [
+        "React",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Redux",
+        "REST API",
+        "Responsive Design",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-05",
+      "role": "Vue.js Frontend Developer",
+      "domain": "frontend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        66
+      ],
+      "rationale": "Aday deneyimli bir Angular geliştiricisi: dil, stil ve API tarafı birebir örtüşüyor ama ilanın merkezindeki Vue.js ekosistemi yalnızca yan projede kullanılmış.",
+      "cv_text": "Aday E\nFrontend Geliştirici\n\nHAKKIMDA\nKurumsal sigorta ekranları geliştiren, üç buçuk yıllık deneyime sahip bir frontend geliştiricisiyim. Günlük işimin tamamı Angular ve TypeScript ile geçiyor; bileşen mimarisi, form doğrulama ve erişilebilirlik konularında rahatım.\n\nTEKNİK YETKİNLİKLER\nDiller: TypeScript, JavaScript, HTML, CSS\nÇatılar: Angular, RxJS\nStil: Sass, Bootstrap, Responsive Design\nAraçlar: Webpack, Git, GitLab CI, Jira\nTest: Unit Testing\n\nİŞ DENEYİMİ\nFrontend Geliştirici | Deniz Sigorta Teknolojileri | Ocak 2022 - Günümüz\n- Angular ile poliçe teklif ekranını yeniden yazdım; teklif tamamlama süresi ortalama 7 dakikadan 4 dakikaya indi.\n- Otuz sekiz ortak bileşenden oluşan bir tasarım kütüphanesi kurdum ve altı ekibin kullanımına açtım.\n- REST API çağrılarını RxJS ile yeniden düzenleyerek gereksiz istek sayısını yüzde 45 azalttım.\n- Ekran okuyucu uyumluluğu için form etiketlerini ve odak sırasını düzelttim.\n\nJunior Frontend Geliştirici | Batı Yazılım | Eylül 2020 - Aralık 2021\n- HTML, CSS ve JavaScript ile duyarlı kurumsal sayfalar geliştirdim.\n- Bileşenler için birim testleri yazdım ve GitLab CI hattına ekledim.\n\nPROJELER\n- Bütçe Defteri - Vue.js ile yazdığım, aylık harcamaları kategori bazında gösteren kişisel bir uygulama; tarayıcı deposunda çevrim dışı çalışıyor.\n- Erişilebilir Takvim Bileşeni - Klavye ile tam gezilebilen, Angular için yazılmış açık kaynak bir takvim bileşeni.\n\nEĞİTİM\nLisans, Yönetim Bilişim Sistemleri | Anadolu Üniversitesi | 2016 - 2020",
+      "job_text": "Vue.js Frontend Geliştirici\n\nGÖREV TANIMI\nSaha ekiplerinin kullandığı iş emri uygulamasının arayüzünü geliştirecek bir frontend geliştirici arıyoruz.\n\nSORUMLULUKLAR\n- Vue.js ile bileşen tabanlı ekranlar geliştirmek\n- Durum yönetimini merkezî bir mağaza üzerinden kurgulamak\n- REST API uç noktalarını tüketmek ve hata durumlarını dürüstçe göstermek\n- Tablet ve telefonda çalışan duyarlı arayüzler üretmek\n- Bileşenler için birim testi yazmak\n\nARANAN NİTELİKLER\n- En az 3 yıl frontend geliştirme deneyimi zorunludur\n- Vue.js ile üretim projesi geliştirmiş olmak gereklidir\n- JavaScript ve TypeScript bilgisi şarttır\n- HTML ve CSS konusunda sağlam temel\n- REST API entegrasyonu deneyimi\n- Responsive Design pratiği\n- Git ile ekip içi çalışma\n\nTERCİH SEBEBİ\n- Nuxt deneyimi tercih sebebidir\n- Vite ile derleme hattı kurmuş olmak avantajdır\n- Unit Testing alışkanlığı artıdır\n\nYAN HAKLAR\n- Haftada iki gün ofis, üç gün uzaktan çalışma düzeni\n- Yıllık eğitim bütçesi ve konferans katılım desteği\n- Özel sağlık sigortası, yemek kartı ve ulaşım desteği\n- Ekip içi teknik paylaşım saatleri ve kod okuma günleri",
+      "required_skills_truth": [
+        "Vue.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "REST API",
+        "Responsive Design",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-06",
+      "role": "Frontend Developer (React)",
+      "domain": "frontend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        10,
+        30
+      ],
+      "rationale": "Aday bir grafik tasarımcı; arayüz estetiği güçlü ama ilanın zorunlu tuttuğu React, TypeScript ve test pratiğine dair hiçbir kanıt yok.",
+      "cv_text": "Aday F\nGrafik Tasarımcı\n\nHAKKIMDA\nDijital ürünler ve basılı işler için görsel kimlik üreten, beş yıllık deneyime sahip bir grafik tasarımcıyım. Son iki yılda çalışmalarımın ağırlığı mobil uygulama arayüz tasarımına kaydı.\n\nYETKİNLİKLER\nTasarım: Adobe Photoshop, Adobe Illustrator, Figma, InDesign\nArayüz: Tel kafes çizimi, prototipleme, tipografi, renk sistemleri\nTemel web: HTML, CSS (hazır şablon düzenleme seviyesinde)\nİçerik: WordPress panel kullanımı\nOfis: Excel, sunum hazırlama\n\nİŞ DENEYİMİ\nKıdemli Grafik Tasarımcı | Karma Tasarım Stüdyosu | Şubat 2022 - Günümüz\n- On dört marka için kurumsal kimlik kılavuzu hazırladım.\n- Bir bankacılık uygulamasının yeniden tasarımında yirmi dokuz ekranın görsel tasarımını üstlendim; kullanıcı testinde görev tamamlama oranı yüzde 71'den yüzde 89'a çıktı.\n- Figma bileşen kütüphanesi kurarak tasarım teslim süresini yüzde 30 kısalttım.\n\nGrafik Tasarımcı | Ada Reklam | Haziran 2019 - Ocak 2022\n- Sosyal medya görselleri, katalog ve ambalaj tasarımları ürettim.\n- Web sitesi tasarımlarını hazır HTML şablonları üzerinde CSS düzenlemeleriyle uyarladım.\n\nPROJELER\n- Sokak Hayvanları Rehberi - Gönüllü bir dernek için tasarladığım mobil uygulama arayüzü; tasarım Figma prototipi olarak teslim edildi.\n- Yerel Festival Kimliği - Afiş, bilet ve yönlendirme tabelalarını kapsayan bütünsel bir görsel kimlik çalışması.\n\nEĞİTİM\nLisans, Grafik Tasarım | Mimar Sinan Güzel Sanatlar Üniversitesi | 2014 - 2018",
+      "job_text": "Frontend Geliştirici (React)\n\nROLÜN KAPSAMI\nB2B analitik ürünümüzün arayüzünü geliştiren dört kişilik frontend ekibine katılacaksınız.\n\nSORUMLULUKLAR\n- React ve TypeScript ile veri yoğun ekranlar geliştirmek\n- Grafik ve tablo bileşenlerinin performansını ölçmek ve iyileştirmek\n- REST API uç noktalarını tüketmek, yükleme ve hata durumlarını yönetmek\n- Bileşenler için birim testi yazmak ve kod incelemesine katılmak\n- Tasarım ekibiyle birlikte bileşen kütüphanesini büyütmek\n\nARANAN NİTELİKLER\n- En az 3 yıl React ile profesyonel geliştirme deneyimi zorunludur\n- TypeScript bilgisi gereklidir\n- HTML ve CSS konusunda güçlü temel şarttır\n- REST API entegrasyonu deneyimi\n- Unit Testing yazma alışkanlığı\n- Git ile sürüm kontrolü\n- Lisans derecesi\n\nTERCİH SEBEBİ\n- Redux veya benzeri bir durum yönetimi kütüphanesi deneyimi tercih sebebidir\n- Data Visualization kütüphaneleriyle çalışmış olmak avantajdır\n- Web Accessibility bilgisi artıdır\n\nSUNDUKLARIMIZ\n- Esnek başlangıç saati ve hibrit çalışma modeli\n- Kişi başı yıllık kitap, kurs ve sertifika bütçesi\n- Tamamlayıcı sağlık sigortası ve yemek desteği\n- Her sürüm sonrası birlikte yapılan değerlendirme toplantıları",
+      "required_skills_truth": [
+        "React",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "REST API",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-07",
+      "role": "Data Scientist",
+      "domain": "data-science",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın istediği klasik veri bilimi yığınının tamamını (Python, pandas, scikit-learn, SQL, istatistik, A/B testi) ölçülebilir sonuçlarla kanıtlıyor.",
+      "cv_text": "Aday G\nVeri Bilimci\n\nHAKKIMDA\nPerakende ve abonelik ürünlerinde tahminleme ve segmentasyon modelleri kuran, dört yıllık deneyime sahip bir veri bilimciyim. Bir modeli üretime almadan önce ölçülebilir bir iş metriğine bağlamayı ve A/B testiyle doğrulamayı şart koşarım.\n\nTEKNİK YETKİNLİKLER\nDiller: Python, SQL, R\nKütüphaneler: pandas, NumPy, scikit-learn, XGBoost, Matplotlib, Seaborn, SciPy\nYöntem: Statistics, Feature Engineering, Model Evaluation, A/B Testing, Time Series Analysis\nAraçlar: Jupyter, Git, Docker, MLflow\nVeritabanı: PostgreSQL, BigQuery\n\nİŞ DENEYİMİ\nVeri Bilimci | Kuzey Perakende Grubu | Mayıs 2022 - Günümüz\n- Müşteri kaybı tahmin modelini XGBoost ile kurdum; kampanya hedeflemesinde kayıp oranı çeyrek bazında yüzde 4,2 azaldı.\n- Mağaza bazlı talep tahmini için zaman serisi modeli geliştirdim; fazla stok maliyeti yıllık 3,1 milyon TL düştü.\n- A/B testi tasarımını standartlaştıran bir kılavuz yazdım ve dört ekipte uygulanmasını sağladım.\n- Model çıktılarının izlenmesi için MLflow deney kaydı ve haftalık kayma raporu kurdum.\n\nVeri Analisti | Marmara Dijital | Ağustos 2020 - Nisan 2022\n- SQL ile günlük 12 milyon satırlık işlem tablosundan özet tablolar ürettim.\n- scikit-learn ile ilk müşteri segmentasyonunu yaptım; pazarlama e-postalarında tıklanma oranı yüzde 19 arttı.\n\nPROJELER\n- Fiyat Esnekliği Panosu - pandas ve Matplotlib ile kategorilerin fiyat esnekliğini gösteren bir çalışma; iki kategoride fiyat politikası değişti.\n- Anket Kümeleme - SciPy ve scikit-learn ile 40 bin anket yanıtını beş davranış kümesine ayıran açık kaynak defter.\n\nEĞİTİM\nYüksek Lisans, İstatistik | Orta Doğu Teknik Üniversitesi | 2018 - 2020\nLisans, Endüstri Mühendisliği | Hacettepe Üniversitesi | 2014 - 2018",
+      "job_text": "Veri Bilimci\n\nPOZİSYONUN AMACI\nAbonelik ürünümüzün fiyatlandırma ve elde tutma kararlarını veriye dayandıracak bir veri bilimci arıyoruz.\n\nSORUMLULUKLAR\n- Müşteri davranışını açıklayan tahmin modelleri kurmak ve değerlendirmek\n- Deney tasarımı yapmak, sonuçları istatistiksel olarak yorumlamak\n- Veri ambarından özellik üretmek ve bunları tekrar kullanılabilir hâle getirmek\n- Model sonuçlarını iş birimlerine anlaşılır grafiklerle anlatmak\n- Üretime alınan modellerin performansını izlemek\n\nARANAN NİTELİKLER\n- En az 3 yıl veri bilimi deneyimi zorunludur\n- Python ve pandas ile veri işleme yetkinliği gereklidir\n- scikit-learn ile model kurma deneyimi şarttır\n- SQL ile karmaşık sorgu yazabilmek\n- Statistics ve hipotez testleri konusunda sağlam temel\n- A/B Testing tasarlamış olmak\n- Model Evaluation metriklerine hâkimiyet\n- İstatistik, Matematik veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- XGBoost veya LightGBM deneyimi tercih sebebidir\n- Time Series Analysis bilgisi avantajdır\n- MLflow ile deney takibi artıdır\n\nYAN HAKLAR\n- Hibrit çalışma ve yılda dört hafta tam uzaktan çalışma hakkı\n- Donanım seçim özgürlüğü ve yıllık ekipman yenileme bütçesi\n- Özel sağlık sigortası ile aile kapsamı seçeneği\n- Mentorluk programı ve altı ayda bir kariyer görüşmesi",
+      "required_skills_truth": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "SQL",
+        "Statistics",
+        "A/B Testing",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "id": "pair-08",
+      "role": "Data Scientist (NLP)",
+      "domain": "data-science",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        66
+      ],
+      "rationale": "Solid classical data-science foundation overlaps with the posting, but the NLP core the role is built around (spaCy, Transformers, PyTorch) is missing.",
+      "cv_text": "Candidate H\nData Scientist\n\nSUMMARY\nData scientist with three years of experience in insurance pricing and fraud detection. My work is tabular: gradient boosted trees, careful feature engineering and honest cross-validation. I have not yet worked on text data in production.\n\nTECHNICAL SKILLS\nLanguages: Python, SQL\nLibraries: pandas, NumPy, scikit-learn, LightGBM, Matplotlib, Seaborn\nMethods: Statistics, Feature Engineering, Model Evaluation, Time Series Analysis\nTools: Jupyter, Git, Docker\nDatabases: PostgreSQL, Snowflake\n\nEXPERIENCE\nData Scientist | Anadolu Sigorta Analitik | March 2023 - Present\n- Built a claim fraud scoring model with LightGBM; the investigation team's hit rate rose from 11% to 27%.\n- Rewrote the pricing feature pipeline in pandas, cutting monthly refresh time from 6 hours to 40 minutes.\n- Ran nested cross-validation to expose an optimistic 8-point AUC gap in the previous model and documented the correction.\n\nJunior Data Scientist | Ova Analitik | February 2022 - February 2023\n- Wrote SQL extracts over a 90 million row policy table and maintained the analyst-facing views.\n- Produced churn dashboards with Matplotlib and Seaborn reviewed weekly by the retention team.\n\nPROJECTS\n- Claims Triage Notebook - A reproducible scikit-learn pipeline that ranks incoming claims by expected review effort.\n- Fair Pricing Audit - An analysis measuring whether a pricing model's errors are distributed evenly across age groups.\n\nEDUCATION\nBSc, Statistics | Ege University | 2017 - 2021\nGPA: 3.41/4.00",
+      "job_text": "Data Scientist - Natural Language Processing\n\nTHE ROLE\nOur support platform receives 40,000 free-text tickets a month and we want to turn them into structured signal.\n\nRESPONSIBILITIES\n- Build classification and extraction models over Turkish and English support tickets\n- Fine-tune transformer models and evaluate them against a human labelled set\n- Design the annotation guideline together with the support operations team\n- Ship models behind a REST API and monitor their drift\n- Present findings to product managers every sprint\n\nREQUIREMENTS\n- At least 3 years of applied data science experience is required\n- Strong Python and pandas skills are mandatory\n- Natural Language Processing experience is essential\n- Hands-on experience with spaCy or NLTK is required\n- Must have fine-tuned models with Transformers or PyTorch\n- scikit-learn and Model Evaluation fundamentals\n- SQL for building training sets\n- Statistics and experiment design\n\nPREFERRED QUALIFICATIONS\n- Hugging Face model hub familiarity is a plus\n- Named Entity Recognition project experience is desirable\n- Docker packaging is nice to have\n\nPERKS\n- Four weeks of fully remote work anywhere each year\n- A dedicated budget for conferences and technical training\n- Private health insurance, meal card and childcare support\n- One day a month reserved for open source contribution",
+      "required_skills_truth": [
+        "Python",
+        "pandas",
+        "Natural Language Processing",
+        "spaCy",
+        "NLTK",
+        "Transformers",
+        "PyTorch",
+        "scikit-learn",
+        "Model Evaluation",
+        "SQL",
+        "Statistics"
+      ]
+    },
+    {
+      "id": "pair-09",
+      "role": "Data Scientist",
+      "domain": "data-science",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        32
+      ],
+      "rationale": "The candidate is a survey-based market researcher working in SPSS and Excel; none of the posting's programming or machine-learning requirements are evidenced.",
+      "cv_text": "Candidate I\nMarket Research Analyst\n\nSUMMARY\nMarket research analyst with five years of experience designing consumer surveys and reporting their results to brand teams. My work is questionnaire design, fieldwork supervision and descriptive reporting rather than software development.\n\nSKILLS\nResearch: questionnaire design, sampling plans, focus group moderation, conjoint studies\nAnalysis: SPSS, Excel (pivot tables, advanced formulas), Power BI\nReporting: PowerPoint storytelling, dashboard layout\nLanguages: Turkish (native), English (advanced)\n\nEXPERIENCE\nSenior Market Research Analyst | Pusula Araştırma | January 2022 - Present\n- Ran 34 nationwide brand tracking waves with a field team of eleven interviewers.\n- Redesigned the brand health questionnaire, cutting average interview length from 24 to 15 minutes without losing a tracked metric.\n- Built Power BI dashboards that let brand managers filter tracking results by region and age band.\n\nMarket Research Analyst | Beyaz Danışmanlık | September 2019 - December 2021\n- Analysed survey data in SPSS and produced monthly category reports for four FMCG clients.\n- Coordinated a shelf audit across 210 stores and reconciled the collected data in Excel.\n\nPROJECTS\n- Price Perception Study - A conjoint study on packaged coffee that informed a client's price ladder for the following year.\n- Regional Trust Index - A recurring survey measuring consumer trust across seven regions, reported quarterly.\n\nEDUCATION\nBA, Business Administration | Marmara University | 2015 - 2019\n\nCERTIFICATIONS\nSurvey Methodology Fundamentals - professional training, 2021",
+      "job_text": "Veri Bilimci\n\nŞİRKET HAKKINDA\nOnline market teslimat platformumuzun karar sistemlerini kuran veri ekibine katılacak bir veri bilimci arıyoruz.\n\nSORUMLULUKLAR\n- Teslimat süresi ve talep tahmini modelleri geliştirmek\n- Model çıktısını üretim servislerine açmak ve performansını izlemek\n- Veri ambarındaki tabloları modelleme için hazırlamak\n- Deney tasarlamak ve sonuçlarını istatistiksel olarak raporlamak\n\nARANAN NİTELİKLER\n- En az 3 yıl Python ile veri bilimi deneyimi zorunludur\n- pandas ve NumPy ile veri işleme gereklidir\n- scikit-learn ile Machine Learning modeli kurmuş olmak şarttır\n- SQL ile karmaşık sorgu yazabilmek zorunludur\n- Statistics ve hipotez testi bilgisi\n- Model Evaluation metriklerine hâkimiyet\n- İstatistik, Matematik, Bilgisayar Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- Docker ile model paketleme deneyimi tercih sebebidir\n- Apache Airflow ile veri hattı kurmuş olmak avantajdır\n- Data Visualization araçlarına aşinalık artıdır\n\nYAN HAKLAR\n- Haftada iki gün ofis, üç gün uzaktan çalışma düzeni\n- Yıllık eğitim bütçesi ve konferans katılım desteği\n- Özel sağlık sigortası, yemek kartı ve ulaşım desteği\n- Ekip içi teknik paylaşım saatleri ve kod okuma günleri",
+      "required_skills_truth": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "scikit-learn",
+        "Machine Learning",
+        "SQL",
+        "Statistics",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "id": "pair-10",
+      "role": "Machine Learning Engineer",
+      "domain": "machine-learning",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        78,
+        92
+      ],
+      "rationale": "The candidate has shipped and operated recommendation models end to end and covers every mandatory item including PyTorch, MLOps and Kubernetes serving.",
+      "cv_text": "Candidate J\nMachine Learning Engineer\n\nSUMMARY\nMachine learning engineer with five years of experience taking recommendation and ranking models from a notebook to a served endpoint. I own training pipelines, serving latency and the monitoring that tells us when a model has gone stale.\n\nTECHNICAL SKILLS\nLanguages: Python, SQL, Go\nML: PyTorch, TensorFlow, scikit-learn, Recommendation Systems, Deep Learning, Feature Engineering, Model Evaluation\nMLOps: MLflow, Docker, Kubernetes, Apache Airflow, Monitoring, Prometheus\nData: pandas, NumPy, Apache Spark, PostgreSQL, Redis\nServing: FastAPI, REST API, ONNX\n\nEXPERIENCE\nMachine Learning Engineer | Adım Ticaret Platformu | April 2022 - Present\n- Replaced a popularity baseline with a two-tower retrieval model in PyTorch; add-to-cart rate from recommendations rose 21% in a four-week A/B test.\n- Served the ranking model behind FastAPI on Kubernetes at p99 latency of 38 ms under 2,300 requests per second.\n- Built the retraining pipeline in Apache Airflow with MLflow run tracking and automatic rollback on offline metric regression.\n- Added feature drift monitoring in Prometheus that caught a broken upstream feed within 20 minutes.\n\nData Scientist | Yelken Analitik | June 2020 - March 2022\n- Trained churn and propensity models with scikit-learn and exported them to ONNX for the serving team.\n- Wrote Apache Spark jobs that aggregate 400 GB of clickstream into daily training features.\n\nPROJECTS\n- Session Recommender - An open source sequential recommender in PyTorch with a reproducible benchmark against three public datasets.\n\nEDUCATION\nMSc, Computer Engineering | Boğaziçi University | 2018 - 2020\nBSc, Computer Engineering | Boğaziçi University | 2014 - 2018",
+      "job_text": "Machine Learning Engineer\n\nTHE ROLE\nYou will own the models that decide what our marketplace shows on the home page, from training data to served response.\n\nRESPONSIBILITIES\n- Train and evaluate ranking and retrieval models\n- Build reproducible training pipelines and schedule them\n- Serve models behind low latency endpoints and keep them within the latency budget\n- Monitor feature and prediction drift and act on it\n- Work with backend engineers on the integration contract\n\nREQUIREMENTS\n- At least 4 years of applied machine learning experience is required\n- Strong Python skills are mandatory\n- Production experience with PyTorch or TensorFlow is essential\n- Must have deployed models with Docker and Kubernetes\n- Experience building pipelines with Apache Airflow or a comparable orchestrator\n- SQL and pandas for training data preparation\n- Model Evaluation and offline/online metric alignment\n- MLOps practices including experiment tracking and Monitoring\n\nPREFERRED QUALIFICATIONS\n- Recommendation Systems experience is a plus\n- MLflow familiarity is desirable\n- Apache Spark for large scale feature computation is nice to have\n\nBENEFITS\n- Flexible start times and a hybrid working model\n- A yearly budget for books, courses and certifications\n- Private health insurance including family cover\n- A retrospective after every release, with time to act on it",
+      "required_skills_truth": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Docker",
+        "Kubernetes",
+        "Apache Airflow",
+        "SQL",
+        "pandas",
+        "Model Evaluation",
+        "MLOps",
+        "Monitoring"
+      ]
+    },
+    {
+      "id": "pair-11",
+      "role": "Computer Vision Engineer",
+      "domain": "machine-learning",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52,
+        68
+      ],
+      "rationale": "Akademik görüntü işleme derinliği ilanın model tarafını karşılıyor; ancak ilan üretim tarafını (Docker, ONNX, uçta çalıştırma) zorunlu tutuyor ve adayın bu tarafta kanıtı yok.",
+      "cv_text": "Aday K\nGörüntü İşleme Araştırmacısı\n\nHAKKIMDA\nTıbbi görüntülerde bölütleme ve sınıflandırma üzerine çalışan, üç yıllık araştırma deneyimine sahip bir görüntü işleme araştırmacısıyım. Çalışmalarım ağırlıklı olarak model mimarisi, veri artırma ve nicel değerlendirme üzerine yoğunlaşıyor.\n\nTEKNİK YETKİNLİKLER\nDiller: Python, MATLAB\nModelleme: PyTorch, Keras, CNN, Deep Learning, Image Segmentation, Transfer Learning\nGörüntü: OpenCV, scikit-image, veri artırma teknikleri\nAnaliz: NumPy, SciPy, Matplotlib, Model Evaluation\nAraçlar: Jupyter, Git, Linux\n\nİŞ DENEYİMİ\nAraştırma Görevlisi | Ege Üniversitesi Biyomedikal Görüntüleme Laboratuvarı | Ekim 2022 - Günümüz\n- Akciğer tomografilerinde nodül bölütlemesi için U-Net tabanlı bir model eğittim; Dice skoru 0,71'den 0,84'e çıktı.\n- Etiketli veri kıtlığını aşmak için transfer öğrenme ve veri artırma protokolü tasarladım; eğitim seti ihtiyacı yüzde 40 azaldı.\n- İki hakemli konferans bildirisi yazdım ve laboratuvarın değerlendirme betiklerini yeniden kullanılabilir hâle getirdim.\n\nAraştırma Asistanı | Ege Üniversitesi | Eylül 2021 - Eylül 2022\n- OpenCV ile mikroskop görüntülerinde hücre sayımı yapan yarı otomatik bir araç geliştirdim.\n- Model karşılaştırmaları için tekrarlanabilir deney defterleri hazırladım.\n\nPROJELER\n- Retina Damar Haritalama - PyTorch ve OpenCV ile retina görüntülerinde damar ağını çıkaran açık kaynak çalışma; halka açık veri setinde 0,79 F1 elde etti.\n- Nöbet Görüntü Etiketleyici - Laboratuvar içi kullanım için yazılmış, klavye kısayollarıyla hızlı etiketleme yapan basit bir arayüz.\n\nEĞİTİM\nYüksek Lisans, Elektrik-Elektronik Mühendisliği | Ege Üniversitesi | 2021 - 2023\nLisans, Elektronik Mühendisliği | Ege Üniversitesi | 2017 - 2021",
+      "job_text": "Görüntü İşleme Mühendisi\n\nGÖREV TANIMI\nÜretim hattında kalite kontrol yapan kamera sistemimizin modellerini geliştirecek bir mühendis arıyoruz.\n\nSORUMLULUKLAR\n- Kusur tespiti için nesne tespiti ve bölütleme modelleri eğitmek\n- Modelleri fabrika kenarındaki cihazlarda çalışacak biçimde optimize etmek\n- Etiketleme sürecini tasarlamak ve etiket kalitesini ölçmek\n- Model çıktısını üretim hattı yazılımına REST API üzerinden açmak\n- Sahadan gelen hatalı örneklerle modeli düzenli olarak yenilemek\n\nARANAN NİTELİKLER\n- En az 3 yıl Computer Vision alanında deneyim zorunludur\n- Python ve PyTorch ile model eğitmiş olmak gereklidir\n- OpenCV ile görüntü ön işleme deneyimi şarttır\n- Deep Learning ve CNN mimarilerine hâkimiyet\n- Modelleri Docker ile paketleyip dağıtmış olmak zorunludur\n- ONNX veya benzeri bir çalıştırma biçimiyle model optimizasyonu\n- Model Evaluation metriklerini doğru kurgulayabilmek\n- Elektronik Mühendisliği, Bilgisayar Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- YOLO ailesinden modellerle çalışmış olmak tercih sebebidir\n- Image Segmentation deneyimi avantajdır\n- MLflow ile deney takibi artıdır\n\nYAN HAKLAR\n- Hibrit çalışma ve yılda dört hafta tam uzaktan çalışma hakkı\n- Donanım seçim özgürlüğü ve yıllık ekipman yenileme bütçesi\n- Özel sağlık sigortası ile aile kapsamı seçeneği\n- Mentorluk programı ve altı ayda bir kariyer görüşmesi",
+      "required_skills_truth": [
+        "Computer Vision",
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "Deep Learning",
+        "CNN",
+        "Docker",
+        "ONNX",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "id": "pair-12",
+      "role": "MLOps Engineer",
+      "domain": "machine-learning",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        34
+      ],
+      "rationale": "Aday tamamen arayüz tarafında çalışmış bir frontend geliştirici; ilanın istediği model yaşam döngüsü, orkestrasyon ve altyapı yetkinliklerinin hiçbiri CV'de yok.",
+      "cv_text": "Aday L\nFrontend Geliştirici\n\nHAKKIMDA\nE-ticaret arayüzleri geliştiren, üç yıllık deneyime sahip bir frontend geliştiricisiyim. İşimin merkezinde bileşen tasarımı, tarayıcı performansı ve mobil uyumluluk var.\n\nTEKNİK YETKİNLİKLER\nDiller: JavaScript, TypeScript, HTML, CSS\nÇatılar: React, Next.js, Redux\nStil: Tailwind CSS, Sass, Responsive Design\nAraçlar: Vite, Webpack, Git, GitHub, Jira\nTest: Unit Testing, End-to-End Testing\n\nİŞ DENEYİMİ\nFrontend Geliştirici | Sepet Ticaret | Temmuz 2022 - Günümüz\n- Ürün listeleme sayfasını React ile yeniden yazdım; mobilde ilk anlamlı boyama süresi 2,9 saniyeden 1,2 saniyeye indi.\n- Ödeme akışını üç adımdan iki adıma indiren arayüzü geliştirdim; sepet terk oranı yüzde 6,4 azaldı.\n- Yirmi iki ortak bileşenden oluşan bir kütüphane kurdum ve dokümantasyonunu yazdım.\n\nJunior Frontend Geliştirici | Nar Yazılım | Haziran 2021 - Haziran 2022\n- Next.js ile pazarlama sayfaları geliştirdim ve arama motoru görünürlüğünü iyileştirdim.\n- Bileşenler için birim testleri yazdım.\n\nPROJELER\n- Tarif Defteri - Next.js ve Tailwind CSS ile yazılmış, çevrim dışı çalışabilen kişisel tarif uygulaması.\n- Klavye Kısayol Rehberi - React ile yazılmış, uygulama içi kısayolları listeleyen küçük bir açık kaynak bileşen.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Sakarya Üniversitesi | 2017 - 2021",
+      "job_text": "MLOps Mühendisi\n\nROLÜN KAPSAMI\nVeri bilimi ekibinin ürettiği modelleri güvenilir biçimde üretime taşıyan platformu kuracaksınız.\n\nSORUMLULUKLAR\n- Model eğitim ve dağıtım hatlarını tasarlamak ve işletmek\n- Deney takibi, model kayıt defteri ve sürümleme altyapısını kurmak\n- Model servislerinin gecikme ve kayma metriklerini izlemek\n- Altyapıyı kod olarak tanımlamak ve tekrarlanabilir hâle getirmek\n- Veri bilimcilere geliştirme ortamı sağlamak\n\nARANAN NİTELİKLER\n- En az 3 yıl MLOps veya platform mühendisliği deneyimi zorunludur\n- Python ile araç geliştirmiş olmak gereklidir\n- Docker ve Kubernetes ile üretim deneyimi şarttır\n- Apache Airflow veya benzeri bir orkestrasyon aracı deneyimi\n- MLflow ile model kayıt defteri kurmuş olmak\n- Terraform ile altyapı tanımlama\n- Prometheus ve Grafana ile izleme kurgusu\n- Linux ve CI/CD hatlarına hâkimiyet\n\nTERCİH SEBEBİ\n- AWS veya GCP üzerinde çalışmış olmak tercih sebebidir\n- PyTorch model servis etme deneyimi avantajdır\n- Feature store kurulumu artıdır\n\nOLANAKLAR\n- Uzaktan ağırlıklı çalışma, ayda iki gün ofis buluşması\n- Konferans ve eğitim katılımları için ayrılmış yıllık bütçe\n- Özel sağlık sigortası, yemek kartı ve kreş desteği\n- Açık kaynağa katkı için ayda bir gün ayrılmış zaman",
+      "required_skills_truth": [
+        "MLOps",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Apache Airflow",
+        "MLflow",
+        "Terraform",
+        "Prometheus",
+        "Grafana",
+        "Linux",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "pair-13",
+      "role": "DevOps Engineer",
+      "domain": "devops",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        77,
+        91
+      ],
+      "rationale": "Aday ilanın zorunlu tuttuğu Kubernetes, Terraform, CI/CD ve izleme yığınının tamamını üretimde işletmiş ve süre beklentisini aşıyor.",
+      "cv_text": "Aday M\nDevOps Mühendisi\n\nHAKKIMDA\nKonteynerleştirilmiş servisleri üretimde işleten, beş yıllık deneyime sahip bir DevOps mühendisiyim. Altyapıyı kod olarak tanımlamayı, her değişikliği gözden geçirilebilir kılmayı ve nöbet yükünü ölçülebilir biçimde azaltmayı iş edindim.\n\nTEKNİK YETKİNLİKLER\nKonteyner: Docker, Kubernetes, Helm\nAltyapı: Terraform, Ansible, AWS, Linux Administration\nCI/CD: GitLab CI, GitHub Actions, Jenkins, CI/CD\nİzleme: Prometheus, Grafana, Monitoring\nAğ ve sunucu: Nginx, Linux, Bash\nBetik: Python, Bash\n\nİŞ DENEYİMİ\nDevOps Mühendisi | Girdap Bulut Hizmetleri | Şubat 2022 - Günümüz\n- Otuz dört servisi Kubernetes üzerine taşıdım; dağıtım süresi ortalama 26 dakikadan 4 dakikaya indi.\n- Tüm bulut kaynaklarını Terraform modüllerine çevirdim; el ile yapılan değişiklik sayısı ayda 19'dan sıfıra düştü.\n- Prometheus ve Grafana ile hizmet seviyesi göstergelerini kurdum; gece uyandıran alarm sayısı ayda 12'den 3'e indi.\n- GitLab CI hatlarını yeniden yazarak ortalama derleme süresini yüzde 55 kısalttım.\n\nSistem Mühendisi | Kavşak Bilişim | Ocak 2020 - Ocak 2022\n- Ansible ile 140 sunucunun yapılandırmasını standartlaştırdım.\n- Nginx önünde yük dengeleme ve sertifika yenileme otomasyonu kurdum.\n- Docker ile eski uygulamaları konteynerleştirerek sunucu sayısını yüzde 30 azalttım.\n\nPROJELER\n- Küme Maliyet Raporu - Python ile yazılmış, Kubernetes ad alanları bazında kaynak maliyetini raporlayan araç; ekipler kendi tüketimlerini görmeye başladı.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Dokuz Eylül Üniversitesi | 2015 - 2019",
+      "job_text": "DevOps Mühendisi\n\nŞİRKET HAKKINDA\nSağlık kuruluşlarına randevu ve tele-tıp servisleri sağlayan bir teknoloji şirketiyiz.\n\nSORUMLULUKLAR\n- Kubernetes kümelerini işletmek ve kapasite planlaması yapmak\n- Altyapıyı Terraform ile kod olarak tanımlamak\n- CI/CD hatlarını kurmak ve derleme sürelerini düşürmek\n- İzleme ve alarm kurgusunu sahiplenmek\n- Olay sonrası incelemelere katılmak ve tekrarını engelleyecek işleri açmak\n\nARANAN NİTELİKLER\n- En az 4 yıl DevOps veya sistem mühendisliği deneyimi zorunludur\n- Docker ve Kubernetes ile üretim deneyimi gereklidir\n- Terraform ile altyapı tanımlamış olmak şarttır\n- CI/CD hattı kurma deneyimi (GitLab CI, GitHub Actions veya Jenkins)\n- Linux sistem yönetimi bilgisi zorunludur\n- Prometheus ve Grafana ile izleme kurmuş olmak\n- Bash veya Python ile otomasyon yazabilmek\n- AWS üzerinde çalışmış olmak\n\nTERCİH SEBEBİ\n- Ansible deneyimi tercih sebebidir\n- Nginx yapılandırması avantajdır\n- Güvenlik taramalarını hatta eklemiş olmak artıdır\n\nYAN HAKLAR\n- Haftada iki gün ofis, üç gün uzaktan çalışma düzeni\n- Yıllık eğitim bütçesi ve konferans katılım desteği\n- Özel sağlık sigortası, yemek kartı ve ulaşım desteği\n- Ekip içi teknik paylaşım saatleri ve kod okuma günleri",
+      "required_skills_truth": [
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "GitLab CI",
+        "GitHub Actions",
+        "Jenkins",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Bash",
+        "Python",
+        "AWS"
+      ]
+    },
+    {
+      "id": "pair-14",
+      "role": "Site Reliability Engineer",
+      "domain": "devops",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        66
+      ],
+      "rationale": "Deep Linux and automation experience transfers directly, but the container orchestration and infrastructure-as-code half of the role has only been touched at a hobby level.",
+      "cv_text": "Candidate N\nSystems Administrator\n\nSUMMARY\nSystems administrator with seven years of experience keeping on-premise Linux fleets healthy for a university and a manufacturing group. I automate what I have to repeat, and I have carried a pager for six of those seven years.\n\nTECHNICAL SKILLS\nOperating systems: Linux, Linux Administration, Windows Server\nAutomation: Bash, Python, Ansible, cron\nServices: Nginx, Apache HTTP Server, Postfix, OpenLDAP\nNetworking: DNS, DHCP, VLAN configuration, firewall rules\nMonitoring: Prometheus, Grafana, Zabbix, Monitoring\nOther: Git, MySQL, PostgreSQL backups\n\nEXPERIENCE\nSenior Systems Administrator | Karabük Sanayi Grubu | May 2021 - Present\n- Maintain 210 Linux servers across three sites, including patching windows and disaster recovery drills.\n- Wrote Ansible roles for base hardening; a new server now reaches the approved baseline in 9 minutes instead of half a day.\n- Replaced an ageing Nagios setup with Prometheus and Grafana; false alerts dropped from roughly 30 to 4 per week.\n- Recovered the ERP database after a storage controller failure with 11 minutes of data loss against a 60 minute objective.\n\nSystems Administrator | Fırat Üniversitesi Bilgi İşlem | September 2017 - April 2021\n- Ran the campus mail, DNS and web hosting services for 24,000 users.\n- Automated student account provisioning with Python, removing about 15 hours of manual work each semester.\n\nPROJECTS\n- Home Lab - A three node Docker Compose setup I use to try out self hosted services and practise backups.\n\nEDUCATION\nBSc, Computer Engineering | Fırat University | 2013 - 2017",
+      "job_text": "Site Reliability Engineer\n\nTHE ROLE\nOur platform runs on Kubernetes across two regions and we need an SRE who can make its reliability measurable rather than anecdotal.\n\nRESPONSIBILITIES\n- Define and track service level objectives with the product teams\n- Operate and upgrade Kubernetes clusters\n- Express all infrastructure as code and review changes to it\n- Improve the alerting so that every page is actionable\n- Lead incident reviews and follow up on the actions they produce\n\nREQUIREMENTS\n- At least 4 years of operating production systems is required\n- Strong Linux and Linux Administration skills are mandatory\n- Production Kubernetes experience is essential\n- Must have used Terraform for infrastructure as code\n- Docker container experience is required\n- Prometheus and Grafana based Monitoring\n- Automation in Bash or Python\n- Experience with a public cloud such as AWS or GCP\n\nPREFERRED QUALIFICATIONS\n- Ansible configuration management is a plus\n- Service mesh experience is desirable\n- CI/CD pipeline ownership is nice to have\n\nBENEFITS\n- Flexible start times and a hybrid working model\n- A yearly budget for books, courses and certifications\n- Private health insurance including family cover\n- A retrospective after every release, with time to act on it",
+      "required_skills_truth": [
+        "Linux",
+        "Linux Administration",
+        "Kubernetes",
+        "Terraform",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Monitoring",
+        "Bash",
+        "Python",
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "id": "pair-15",
+      "role": "DevOps Engineer (AWS)",
+      "domain": "devops",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        34
+      ],
+      "rationale": "A manual software tester with no infrastructure, cloud or automation background applying to an infrastructure-heavy role; only Git and Linux basics overlap.",
+      "cv_text": "Candidate O\nManual Software Tester\n\nSUMMARY\nManual software tester with three years of experience in retail banking applications. I write and execute test cases, reproduce defects precisely and keep the regression suite documentation current.\n\nSKILLS\nTesting: test case design, exploratory testing, regression testing, defect reporting\nTools: Jira, Confluence, TestRail, Postman\nOther: SQL (basic SELECT queries), Git (checkout and branch), Excel\nDomain: card payments, loan origination flows\n\nEXPERIENCE\nSoftware Tester | Batı Bankacılık Çözümleri | March 2022 - Present\n- Own the regression pack for the card management module: 640 test cases across four release trains.\n- Reported 380 defects with reproduction steps; 92% were accepted without a request for clarification.\n- Coordinated user acceptance testing with two business units for six releases.\n\nJunior Software Tester | Ada Yazılım | February 2021 - February 2022\n- Executed smoke and regression suites for a loan origination web application.\n- Verified API responses manually with Postman against the documented contract.\n\nPROJECTS\n- Regression Pack Cleanup - Reviewed and retired 190 duplicated or obsolete test cases, cutting a full regression run from five days to three.\n\nEDUCATION\nBSc, Industrial Engineering | Eskişehir Osmangazi University | 2016 - 2020\n\nCERTIFICATIONS\nISTQB Certified Tester Foundation Level, 2021",
+      "job_text": "DevOps Engineer - AWS\n\nWHAT YOU WILL DO\n- Own our AWS accounts and the Terraform code that describes them\n- Operate Kubernetes workloads and their autoscaling behaviour\n- Build and maintain CI/CD pipelines in GitHub Actions\n- Automate operational chores in Python and Bash\n- Keep monitoring and on-call rotations meaningful\n\nREQUIREMENTS\n- At least 4 years of DevOps or infrastructure engineering experience is required\n- Deep AWS knowledge is mandatory\n- Terraform experience is essential\n- Must have run Kubernetes and Docker in production\n- Strong Linux administration skills are required\n- CI/CD pipeline experience with GitHub Actions or GitLab CI\n- Scripting in Python or Bash\n- Prometheus and Grafana based monitoring\n\nNICE TO HAVE\n- Serverless architecture experience is a plus\n- Ansible is desirable\n- Cost optimisation experience would be great\n\nWHAT WE OFFER\n- Remote first working with a monthly team day in the office\n- Hardware of your choice and a refresh budget every two years\n- Private health insurance and a commuting allowance\n- A mentoring programme and a career conversation twice a year",
+      "required_skills_truth": [
+        "AWS",
+        "Terraform",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "CI/CD",
+        "GitHub Actions",
+        "GitLab CI",
+        "Python",
+        "Bash",
+        "Prometheus",
+        "Grafana"
+      ]
+    },
+    {
+      "id": "pair-16",
+      "role": "Android Developer (Kotlin)",
+      "domain": "mobile",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın zorunlu Kotlin, Android, REST API ve test maddelerinin tamamını yayınlanmış uygulamalarla kanıtlıyor; süre beklentisini de karşılıyor.",
+      "cv_text": "Aday P\nAndroid Geliştirici\n\nHAKKIMDA\nGoogle Play'de toplam 1,4 milyon indirmeye ulaşmış uygulamalar geliştiren, dört yıllık deneyime sahip bir Android geliştiricisiyim. Kotlin, temiz mimari ve çevrim dışı çalışabilen istemciler benim çalışma alanım.\n\nTEKNİK YETKİNLİKLER\nDiller: Kotlin, Java\nPlatform: Android, Jetpack Compose, Room, WorkManager\nAğ: REST API, Retrofit, WebSocket, OAuth 2.0\nTest: Unit Testing, End-to-End Testing, Test Automation\nAraçlar: Git, GitLab CI, Jira, Firebase Crashlytics\n\nİŞ DENEYİMİ\nKıdemli Android Geliştirici | Kervan Mobil | Mart 2022 - Günümüz\n- Kargo takip uygulamasını Jetpack Compose ile yeniden yazdım; çökme oranı yüzde 1,9'dan yüzde 0,3'e indi.\n- Çevrim dışı kuyruk mekanizması kurdum; kapsama alanı dışında oluşturulan iş emirleri kayıpsız senkronize edildi.\n- Uygulama başlatma süresini soğuk açılışta 2,4 saniyeden 1,1 saniyeye düşürdüm.\n- Ekran testlerini GitLab CI hattına ekledim; sürüm öncesi el ile test süresi iki günden yarım güne indi.\n\nAndroid Geliştirici | Meydan Yazılım | Ağustos 2020 - Şubat 2022\n- Kotlin ile bir belediye hizmet uygulaması geliştirdim; ilk yılında 210 bin indirme aldı.\n- REST API entegrasyonlarını Retrofit ile kurdum ve hata durumlarını kullanıcıya anlaşılır biçimde gösterdim.\n\nPROJELER\n- Sessiz Mod Zamanlayıcı - Kotlin ile yazılmış, takvim etkinliklerine göre telefonu sessize alan açık kaynak uygulama.\n- Kompozisyon Ölçer - Jetpack Compose ekranlarının yeniden çizim sayısını raporlayan küçük bir hata ayıklama kütüphanesi.\n\nEĞİTİM\nLisans, Yazılım Mühendisliği | Kocaeli Üniversitesi | 2016 - 2020",
+      "job_text": "Android Geliştirici\n\nGÖREV TANIMI\nSaha satış ekiplerinin kullandığı Android uygulamasını geliştirecek bir mobil geliştirici arıyoruz.\n\nSORUMLULUKLAR\n- Kotlin ile yeni ekranlar ve iş akışları geliştirmek\n- Uygulamanın çevrim dışı çalışabilmesini sağlamak\n- REST API uç noktalarını tüketmek ve hata durumlarını yönetmek\n- Çökme ve performans metriklerini izleyip iyileştirmek\n- Sürüm öncesi test otomasyonunu genişletmek\n\nARANAN NİTELİKLER\n- En az 3 yıl Android geliştirme deneyimi zorunludur\n- Kotlin ile üretim uygulaması geliştirmiş olmak gereklidir\n- REST API entegrasyonu deneyimi şarttır\n- Unit Testing yazma alışkanlığı\n- Git ile ekip içi çalışma\n- Yayınlanmış en az bir uygulama\n- Bilgisayar Mühendisliği, Yazılım Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- Jetpack Compose deneyimi tercih sebebidir\n- Java bilgisi avantajdır\n- Test Automation kurgusu kurmuş olmak artıdır\n- OAuth 2.0 akışlarına aşinalık iyi olur\n\nOLANAKLAR\n- Uzaktan ağırlıklı çalışma, ayda iki gün ofis buluşması\n- Konferans ve eğitim katılımları için ayrılmış yıllık bütçe\n- Özel sağlık sigortası, yemek kartı ve kreş desteği\n- Açık kaynağa katkı için ayda bir gün ayrılmış zaman",
+      "required_skills_truth": [
+        "Android",
+        "Kotlin",
+        "REST API",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-17",
+      "role": "iOS Developer (Swift)",
+      "domain": "mobile",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        66
+      ],
+      "rationale": "The candidate ships iOS apps every week, but through React Native; the posting requires native Swift and platform APIs the CV only touches through a bridge.",
+      "cv_text": "Candidate Q\nMobile Developer\n\nSUMMARY\nCross-platform mobile developer with four years of experience shipping React Native apps to both stores. I know the iOS release process well, though the native layer of my apps has always been a thin bridge rather than the main codebase.\n\nTECHNICAL SKILLS\nLanguages: JavaScript, TypeScript, Objective-C (reading level)\nMobile: React Native, Expo, iOS, Android\nState and data: Redux, REST API, WebSocket, SQLite\nTesting: Unit Testing, End-to-End Testing with Detox\nTooling: Git, GitHub Actions, Fastlane, Xcode, Jira\n\nEXPERIENCE\nMobile Developer | Liman Dijital | January 2022 - Present\n- Ship a marina booking app to the App Store and Google Play from one React Native codebase; 240,000 installs to date.\n- Wrote two native iOS modules in Objective-C for background location updates when the JavaScript bridge was too slow.\n- Cut cold start time on older iPhones from 3.6 s to 1.9 s by trimming the bundle and deferring non-critical modules.\n- Automated store submissions with Fastlane and GitHub Actions, removing a manual half-day per release.\n\nJunior Mobile Developer | Şafak Yazılım | March 2021 - December 2021\n- Built REST API integrations and offline caching with SQLite for a field inspection app.\n- Wrote end-to-end tests covering the login and inspection submission flows.\n\nPROJECTS\n- Tide Watch - A React Native app that shows local tide tables offline; open source with 300 stars.\n\nEDUCATION\nBSc, Computer Engineering | Çukurova University | 2016 - 2020",
+      "job_text": "iOS Developer\n\nTHE ROLE\nWe are rebuilding our banking app natively and need an iOS developer who is comfortable owning the platform layer.\n\nRESPONSIBILITIES\n- Develop screens and features in Swift with SwiftUI and UIKit\n- Integrate REST API services and handle secure token storage\n- Work with the design system team on shared components\n- Write unit tests and keep the crash-free session rate above the agreed target\n- Prepare and submit App Store releases\n\nREQUIREMENTS\n- At least 3 years of native iOS development experience is required\n- Strong Swift skills are mandatory\n- Experience with UIKit and SwiftUI is essential\n- REST API integration experience is required\n- Unit Testing discipline\n- Git based collaboration\n- At least one published app on the App Store\n\nPREFERRED QUALIFICATIONS\n- Objective-C reading knowledge is a plus\n- OAuth 2.0 flows are desirable\n- Test Automation on device farms is nice to have\n\nWHAT WE OFFER\n- Hybrid working with two office days a week\n- An annual learning budget and conference travel support\n- Private health insurance and a meal allowance\n- A weekly engineering guild hour for shared learning",
+      "required_skills_truth": [
+        "iOS",
+        "Swift",
+        "REST API",
+        "Unit Testing",
+        "Git",
+        "UIKit",
+        "SwiftUI"
+      ]
+    },
+    {
+      "id": "pair-18",
+      "role": "Flutter Developer",
+      "domain": "mobile",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        34
+      ],
+      "rationale": "Aday çocuklara kodlama öğreten bir eğitmen; ders içeriği düzeyinde Python biliyor, ancak ilanın istediği Dart, Flutter ve mobil yayın deneyimi hiç yok.",
+      "cv_text": "Aday R\nKodlama Eğitmeni\n\nHAKKIMDA\nOrtaokul ve lise öğrencilerine programlama öğreten, dört yıllık deneyime sahip bir eğitmenim. Ders içeriği hazırlamak, öğrenci projelerini yönlendirmek ve robotik turnuvalarına takım hazırlamak işimin merkezinde.\n\nYETKİNLİKLER\nÖğretim: müfredat tasarımı, atölye yönetimi, ölçme ve değerlendirme\nProgramlama: Scratch, Python (temel seviye), HTML, CSS\nRobotik: Arduino, mBot, blok tabanlı programlama\nAraçlar: Google Classroom, Canva, Excel\n\nİŞ DENEYİMİ\nKodlama Eğitmeni | Bilim Atölyesi Eğitim Merkezi | Eylül 2022 - Günümüz\n- Haftada 18 saat ders veriyorum; toplam 260 öğrenciye Scratch ve temel Python öğrettim.\n- Kurumun 12 haftalık başlangıç müfredatını yeniden yazdım; kurs tamamlama oranı yüzde 68'den yüzde 85'e çıktı.\n- Üç robotik takımını bölge turnuvasına hazırladım; iki takım finale kaldı.\n\nEğitim Asistanı | Işık Bilim Merkezi | Ekim 2021 - Ağustos 2022\n- Hafta sonu atölyelerinde Arduino ile sensör projeleri yaptırdım.\n- Öğrenci proje sergisinin planlamasını ve yürütmesini üstlendim.\n\nPROJELER\n- Sınıf Puan Tablosu - Python ile yazdığım, ders içi görev puanlarını tutan basit bir masaüstü araç.\n- Sensörlü Sera Maketi - Arduino ile nem ve sıcaklık ölçen, öğrencilerle birlikte kurduğumuz bir sınıf projesi.\n\nEĞİTİM\nLisans, Bilgisayar ve Öğretim Teknolojileri Öğretmenliği | Gazi Üniversitesi | 2017 - 2021",
+      "job_text": "Flutter Geliştirici\n\nROLÜN KAPSAMI\nTek kod tabanından iki platforma çıkan sipariş uygulamamızı geliştirecek bir mobil geliştirici arıyoruz.\n\nSORUMLULUKLAR\n- Flutter ile yeni ekranlar ve iş akışları geliştirmek\n- Durum yönetimi mimarisini sürdürmek ve sadeleştirmek\n- REST API uç noktalarını tüketmek, çevrim dışı senaryoları ele almak\n- Uygulamayı App Store ve Google Play'e sürmek\n- Widget testleri yazmak\n\nARANAN NİTELİKLER\n- En az 3 yıl mobil geliştirme deneyimi zorunludur\n- Flutter ve Dart ile üretim uygulaması geliştirmiş olmak gereklidir\n- REST API entegrasyonu deneyimi şarttır\n- Unit Testing yazma alışkanlığı\n- Git ile sürüm kontrolü\n- Mağazaya sürülmüş en az bir uygulama\n\nTERCİH SEBEBİ\n- Android veya iOS tarafında yerel geliştirme deneyimi tercih sebebidir\n- Firebase servisleriyle çalışmış olmak avantajdır\n- CI/CD ile mağaza yüklemesini otomatikleştirmiş olmak artıdır\n\nSUNDUKLARIMIZ\n- Esnek başlangıç saati ve hibrit çalışma modeli\n- Kişi başı yıllık kitap, kurs ve sertifika bütçesi\n- Tamamlayıcı sağlık sigortası ve yemek desteği\n- Her sürüm sonrası birlikte yapılan değerlendirme toplantıları",
+      "required_skills_truth": [
+        "Flutter",
+        "Dart",
+        "REST API",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-19",
+      "role": "QA Automation Engineer",
+      "domain": "qa",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın istediği Python tabanlı arayüz ve API test otomasyonunu, CI entegrasyonunu ve yük testini üretim ekiplerinde kurmuş.",
+      "cv_text": "Aday S\nTest Otomasyon Mühendisi\n\nHAKKIMDA\nWeb ve API test otomasyonu kuran, dört buçuk yıllık deneyime sahip bir test mühendisiyim. Kırılgan testleri ayıklamayı, testleri sürüm hattının içine yerleştirmeyi ve hata raporlarını tekrar üretilebilir hâlde yazmayı önemsiyorum.\n\nTEKNİK YETKİNLİKLER\nDiller: Python, JavaScript, SQL\nOtomasyon: Selenium, Playwright, pytest, Test Automation, End-to-End Testing\nAPI: REST API, Postman, şema doğrulama\nYük: Load Testing, Locust, JMeter\nHat: GitLab CI, GitHub Actions, CI/CD, Docker\nYönetim: Jira, TestRail, Confluence\n\nİŞ DENEYİMİ\nTest Otomasyon Mühendisi | Ufuk Ödeme Sistemleri | Haziran 2022 - Günümüz\n- Playwright ile 320 uçtan uca senaryo yazdım; sürüm öncesi el ile test süresi üç günden dört saate indi.\n- Kırılgan testleri kararlı hâle getirdim; hattaki yanlış kırmızı oranı yüzde 22'den yüzde 3'e düştü.\n- API sözleşme testlerini pytest ile kurdum ve şema değişikliklerini birleştirme öncesi yakalar hâle getirdim.\n- Locust ile ödeme uç noktasına yük testi kurgusu hazırladım; kampanya öncesi bir bağlantı havuzu darboğazını tespit ettik.\n\nTest Mühendisi | Levent Yazılım | Ocak 2021 - Mayıs 2022\n- Selenium ile regresyon paketini otomatikleştirdim; 210 senaryo gecelik hatta taşındı.\n- Docker ile testlerin izole ortamda koşmasını sağladım.\n\nPROJELER\n- Test Verisi Üreteci - Python ile yazılmış, kişisel veri içermeyen sentetik müşteri kaydı üreten açık kaynak araç.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Uludağ Üniversitesi | 2016 - 2020\n\nSERTİFİKALAR\nISTQB Certified Tester Foundation Level, 2021",
+      "job_text": "Test Otomasyon Mühendisi\n\nSORUMLULUKLAR\n- Web arayüzü ve API için otomatik test senaryoları yazmak\n- Testleri CI/CD hattına yerleştirmek ve koşu süresini yönetmek\n- Kırılgan testleri tespit edip kararlı hâle getirmek\n- Hataları tekrar üretilebilir adımlarla raporlamak\n- Sürüm öncesi kalite kapılarını tanımlamak\n\nARANAN NİTELİKLER\n- En az 3 yıl test otomasyonu deneyimi zorunludur\n- Python ile test yazmış olmak gereklidir\n- Selenium veya Playwright ile arayüz otomasyonu şarttır\n- REST API testleri yazma deneyimi\n- Test Automation ve End-to-End Testing pratiği\n- CI/CD hattına test entegre etmiş olmak\n- SQL ile veri doğrulama yapabilmek\n- Git ile sürüm kontrolü\n\nTERCİH SEBEBİ\n- Load Testing deneyimi tercih sebebidir\n- Docker ile test ortamı kurmuş olmak avantajdır\n- ISTQB sertifikası artıdır\n\nYAN HAKLAR\n- Hibrit çalışma ve yılda dört hafta tam uzaktan çalışma hakkı\n- Donanım seçim özgürlüğü ve yıllık ekipman yenileme bütçesi\n- Özel sağlık sigortası ile aile kapsamı seçeneği\n- Mentorluk programı ve altı ayda bir kariyer görüşmesi",
+      "required_skills_truth": [
+        "Python",
+        "Selenium",
+        "REST API",
+        "Test Automation",
+        "End-to-End Testing",
+        "CI/CD",
+        "SQL",
+        "Git",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "pair-20",
+      "role": "QA Engineer (Test Automation)",
+      "domain": "qa",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        66
+      ],
+      "rationale": "Strong testing craft and a real, if small, Selenium suite; the posting's Python, CI integration and API automation requirements are only partially met.",
+      "cv_text": "Candidate T\nQA Engineer\n\nSUMMARY\nQA engineer with four years of experience in e-commerce, mostly manual with a growing automation share. I introduced the first automated regression suite at my current employer and maintain it alongside my manual work.\n\nSKILLS\nTesting: test design, exploratory testing, regression testing, defect triage\nAutomation: Selenium WebDriver with Java, TestNG, Page Object pattern\nAPI: Postman collections, basic REST API verification\nData: SQL for result verification\nTools: Jira, Confluence, TestRail, Git, Jenkins (running jobs)\n\nEXPERIENCE\nQA Engineer | Pazar Yeri Teknoloji | November 2021 - Present\n- Own the test strategy for checkout and returns across web and mobile web.\n- Built a Selenium and Java regression suite of 140 scenarios; the nightly run replaced two days of manual checks per release.\n- Verify API responses with Postman collections and check the resulting rows in SQL.\n- Triaged 1,100 incoming defects and cut the duplicate rate from 18% to 6% with a clearer reporting template.\n\nJunior QA Engineer | Yeşil Ticaret | September 2020 - October 2021\n- Executed regression and smoke suites for a marketplace seller panel.\n- Wrote the first documented test cases for the seller onboarding flow.\n\nPROJECTS\n- Checkout Smoke Suite - A small Selenium project that walks the three most common purchase paths and runs before every deployment.\n\nEDUCATION\nBSc, Management Information Systems | Bahçeşehir University | 2016 - 2020\n\nCERTIFICATIONS\nISTQB Certified Tester Foundation Level, 2021",
+      "job_text": "QA Automation Engineer\n\nTHE ROLE\nYou will own the automated quality gates of a logistics platform that deploys several times a day.\n\nRESPONSIBILITIES\n- Write and maintain UI and API automated tests\n- Integrate the suites into the CI/CD pipeline and keep the run under fifteen minutes\n- Investigate failures and distinguish product defects from test defects\n- Define the release quality gates with the engineering leads\n- Report coverage and stability honestly to the team\n\nREQUIREMENTS\n- At least 3 years of QA experience with at least 1 year of automation is required\n- Python test automation experience is mandatory\n- Selenium or Playwright UI automation is essential\n- REST API test automation is required\n- Test Automation and End-to-End Testing practice\n- CI/CD integration experience with GitHub Actions or Jenkins\n- SQL for data verification\n- Git based collaboration\n\nPREFERRED QUALIFICATIONS\n- Load Testing experience is a plus\n- Docker based test environments are desirable\n- Performance profiling is nice to have\n\nPERKS\n- Four weeks of fully remote work anywhere each year\n- A dedicated budget for conferences and technical training\n- Private health insurance, meal card and childcare support\n- One day a month reserved for open source contribution",
+      "required_skills_truth": [
+        "Python",
+        "Selenium",
+        "REST API",
+        "Test Automation",
+        "End-to-End Testing",
+        "CI/CD",
+        "GitHub Actions",
+        "Jenkins",
+        "SQL",
+        "Git",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "pair-21",
+      "role": "QA Automation Engineer",
+      "domain": "qa",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        10,
+        30
+      ],
+      "rationale": "A customer support specialist with no test engineering or programming background; the overlap with the posting is limited to issue-tracking tooling.",
+      "cv_text": "Candidate U\nCustomer Support Specialist\n\nSUMMARY\nCustomer support specialist with four years of experience in a software company's second-line queue. I reproduce reported problems, write clear escalation notes and keep the public help centre accurate.\n\nSKILLS\nSupport: ticket triage, escalation management, service level tracking, root cause summaries\nCommunication: help centre authoring, customer calls, release note translation\nTools: Zendesk, Jira, Confluence, Excel, Notion\nOther: SQL (running saved queries), basic HTML for help centre articles\nLanguages: Turkish (native), English (advanced), German (intermediate)\n\nEXPERIENCE\nSenior Customer Support Specialist | Beyaz Bulut Yazılım | June 2022 - Present\n- Handle around 60 second-line tickets a week with a 96% satisfaction rating.\n- Rewrote 140 help centre articles; ticket volume on the three most documented topics fell by 28%.\n- Run a weekly escalation review with the engineering team and maintain the known-issues list.\n\nCustomer Support Specialist | Tomurcuk Teknoloji | May 2021 - May 2022\n- Answered first-line tickets and phone calls for a small business accounting product.\n- Built a saved SQL query set that lets the team check a customer's subscription state without asking engineering.\n\nPROJECTS\n- Support Playbook - An internal guide describing how to reproduce the twelve most common customer complaints step by step.\n\nEDUCATION\nBA, Translation and Interpreting | Hacettepe University | 2016 - 2020",
+      "job_text": "QA Automation Engineer\n\nWHAT YOU WILL DO\n- Design and maintain automated regression suites for web and API\n- Run the suites in the CI pipeline on every merge request\n- Write reproducible defect reports and follow them to closure\n- Build test data sets that contain no personal data\n- Improve the reliability of the existing automation\n\nREQUIREMENTS\n- At least 3 years of software test automation experience is required\n- Programming ability in Python or JavaScript is mandatory\n- Selenium or Playwright experience is essential\n- REST API testing is required\n- Test Automation frameworks and reporting\n- CI/CD pipeline integration\n- SQL for verifying data side effects\n- Git based workflow\n\nNICE TO HAVE\n- Docker for isolated test environments is a plus\n- Load Testing is desirable\n- Mobile test automation is nice to have\n\nWHAT WE OFFER\n- Hybrid working with two office days a week\n- An annual learning budget and conference travel support\n- Private health insurance and a meal allowance\n- A weekly engineering guild hour for shared learning",
+      "required_skills_truth": [
+        "Python",
+        "JavaScript",
+        "Selenium",
+        "REST API",
+        "Test Automation",
+        "CI/CD",
+        "SQL",
+        "Git",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "pair-22",
+      "role": "Embedded Software Engineer",
+      "domain": "embedded",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın istediği STM32, gömülü C, RTOS ve haberleşme protokolleri yığınını seri üretime girmiş cihazlarda kullanmış.",
+      "cv_text": "Aday T\nGömülü Yazılım Mühendisi\n\nHAKKIMDA\nSeri üretime girmiş ölçüm cihazlarının yazılımını yazan, beş yıllık deneyime sahip bir gömülü yazılım mühendisiyim. Sınırlı bellekte çalışan, kesme yoğun ve alanda güncellenebilen ürünler geliştiriyorum.\n\nTEKNİK YETKİNLİKLER\nDiller: C, Embedded C, C++, Assembly, Python\nMikrodenetleyici: STM32, ARM Cortex-M, Arduino\nGerçek zaman: RTOS, FreeRTOS, kesme yönetimi, düşük güç modları\nHaberleşme: UART, SPI, I2C, CAN, Modbus, IoT\nAraçlar: Git, JTAG, osiloskop, mantık analizörü, Linux\nTest: Unit Testing, donanım içinde test\n\nİŞ DENEYİMİ\nGömülü Yazılım Mühendisi | Nirengi Ölçüm Sistemleri | Nisan 2021 - Günümüz\n- STM32 tabanlı su sayacı yazılımını yazdım; cihaz 140 bin adet üretildi ve sahada iki yıldır çalışıyor.\n- FreeRTOS görev yapısını yeniden düzenleyerek en kötü durum kesme gecikmesini 6 ms'den 900 mikrosaniyeye indirdim.\n- Alanda güvenli yazılım güncelleme mekanizması geliştirdim; güncelleme sırasında kesilen 3.400 cihazın hiçbiri kullanılamaz hâle gelmedi.\n- Düşük güç modlarını yeniden kurgulayarak pil ömrünü 3,1 yıldan 4,8 yıla çıkardım.\n\nGömülü Yazılım Mühendisi | Çelik Otomasyon | Şubat 2019 - Mart 2021\n- Modbus üzerinden haberleşen endüstriyel kontrol kartının Embedded C yazılımını geliştirdim.\n- Üretim hattı için donanım içinde test yazılımı yazdım; hatalı kart yakalama oranı yüzde 91'e çıktı.\n\nPROJELER\n- CAN Kayıt Cihazı - STM32 ve SD kart ile araç içi CAN trafiğini kaydeden açık kaynak cihaz; 1 Mbit/s hatta kayıpsız kayıt aldı.\n\nEĞİTİM\nLisans, Elektrik-Elektronik Mühendisliği | Yıldız Teknik Üniversitesi | 2014 - 2018",
+      "job_text": "Gömülü Yazılım Mühendisi\n\nGÖREV TANIMI\nEndüstriyel sensör ailemizin yeni neslinin gömülü yazılımını geliştirecek bir mühendis arıyoruz.\n\nSORUMLULUKLAR\n- STM32 tabanlı kartlar için gömülü yazılım geliştirmek\n- Gerçek zamanlı görev yapısını tasarlamak ve zamanlama bütçesini korumak\n- UART, SPI, I2C ve CAN üzerinden haberleşme katmanını yazmak\n- Donanım ekibiyle birlikte kart getirme sürecini yürütmek\n- Alanda yazılım güncelleme mekanizmasını sürdürmek\n\nARANAN NİTELİKLER\n- En az 4 yıl gömülü yazılım geliştirme deneyimi zorunludur\n- C ve Embedded C ile üretim yazılımı yazmış olmak gereklidir\n- STM32 veya benzeri ARM Cortex-M mikrodenetleyicilerle deneyim şarttır\n- RTOS ile gerçek zamanlı görev tasarımı deneyimi\n- Seri haberleşme protokollerine hâkimiyet\n- Osiloskop ve mantık analizörü ile hata ayıklama\n- Git ile sürüm kontrolü\n- Elektrik-Elektronik Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- C++ bilgisi tercih sebebidir\n- Python ile test betiği yazmış olmak avantajdır\n- IoT protokolleriyle çalışmış olmak artıdır\n\nSUNDUKLARIMIZ\n- Esnek başlangıç saati ve hibrit çalışma modeli\n- Kişi başı yıllık kitap, kurs ve sertifika bütçesi\n- Tamamlayıcı sağlık sigortası ve yemek desteği\n- Her sürüm sonrası birlikte yapılan değerlendirme toplantıları",
+      "required_skills_truth": [
+        "C",
+        "Embedded C",
+        "STM32",
+        "RTOS",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-23",
+      "role": "Embedded Linux Engineer",
+      "domain": "embedded",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        48,
+        66
+      ],
+      "rationale": "Real hardware and bare-metal C experience overlaps with the role, but the posting is built around Embedded Linux, Yocto and kernel drivers, which the CV does not evidence.",
+      "cv_text": "Candidate V\nElectronics Design Engineer\n\nSUMMARY\nElectronics design engineer with six years of experience taking sensor boards from schematic to production. I write the bring-up firmware for my own boards in bare-metal C, but the application software has always been someone else's job.\n\nTECHNICAL SKILLS\nHardware: schematic capture, PCB layout, signal integrity, design for manufacture\nFirmware: C, Embedded C, STM32, Arduino, bare-metal drivers\nProtocols: UART, SPI, I2C, CAN, Modbus\nLab: oscilloscope, spectrum analyser, thermal chamber testing\nTools: Altium Designer, MATLAB, Git, Linux (desktop use)\n\nEXPERIENCE\nSenior Electronics Design Engineer | Toros Enstrüman | March 2021 - Present\n- Designed nine sensor boards that reached production, including a four-layer board that passed EMC certification on the first attempt.\n- Wrote bring-up firmware in Embedded C for every board: clock setup, peripheral drivers and factory test modes.\n- Cut the bill of materials of the flagship board by 14% without losing a measurement specification.\n\nElectronics Engineer | Aras Elektronik | August 2018 - February 2021\n- Supported production test of an industrial gateway and wrote its MATLAB based calibration routine.\n- Debugged field returns down to component level and fed the findings back into the next revision.\n\nPROJECTS\n- Bench Supply Monitor - An STM32 board that logs current draw over USB; the firmware and hardware files are open source.\n\nEDUCATION\nBSc, Electrical Engineering | Middle East Technical University | 2014 - 2018",
+      "job_text": "Embedded Linux Engineer\n\nTHE ROLE\nOur gateway product runs a custom Linux image and we need an engineer to own it from kernel to application.\n\nRESPONSIBILITIES\n- Maintain the Yocto based board support package and its release process\n- Write and debug Linux kernel drivers for our peripherals\n- Develop application services in C and C++ on the device\n- Automate device tests in Python and run them on a hardware farm\n- Work with the hardware team during board bring-up\n\nREQUIREMENTS\n- At least 4 years of embedded software development is required\n- Strong C and C++ skills are mandatory\n- Embedded Linux experience including kernel and device tree work is essential\n- Yocto or Buildroot experience is required\n- Linux command line and cross compilation proficiency\n- Serial protocol debugging with UART, SPI and I2C\n- Python for test automation\n- Git based workflow\n\nPREFERRED QUALIFICATIONS\n- RTOS background is a plus\n- IoT connectivity protocols are desirable\n- Experience with STM32 bootloaders is nice to have\n\nWHAT WE OFFER\n- Remote first working with a monthly team day in the office\n- Hardware of your choice and a refresh budget every two years\n- Private health insurance and a commuting allowance\n- A mentoring programme and a career conversation twice a year",
+      "required_skills_truth": [
+        "C",
+        "C++",
+        "Linux",
+        "Python",
+        "Git",
+        "Embedded Linux",
+        "Yocto",
+        "Buildroot"
+      ]
+    },
+    {
+      "id": "pair-24",
+      "role": "Embedded Firmware Engineer",
+      "domain": "embedded",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        10,
+        32
+      ],
+      "rationale": "Aday üretim planlaması yapan bir makine mühendisi; ilanın hiçbir zorunlu yazılım yetkinliği CV'de kanıtlanmıyor, yalnızca üretim alanı ortak.",
+      "cv_text": "Aday U\nMakine Mühendisi\n\nHAKKIMDA\nBeyaz eşya sektöründe üretim planlama ve süreç iyileştirme yapan, altı yıllık deneyime sahip bir makine mühendisiyim. Hat dengeleme, kalıp ömrü takibi ve tedarikçi kalite denetimi ana çalışma alanlarım.\n\nYETKİNLİKLER\nTasarım: SolidWorks, AutoCAD, teknik resim\nÜretim: hat dengeleme, yalın üretim, kök neden analizi, kalıp takibi\nAnaliz: Excel (ileri seviye), Minitab, istatistiksel proses kontrol\nSistem: SAP MM ve PP modülleri\nYönetim: tedarikçi denetimi, iş güvenliği prosedürleri\n\nİŞ DENEYİMİ\nÜretim Planlama Mühendisi | Ege Beyaz Eşya | Ocak 2022 - Günümüz\n- Montaj hattında darboğaz analizi yaparak günlük çıktıyı 1.850 adetten 2.240 adede çıkardım.\n- Kalıp bakım periyodunu veriye dayandırarak plansız duruşları yılda 62 saatten 21 saate indirdim.\n- Tedarikçi kalite denetim programını yeniden kurgulayarak gelen malzeme ret oranını yüzde 3,4'ten yüzde 1,1'e düşürdüm.\n\nProses Mühendisi | Anadolu Metal İşleme | Eylül 2019 - Aralık 2021\n- Sac şekillendirme hattında hurda oranını yalın üretim çalışmalarıyla yüzde 18 azalttım.\n- SolidWorks ile üretim aparatları tasarladım ve devreye aldım.\n\nPROJELER\n- Hat Verimlilik Panosu - Excel ve Minitab ile kurulmuş, vardiya bazında duruş nedenlerini gösteren bir izleme çalışması.\n\nEĞİTİM\nLisans, Makine Mühendisliği | Ege Üniversitesi | 2013 - 2018",
+      "job_text": "Gömülü Yazılım (Firmware) Mühendisi\n\nROLÜN KAPSAMI\nEnerji izleme cihazlarımızın firmware geliştirmesini üstlenecek bir mühendis arıyoruz.\n\nSORUMLULUKLAR\n- Mikrodenetleyici tabanlı kartlar için firmware yazmak\n- Ölçüm algoritmalarını sınırlı bellekte çalışacak biçimde uygulamak\n- Haberleşme katmanını Modbus ve seri protokoller üzerinden kurmak\n- Donanım ekibiyle kart getirme ve hata ayıklama yapmak\n- Üretim hattı test yazılımını sürdürmek\n\nARANAN NİTELİKLER\n- En az 3 yıl gömülü yazılım geliştirme deneyimi zorunludur\n- C ve Embedded C ile firmware yazmış olmak gereklidir\n- STM32 veya benzeri ARM tabanlı mikrodenetleyici deneyimi şarttır\n- RTOS kavramlarına hâkimiyet\n- Seri haberleşme protokolleriyle çalışmış olmak\n- Git ile sürüm kontrolü\n- Osiloskop ve mantık analizörü ile hata ayıklama\n\nTERCİH SEBEBİ\n- Python ile test otomasyonu tercih sebebidir\n- IoT haberleşme deneyimi avantajdır\n- C++ bilgisi artıdır\n\nOLANAKLAR\n- Uzaktan ağırlıklı çalışma, ayda iki gün ofis buluşması\n- Konferans ve eğitim katılımları için ayrılmış yıllık bütçe\n- Özel sağlık sigortası, yemek kartı ve kreş desteği\n- Açık kaynağa katkı için ayda bir gün ayrılmış zaman",
+      "required_skills_truth": [
+        "C",
+        "Embedded C",
+        "STM32",
+        "RTOS",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-25",
+      "role": "Data Engineer",
+      "domain": "data-engineering",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        77,
+        91
+      ],
+      "rationale": "The candidate has built and operated exactly the stack the posting requires: Python and SQL pipelines on Apache Airflow and Spark, warehoused in Snowflake with dbt models.",
+      "cv_text": "Candidate W\nData Engineer\n\nSUMMARY\nData engineer with five years of experience building batch and streaming pipelines for retail analytics. I treat a pipeline as a product: it has an owner, a contract, tests and an on-call story.\n\nTECHNICAL SKILLS\nLanguages: Python, SQL, Scala\nPipelines: Apache Airflow, Apache Spark, dbt, ETL\nStorage: Snowflake, PostgreSQL, BigQuery, Amazon S3\nStreaming: Apache Kafka\nPlatform: Docker, Kubernetes, Terraform, AWS, Git, GitHub Actions\nQuality: data contracts, Great Expectations, Unit Testing\n\nEXPERIENCE\nData Engineer | Mercan Perakende Analitik | February 2022 - Present\n- Rebuilt the nightly sales pipeline in Apache Airflow and Apache Spark; the batch finishes in 48 minutes instead of 4 hours and has not missed an SLA in 14 months.\n- Modelled 90 warehouse tables in dbt with tests on every primary key; silent duplicate rows stopped appearing in finance reports.\n- Streamed clickstream events through Apache Kafka into Snowflake with a 90 second end-to-end lag.\n- Introduced data contracts between six producing services and the warehouse; breaking schema changes now fail in CI rather than at 3 a.m.\n\nJunior Data Engineer | Zeytin Veri | June 2020 - January 2022\n- Wrote Python ETL jobs that consolidated eleven store systems into one PostgreSQL warehouse.\n- Automated data quality checks and published a daily freshness report the analysts actually read.\n\nPROJECTS\n- Airflow Lint - A small open source checker that flags Airflow DAGs without owners, retries or SLAs.\n\nEDUCATION\nBSc, Computer Engineering | Gazi University | 2016 - 2020",
+      "job_text": "Data Engineer\n\nTHE ROLE\nYou will own the pipelines that feed our analytics warehouse and the contracts between them and the product teams.\n\nRESPONSIBILITIES\n- Design, build and operate batch pipelines\n- Model warehouse tables and keep their tests meaningful\n- Ingest event streams and monitor their lag\n- Work with analysts on the semantics of the tables they use\n- Take part in the data on-call rotation\n\nREQUIREMENTS\n- At least 4 years of data engineering experience is required\n- Strong Python and SQL skills are mandatory\n- Production experience with Apache Airflow is essential\n- Apache Spark experience is required\n- ETL design and warehouse modelling with dbt\n- Experience with a cloud warehouse such as Snowflake or BigQuery\n- Docker based development\n- Git and code review discipline\n\nPREFERRED QUALIFICATIONS\n- Apache Kafka streaming experience is a plus\n- Terraform for infrastructure is desirable\n- Kubernetes familiarity is nice to have\n\nWHAT WE OFFER\n- Hybrid working with two office days a week\n- An annual learning budget and conference travel support\n- Private health insurance and a meal allowance\n- A weekly engineering guild hour for shared learning",
+      "required_skills_truth": [
+        "Python",
+        "SQL",
+        "Apache Airflow",
+        "Apache Spark",
+        "ETL",
+        "dbt",
+        "Snowflake",
+        "BigQuery",
+        "Docker",
+        "Git",
+        "Code Review"
+      ]
+    },
+    {
+      "id": "pair-26",
+      "role": "Data Engineer (Spark, Airflow)",
+      "domain": "data-engineering",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        68
+      ],
+      "rationale": "Güçlü SQL ve veri ambarı modelleme geçmişi ilanla örtüşüyor; ancak ilan Python, Spark ve Airflow'u zorunlu tutuyor ve aday bu üçünü üretimde kullanmamış.",
+      "cv_text": "Aday V\nİş Zekâsı Geliştiricisi\n\nHAKKIMDA\nSigorta ve perakende şirketlerinde raporlama altyapısı kuran, altı yıllık deneyime sahip bir iş zekâsı geliştiricisiyim. İşimin çoğu SQL, boyutsal modelleme ve rapor tasarımı üzerine kurulu.\n\nTEKNİK YETKİNLİKLER\nVeritabanı: Microsoft SQL Server, PostgreSQL, T-SQL, SQL\nModelleme: yıldız şeması, yavaş değişen boyut, ETL tasarımı\nAraçlar: SSIS, SSAS, Power BI, Excel, Tableau\nBetik: Python (temel seviye), PowerShell\nDiğer: Git, Jira, iş birimi görüşmeleri\n\nİŞ DENEYİMİ\nKıdemli İş Zekâsı Geliştiricisi | Beyaz Sigorta | Mart 2021 - Günümüz\n- Hasar ve poliçe veri ambarını yıldız şemasına göre yeniden modelledim; standart raporların çalışma süresi ortalama 9 dakikadan 40 saniyeye indi.\n- SSIS ile 34 kaynak sistemden gecelik ETL akışlarını kurdum ve hata bildirim mekanizmasını yazdım.\n- Power BI üzerinde acente performans panosu geliştirdim; 380 acente haftalık olarak kullanıyor.\n- Rapor taleplerini karşılamak için iş birimleriyle gereksinim atölyeleri düzenledim.\n\nİş Zekâsı Geliştiricisi | Karya Perakende | Temmuz 2018 - Şubat 2021\n- T-SQL ile stok ve satış küpleri hazırladım; kategori yöneticileri günlük kararlarını bu küplerden aldı.\n- Excel'e dağılmış 26 manuel raporu tek bir Power BI çalışma alanında topladım.\n\nPROJELER\n- Veri Sözlüğü - Ambar tablolarının ve alanlarının iş anlamını tutan, iş birimlerinin kendi başına arayabildiği bir iç kaynak.\n\nEĞİTİM\nLisans, Yönetim Bilişim Sistemleri | Marmara Üniversitesi | 2013 - 2017",
+      "job_text": "Veri Mühendisi\n\nGÖREV TANIMI\nAnalitik ambarımızı besleyen toplu ve akış hatlarını kuracak bir veri mühendisi arıyoruz.\n\nSORUMLULUKLAR\n- Toplu veri hatlarını tasarlamak, kurmak ve işletmek\n- Ambar tablolarını modellemek ve testlerini yazmak\n- Olay akışlarını ambara aktarmak ve gecikmeyi izlemek\n- Veri kalitesi kontrollerini otomatikleştirmek\n- Analistlerle tablo anlambilimi üzerine çalışmak\n\nARANAN NİTELİKLER\n- En az 4 yıl veri mühendisliği veya veri ambarı deneyimi zorunludur\n- Python ile veri hattı yazmış olmak gereklidir\n- SQL konusunda ileri düzey yetkinlik şarttır\n- Apache Airflow ile hat orkestrasyonu deneyimi zorunludur\n- Apache Spark ile büyük veri işleme deneyimi\n- ETL tasarımı ve boyutsal modelleme bilgisi\n- Docker ile çalışma deneyimi\n- Git ile sürüm kontrolü\n\nTERCİH SEBEBİ\n- dbt ile modelleme tercih sebebidir\n- Apache Kafka deneyimi avantajdır\n- Snowflake veya BigQuery kullanmış olmak artıdır\n\nSUNDUKLARIMIZ\n- Esnek başlangıç saati ve hibrit çalışma modeli\n- Kişi başı yıllık kitap, kurs ve sertifika bütçesi\n- Tamamlayıcı sağlık sigortası ve yemek desteği\n- Her sürüm sonrası birlikte yapılan değerlendirme toplantıları",
+      "required_skills_truth": [
+        "Python",
+        "SQL",
+        "Apache Airflow",
+        "Apache Spark",
+        "ETL",
+        "Docker",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-27",
+      "role": "Data Engineer",
+      "domain": "data-engineering",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        34
+      ],
+      "rationale": "Aday finansal raporlama yapan bir analist; Excel ve temel SQL dışında ilanın istediği hiçbir mühendislik yetkinliği yok.",
+      "cv_text": "Aday W\nFinansal Analist\n\nHAKKIMDA\nÜretim şirketlerinde bütçe, maliyet ve yatırım analizi yapan, beş yıllık deneyime sahip bir finansal analistim. Aylık kapanış raporlarını hazırlıyor, sapma analizlerini yönetim kuruluna sunuyorum.\n\nYETKİNLİKLER\nFinans: bütçeleme, maliyet muhasebesi, nakit akışı projeksiyonu, yatırım geri dönüş analizi\nAnaliz: Excel (ileri seviye, Power Query), temel SQL sorguları\nRaporlama: Power BI, sunum hazırlama\nSistem: SAP FI ve CO modülleri, Logo\nMevzuat: TFRS raporlama, transfer fiyatlandırması dosyaları\n\nİŞ DENEYİMİ\nKıdemli Finansal Analist | Ova Gıda Sanayi | Şubat 2022 - Günümüz\n- Aylık kapanış süresini on iş gününden altı iş gününe indiren bir kontrol listesi ve şablon seti kurdum.\n- Ürün bazlı maliyet modelini yeniden kurgulayarak iki üretim hattının gerçek marjını ortaya çıkardım.\n- Power BI ile yönetim panosu hazırladım; bütçe sapmaları haftalık takip edilmeye başlandı.\n\nFinansal Analist | Deniz Tekstil | Ağustos 2019 - Ocak 2022\n- Yıllık bütçe sürecini koordine ettim ve on bir departmanla görüşmeleri yürüttüm.\n- Excel'de nakit akışı projeksiyon modeli kurdum; kısa vadeli kredi ihtiyacı önceden görülebilir hâle geldi.\n\nPROJELER\n- Maliyet Sapma Kılavuzu - Üretim müdürlerinin kendi hatlarının maliyet sapmasını yorumlayabilmesi için hazırladığım iç eğitim dokümanı.\n\nEĞİTİM\nLisans, İşletme | İstanbul Üniversitesi | 2014 - 2018\n\nSERTİFİKALAR\nİleri Excel ve Finansal Modelleme - kurumsal eğitim, 2021",
+      "job_text": "Data Engineer\n\nWHAT YOU WILL DO\n- Build and operate the batch pipelines that feed our lakehouse\n- Model curated tables and write tests that catch bad data before analysts see it\n- Ingest and monitor event streams\n- Automate deployment of pipeline code through CI\n- Share the data on-call rotation with three other engineers\n\nREQUIREMENTS\n- At least 3 years of data engineering experience is required\n- Strong Python programming is mandatory\n- Advanced SQL is essential\n- Apache Airflow orchestration experience is required\n- Apache Spark or a comparable distributed engine\n- ETL and dimensional modelling knowledge\n- Docker based development environments\n- Git and code review discipline\n\nNICE TO HAVE\n- dbt modelling is a plus\n- Apache Kafka is desirable\n- Cloud warehouse experience with Snowflake or BigQuery is nice to have\n\nWHAT WE OFFER\n- Remote first working with a monthly team day in the office\n- Hardware of your choice and a refresh budget every two years\n- Private health insurance and a commuting allowance\n- A mentoring programme and a career conversation twice a year",
+      "required_skills_truth": [
+        "Python",
+        "SQL",
+        "Apache Airflow",
+        "Apache Spark",
+        "ETL",
+        "Docker",
+        "Git",
+        "Code Review"
+      ]
+    },
+    {
+      "id": "pair-28",
+      "role": "Full-stack Developer (Django, React)",
+      "domain": "full-stack",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "Aday ilanın iki yakasını da (Django/PostgreSQL ve React/TypeScript) aynı üründe üretim düzeyinde taşımış; test ve dağıtım beklentilerini de karşılıyor.",
+      "cv_text": "Aday X\nFull-stack Geliştirici\n\nHAKKIMDA\nEğitim teknolojileri alanında hem sunucu hem arayüz tarafını taşıyan, dört yıllık deneyime sahip bir full-stack geliştiriciyim. Django ile veri modeli ve API, React ile öğrenci arayüzü yazıyorum; ikisini birbirine bağlayan sözleşmeyi tipli tutmayı seviyorum.\n\nTEKNİK YETKİNLİKLER\nBackend: Python, Django, REST API, ORM, Celery, PostgreSQL, Redis\nFrontend: JavaScript, TypeScript, React, Redux, HTML, CSS, Tailwind CSS, Responsive Design\nAltyapı: Docker, Nginx, GitHub Actions, CI/CD, Linux\nTest: Unit Testing, Integration Testing, End-to-End Testing\nDiğer: Git, Code Review, Jira\n\nİŞ DENEYİMİ\nFull-stack Geliştirici | Sarmal Eğitim Teknolojileri | Eylül 2022 - Günümüz\n- Django ve PostgreSQL ile ödev değerlendirme servisini yazdım; 62 bin öğrenci dönem boyunca kullandı.\n- React ve TypeScript ile öğretmen panelini geliştirdim; ödev oluşturma süresi ortalama 9 dakikadan 3 dakikaya indi.\n- Celery ile toplu not hesaplama işlerini arka plana taşıdım; dönem sonu kilitlenmeleri tamamen ortadan kalktı.\n- GitHub Actions üzerinde test, derleme ve dağıtım hattını kurdum; sürüm çıkma süresi 90 dakikadan 12 dakikaya indi.\n\nYazılım Geliştirici | Pusula Yazılım | Temmuz 2020 - Ağustos 2022\n- Django REST API ile bir randevu sistemi geliştirdim ve React arayüzünü yazdım.\n- Birim ve entegrasyon testleriyle kapsamı yüzde 79'a çıkardım.\n\nPROJELER\n- Anket Motoru - Django ve React ile yazılmış, koşullu soru akışı destekleyen açık kaynak anket aracı; üç sivil toplum kuruluşu kullanıyor.\n- Ders Programı Çözücü - Python ile yazılmış, kısıt tabanlı ders programı üreten küçük bir araç; 40 dersli bir programı 6 saniyede çözdü.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Ankara Üniversitesi | 2016 - 2020",
+      "job_text": "Full-stack Geliştirici\n\nŞİRKET HAKKINDA\nKamu kurumlarına başvuru ve takip sistemleri geliştiren bir yazılım ekibiyiz.\n\nSORUMLULUKLAR\n- Django ile REST API uç noktaları geliştirmek ve veri modelini büyütmek\n- React ve TypeScript ile başvuru arayüzlerini yazmak\n- PostgreSQL tarafında sorgu performansını izlemek\n- Servisleri Docker ile paketleyip CI/CD hattından geçirmek\n- Yazdığınız kod için birim ve entegrasyon testi eklemek\n\nARANAN NİTELİKLER\n- En az 3 yıl full-stack geliştirme deneyimi zorunludur\n- Python ve Django ile üretim projesi geliştirmiş olmak gereklidir\n- React ve TypeScript ile arayüz geliştirme deneyimi şarttır\n- PostgreSQL ve SQL bilgisi\n- REST API tasarımı deneyimi\n- Docker ile servis paketleme\n- Unit Testing ve Integration Testing alışkanlığı\n- Git ve kod incelemesi kültürü\n\nTERCİH SEBEBİ\n- Celery ile arka plan işleri kurmuş olmak tercih sebebidir\n- Redis deneyimi avantajdır\n- Tailwind CSS bilgisi artıdır\n- GitHub Actions ile CI/CD kurmuş olmak iyi olur\n\nOLANAKLAR\n- Uzaktan ağırlıklı çalışma, ayda iki gün ofis buluşması\n- Konferans ve eğitim katılımları için ayrılmış yıllık bütçe\n- Özel sağlık sigortası, yemek kartı ve kreş desteği\n- Açık kaynağa katkı için ayda bir gün ayrılmış zaman",
+      "required_skills_truth": [
+        "Python",
+        "Django",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "SQL",
+        "REST API",
+        "Docker",
+        "Unit Testing",
+        "Integration Testing",
+        "Git",
+        "Code Review"
+      ]
+    },
+    {
+      "id": "pair-29",
+      "role": "Full-stack Developer (MERN)",
+      "domain": "full-stack",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50,
+        68
+      ],
+      "rationale": "The backend half of the posting is fully covered by the candidate's Node.js and MongoDB work; the React frontend half is only a side-project claim.",
+      "cv_text": "Candidate Y\nBackend Developer\n\nSUMMARY\nBackend developer with four years of experience building Node.js services for booking platforms. I have shipped APIs, background workers and integrations; my frontend work is limited to internal tools and side projects.\n\nTECHNICAL SKILLS\nLanguages: JavaScript, TypeScript, SQL\nBackend: Node.js, Express.js, NestJS, REST API, GraphQL, WebSocket\nData: MongoDB, PostgreSQL, Redis\nPlatform: Docker, Nginx, GitHub Actions, CI/CD, Linux\nTesting: Unit Testing, Integration Testing\nFrontend: HTML, CSS, React (side projects only)\n\nEXPERIENCE\nBackend Developer | Ada Rezervasyon | May 2022 - Present\n- Built the availability service in Node.js and TypeScript; it answers 1,900 requests per second at p95 of 42 ms.\n- Redesigned the MongoDB booking collection and its indexes, cutting the slowest search query from 2.4 s to 180 ms.\n- Implemented an idempotent payment webhook consumer; duplicate charges reported by support dropped to zero over nine months.\n- Wrote integration tests that run against an ephemeral MongoDB container in GitHub Actions.\n\nJunior Backend Developer | Kıyı Teknoloji | June 2021 - April 2022\n- Built REST API endpoints with Express.js for a small hotel management product.\n- Added Redis caching to the availability endpoint and documented the invalidation rules.\n\nPROJECTS\n- Recipe Shelf - A small React and Node.js side project where I wrote both halves; the frontend is deliberately simple.\n- Webhook Replayer - An open source tool that stores and replays failed webhook deliveries.\n\nEDUCATION\nBSc, Computer Engineering | Trakya University | 2017 - 2021",
+      "job_text": "Full-stack Geliştirici\n\nGÖREV TANIMI\nRandevu ve saha yönetimi ürünümüzün hem sunucu hem arayüz tarafını geliştirecek bir full-stack geliştirici arıyoruz.\n\nSORUMLULUKLAR\n- Node.js ile REST API servisleri geliştirmek\n- React ile müşteri ve saha ekibi arayüzlerini yazmak\n- MongoDB üzerinde veri modelini sürdürmek\n- Servisleri Docker ile paketlemek ve CI hattından geçirmek\n- Yazdığınız kod için test eklemek\n\nARANAN NİTELİKLER\n- En az 3 yıl full-stack geliştirme deneyimi zorunludur\n- Node.js ve Express.js ile REST API geliştirmiş olmak gereklidir\n- React ile üretim arayüzü geliştirmiş olmak şarttır\n- JavaScript ve TypeScript bilgisi zorunludur\n- MongoDB deneyimi\n- HTML ve CSS konusunda sağlam temel\n- Docker ile çalışma deneyimi\n- Unit Testing alışkanlığı\n- Git ile sürüm kontrolü\n\nTERCİH SEBEBİ\n- Redis deneyimi tercih sebebidir\n- GraphQL bilgisi avantajdır\n- GitHub Actions ile CI/CD kurmuş olmak artıdır\n\nYAN HAKLAR\n- Haftada iki gün ofis, üç gün uzaktan çalışma düzeni\n- Yıllık eğitim bütçesi ve konferans katılım desteği\n- Özel sağlık sigortası, yemek kartı ve ulaşım desteği\n- Ekip içi teknik paylaşım saatleri ve kod okuma günleri",
+      "required_skills_truth": [
+        "Node.js",
+        "Express.js",
+        "REST API",
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "MongoDB",
+        "HTML",
+        "CSS",
+        "Docker",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-30",
+      "role": "Full-stack Developer",
+      "domain": "full-stack",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12,
+        34
+      ],
+      "rationale": "Aday kullanıcı destek ve sistem kurulumu yapan bir bilgi işlem teknisyeni; ilanın istediği hiçbir çatı veya dil üretim düzeyinde kullanılmamış.",
+      "cv_text": "Aday Y\nBilgi İşlem Teknisyeni\n\nHAKKIMDA\nOrta ölçekli bir hastanede son kullanıcı desteği ve donanım kurulumu yapan, dört yıllık deneyime sahip bir bilgi işlem teknisyeniyim. Günlük işim arıza kayıtlarını kapatmak, yazıcı ve ağ sorunlarını çözmek ve yeni personelin bilgisayarını hazırlamak.\n\nYETKİNLİKLER\nSistem: Windows 10 ve 11 kurulumu, Active Directory kullanıcı işlemleri, yazıcı ve tarayıcı yönetimi\nAğ: kablolu ağ arıza tespiti, temel switch yapılandırması, kablo çekimi\nDestek: arıza kayıt sistemi, uzak masaüstü desteği, kullanıcı eğitimi\nUygulama: Office paketi, hastane bilgi yönetim sistemi kullanıcı desteği\nDiğer: temel SQL sorguları ile kayıt sorgulama\n\nİŞ DENEYİMİ\nBilgi İşlem Teknisyeni | Özel Bahar Hastanesi | Mart 2022 - Günümüz\n- Yılda ortalama 2.100 arıza kaydını kapatıyorum; ilk çözümde kapanma oranım yüzde 78.\n- 240 bilgisayarın işletim sistemi yükseltmesini vardiya kesintisi yaşatmadan planladım ve yürüttüm.\n- Yedekleme kontrol listesini oluşturdum; eksik yedek kaynaklı veri kaybı iki yıldır yaşanmadı.\n\nTeknik Destek Elemanı | Kent Bilgisayar | Eylül 2020 - Şubat 2022\n- Kurumsal müşterilerde donanım bakımı ve işletim sistemi kurulumu yaptım.\n- Küçük ofis ağlarının kurulumunu ve arıza takibini üstlendim.\n\nEĞİTİM\nÖn Lisans, Bilgisayar Teknolojileri | Bursa Teknik Üniversitesi Meslek Yüksekokulu | 2018 - 2020\n\nSERTİFİKALAR\nTemel Ağ Teknolojileri - kurumsal eğitim, 2021",
+      "job_text": "Full-stack Geliştirici\n\nROLÜN KAPSAMI\nSağlık kuruluşlarına randevu yönetimi sunan ürünümüzün geliştirme ekibine katılacaksınız.\n\nSORUMLULUKLAR\n- Python ve Django ile REST API uç noktaları geliştirmek\n- React ile klinik ve hasta arayüzlerini yazmak\n- PostgreSQL tarafında veri modelini genişletmek\n- Servisleri Docker ile paketlemek\n- Yazdığınız kod için birim testi eklemek\n\nARANAN NİTELİKLER\n- En az 3 yıl yazılım geliştirme deneyimi zorunludur\n- Python ve Django ile üretim projesi geliştirmiş olmak gereklidir\n- React ve JavaScript ile arayüz geliştirme deneyimi şarttır\n- PostgreSQL ve SQL bilgisi\n- REST API tasarımı deneyimi\n- Docker ile çalışma deneyimi\n- Unit Testing alışkanlığı\n- Git ile sürüm kontrolü\n- Bilgisayar Mühendisliği veya ilgili bölümlerden lisans derecesi\n\nTERCİH SEBEBİ\n- TypeScript bilgisi tercih sebebidir\n- CI/CD hattı kurmuş olmak avantajdır\n- Redis deneyimi artıdır\n\nSUNDUKLARIMIZ\n- Esnek başlangıç saati ve hibrit çalışma modeli\n- Kişi başı yıllık kitap, kurs ve sertifika bütçesi\n- Tamamlayıcı sağlık sigortası ve yemek desteği\n- Her sürüm sonrası birlikte yapılan değerlendirme toplantıları",
+      "required_skills_truth": [
+        "Python",
+        "Django",
+        "React",
+        "JavaScript",
+        "PostgreSQL",
+        "SQL",
+        "REST API",
+        "Docker",
+        "Unit Testing",
+        "Git"
+      ]
+    },
+    {
+      "id": "pair-31",
+      "role": "Go Backend Developer",
+      "domain": "backend",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76,
+        90
+      ],
+      "rationale": "The candidate operates the exact stack the Turkish posting demands (Go, gRPC, Kubernetes, PostgreSQL, Kafka) and exceeds its minimum years; only the document language differs.",
+      "cv_text": "Candidate Z\nBackend Developer\n\nSUMMARY\nBackend developer with five years of experience building high-throughput services in Go. I care about clear service boundaries, backpressure that actually works and error budgets that are enforced rather than admired.\n\nTECHNICAL SKILLS\nLanguages: Go, SQL, Bash, Python\nServices: REST API, gRPC, Microservices, WebSocket, JWT\nData: PostgreSQL, Redis, Apache Kafka, Elasticsearch\nPlatform: Docker, Kubernetes, Terraform, GitLab CI, CI/CD, Linux\nObservability: Prometheus, Grafana, Monitoring\nTesting: Unit Testing, Integration Testing, Load Testing\n\nEXPERIENCE\nSenior Backend Developer | Kıvılcım Ödeme | March 2022 - Present\n- Wrote the transaction routing service in Go; it sustains 6,400 requests per second at p99 of 24 ms.\n- Moved eleven services from REST to gRPC for internal traffic, cutting inter-service latency by 38%.\n- Designed the Apache Kafka outbox that guarantees a settlement event is published exactly once.\n- Owned the Kubernetes deployment and the Prometheus alerting for four services in the payment path.\n\nBackend Developer | Meltem Teknoloji | July 2019 - February 2022\n- Built REST API services in Go and PostgreSQL for a courier dispatch product.\n- Added Redis based rate limiting that stopped a scraping incident without affecting real customers.\n- Wrote load tests that exposed a connection pool ceiling before the first big campaign.\n\nPROJECTS\n- Queue Peek - An open source CLI that inspects Kafka consumer group lag and prints it as a readable table.\n\nEDUCATION\nBSc, Computer Engineering | Istanbul Technical University | 2015 - 2019",
+      "job_text": "Kıdemli Backend Geliştirici (Go)\n\nŞİRKET HAKKINDA\nAnlık ödeme ve mutabakat servisleri geliştiren bir finansal teknoloji ekibiyiz.\n\nSORUMLULUKLAR\n- Go ile yüksek hacimli servisler geliştirmek\n- Servisler arası haberleşmeyi gRPC üzerinden kurgulamak\n- Olay akışlarını Apache Kafka ile yönetmek\n- Servisleri Kubernetes üzerinde işletmek ve gecikme bütçesini korumak\n- İzleme ve alarm kurgusunu sahiplenmek\n\nARANAN NİTELİKLER\n- En az 4 yıl backend geliştirme deneyimi zorunludur\n- Go ile üretim servisi yazmış olmak gereklidir\n- REST API ve gRPC tasarımı deneyimi şarttır\n- PostgreSQL ve SQL bilgisi zorunludur\n- Apache Kafka ile olay tabanlı mimari deneyimi\n- Docker ve Kubernetes ile üretim deneyimi\n- Microservices mimarisi tecrübesi\n- Prometheus ve Grafana ile izleme\n\nTERCİH SEBEBİ\n- Redis deneyimi tercih sebebidir\n- Terraform ile altyapı tanımlamış olmak avantajdır\n- Load Testing kurgusu kurmuş olmak artıdır\n\nYAN HAKLAR\n- Hibrit çalışma ve yılda dört hafta tam uzaktan çalışma hakkı\n- Donanım seçim özgürlüğü ve yıllık ekipman yenileme bütçesi\n- Özel sağlık sigortası ile aile kapsamı seçeneği\n- Mentorluk programı ve altı ayda bir kariyer görüşmesi",
+      "required_skills_truth": [
+        "Go",
+        "REST API",
+        "gRPC",
+        "PostgreSQL",
+        "SQL",
+        "Apache Kafka",
+        "Docker",
+        "Kubernetes",
+        "Microservices",
+        "Prometheus",
+        "Grafana"
+      ]
+    },
+    {
+      "id": "pair-32",
+      "role": "Frontend Developer (Next.js)",
+      "domain": "frontend",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52,
+        68
+      ],
+      "rationale": "Aday güçlü bir React geliştiricisi ancak ilanın merkezindeki sunucu tarafı işleme, Next.js ve erişilebilirlik denetimi konularında sınırlı kanıt sunuyor.",
+      "cv_text": "Aday Z\nFrontend Geliştirici\n\nHAKKIMDA\nTek sayfa uygulamalar geliştiren, üç yıllık deneyime sahip bir frontend geliştiricisiyim. React ve TypeScript ile bileşen mimarisi kurmak, durum yönetimini sade tutmak ve tarayıcı performansını ölçerek iyileştirmek ana çalışma alanım.\n\nTEKNİK YETKİNLİKLER\nDiller: JavaScript, TypeScript, HTML, CSS\nÇatılar: React, Redux, React Router\nStil: Sass, Material UI, Responsive Design\nAraçlar: Vite, Webpack, Git, GitHub Actions, Figma\nTest: Unit Testing\n\nİŞ DENEYİMİ\nFrontend Geliştirici | Kervan Seyahat Teknolojileri | Ocak 2023 - Günümüz\n- Bilet arama ekranını React ve TypeScript ile yeniden yazdım; sonuç listesinin ilk boyanma süresi 2,2 saniyeden 0,9 saniyeye indi.\n- Sanal listeleme uygulayarak 900 sonuçlu aramada kaydırma takılmasını ortadan kaldırdım.\n- Redux mağazasını dilimlere bölerek gereksiz yeniden çizim sayısını yüzde 60 azalttım.\n- Bileşen kütüphanesini Material UI üzerine kurdum ve ekip içi kullanım rehberini yazdım.\n\nJunior Frontend Geliştirici | Panorama Yazılım | Şubat 2022 - Aralık 2022\n- React ile yönetim paneli ekranları geliştirdim ve REST API entegrasyonlarını yazdım.\n- Bileşenler için birim testleri yazıp GitHub Actions hattına ekledim.\n\nPROJELER\n- Kitap Rafı - React ve Vite ile yazılmış, okuma listesini yerel depoda tutan kişisel bir uygulama.\n- Renk Kontrast Aracı - Seçilen iki rengin kontrast oranını hesaplayan küçük bir tarayıcı aracı.\n\nEĞİTİM\nLisans, Bilgisayar Mühendisliği | Eskişehir Teknik Üniversitesi | 2017 - 2021",
+      "job_text": "Frontend Developer - Next.js\n\nTHE ROLE\nOur storefront is server rendered and its search ranking depends on how fast and how accessible it is.\n\nRESPONSIBILITIES\n- Build and maintain server rendered pages in Next.js\n- Keep Core Web Vitals within the agreed budget on real devices\n- Consume REST API and GraphQL endpoints from both server and client components\n- Bring pages to WCAG 2.1 AA and keep them there\n- Write unit tests and review your teammates' pull requests\n\nREQUIREMENTS\n- At least 3 years of professional frontend development is required\n- Strong React and TypeScript skills are mandatory\n- Production Next.js experience including server side rendering is essential\n- Solid HTML and CSS fundamentals\n- REST API integration experience\n- Web Accessibility knowledge is required\n- Responsive Design practice\n- Unit Testing discipline\n- Git based collaboration\n\nPREFERRED QUALIFICATIONS\n- Tailwind CSS is a plus\n- GraphQL client experience is desirable\n- Vercel deployment familiarity is nice to have\n\nPERKS\n- Four weeks of fully remote work anywhere each year\n- A dedicated budget for conferences and technical training\n- Private health insurance, meal card and childcare support\n- One day a month reserved for open source contribution",
+      "required_skills_truth": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "HTML",
+        "CSS",
+        "REST API",
+        "Web Accessibility",
+        "Responsive Design",
+        "Unit Testing",
+        "Git"
+      ]
+    }
+  ]
+}

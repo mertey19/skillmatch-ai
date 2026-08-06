@@ -1,0 +1,43 @@
+Aday A
+Frontend Developer
+
+ÖZET
+Kullanıcı arayüzü geliştiren, bir buçuk yıllık deneyime sahip bir frontend geliştiriciyim. I mainly work with React and TypeScript, and I care about responsive layouts, accessibility and a component library that stays consistent. Takım içinde tasarımcılarla birlikte çalışmayı ve arayüz kararlarını yazılı olarak gerekçelendirmeyi seviyorum. Sunucu tarafı ve altyapı konularında henüz üretim sorumluluğu almadım; bu alanı öğrenmek istiyorum.
+
+TEKNİK BECERİLER
+Diller: JavaScript, TypeScript, HTML, CSS
+Frontend: React, Next.js, Redux, Tailwind CSS, Sass, Vite, Responsive Design, Web Accessibility
+Araçlar: Git, GitHub, Figma, Jira
+Test: Unit Testing (Jest), End-to-End Testing (Cypress)
+Diğer: REST API tüketimi, Agile, Scrum
+
+İŞ DENEYİMİ
+Frontend Developer | Mavi Piksel Ajans | Mart 2025 - Günümüz
+- React ve TypeScript ile üç kurumsal web uygulamasının arayüzünü geliştirdim.
+- Tailwind CSS tabanlı ortak bir bileşen kütüphanesi kurdum; tekrar eden stil kodunu belirgin biçimde azalttım.
+- Lighthouse erişilebilirlik puanını 68'den 94'e çıkardım.
+- I integrated REST API endpoints provided by the backend team and handled loading and error states.
+
+Junior Frontend Developer | Mavi Piksel Ajans | Ekim 2024 - Şubat 2025
+- Next.js ile pazarlama sayfalarını geliştirdim ve içerik ekibinin kullandığı formları hazırladım.
+- Cypress ile uçtan uca testler yazarak sürüm öncesi manuel kontrol süresini kısalttım.
+- Tasarım ekibiyle birlikte bileşen dokümantasyonunu hazırladım; yeni gelen geliştiricilerin ilk katkı süresi kısaldı.
+- Sprint planlamalarına katıldım ve arayüz işlerinin tahminlerini Jira üzerinde takip ettim.
+
+GÖNÜLLÜ ÇALIŞMALAR
+- Üniversite yazılım kulübünde React atölyesi verdim; iki dönem boyunca toplam 40 öğrenciye temel bileşen kurgusunu anlattım.
+- Yerel bir dernek için erişilebilirlik odaklı basit bir tanıtım sayfası hazırladım ve içerik ekibine bakımını devrettim.
+
+PROJELER
+- Kişisel Portföy Arayüzü - Next.js ve Tailwind CSS ile yazılmış, karanlık tema destekli tek sayfalık arayüz.
+- Tarif Defteri - React ve Redux ile yazılmış, tarayıcı belleğinde çalışan küçük bir tarif uygulaması.
+
+EĞİTİM
+Güney Marmara Üniversitesi - Yönetim Bilişim Sistemleri, Lisans, 2020 - 2024
+Not Ortalaması: 3,05/4,00
+
+SERTİFİKALAR
+Web Accessibility Fundamentals, 2025
+
+DİLLER
+Türkçe (ana dil), İngilizce (B2)

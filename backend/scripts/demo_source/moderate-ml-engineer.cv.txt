@@ -1,0 +1,44 @@
+Aday A
+Data Scientist
+
+SUMMARY
+Data scientist with close to two years of professional experience building predictive models for retail demand and customer churn. Comfortable moving from a messy CSV export to a validated model: exploratory analysis with pandas, feature engineering, cross-validated model selection with scikit-learn, and reporting the outcome to business stakeholders. Familiar with the basics of deep learning through coursework and one production classifier trained with TensorFlow. Learning about deployment tooling but has not yet owned a model in production infrastructure.
+
+TECHNICAL SKILLS
+Languages: Python, SQL, R
+Data: pandas, NumPy, SciPy, Matplotlib, Seaborn, Jupyter, Excel, Statistics, Data Visualization
+Machine Learning: scikit-learn, XGBoost, Feature Engineering, Model Evaluation, Time Series Analysis
+Deep Learning: TensorFlow, Keras
+Databases: PostgreSQL, BigQuery
+Other: Git, Docker, Streamlit, A/B Testing, Agile
+
+PROFESSIONAL EXPERIENCE
+Data Scientist | Northfield Retail Analytics | March 2024 - Present
+- Built a weekly demand forecasting model for 900 stock keeping units using XGBoost and time series features; the model replaced a spreadsheet baseline.
+- Designed the churn scoring pipeline in Python, from SQL extraction through feature engineering to a scikit-learn gradient boosting model.
+- Ran A/B tests on two pricing rules and wrote the statistical readout used by the commercial team.
+- Published model results as internal Streamlit dashboards so category managers could inspect predictions themselves.
+
+Junior Data Analyst | Northfield Retail Analytics | September 2023 - February 2024
+- Automated recurring reporting with pandas and SQL, replacing a manual Excel process.
+- Wrote data quality checks for the ingestion layer and documented the known gaps in the source system.
+
+INTERNSHIP
+Machine Learning Intern | Lakeside Software Cooperative | July 2022 - September 2022
+- Trained an image classifier with TensorFlow and Keras on a labelled parts dataset and compared it against a scikit-learn baseline.
+
+PROJECTS
+- Customer Segmentation Study - Clustering of transaction histories with scikit-learn and pandas, presented as a Jupyter notebook with a written recommendation for the category team.
+- Sentiment Dashboard - A small Streamlit application that scores product reviews with a bag-of-words model and visualises the trend over time.
+- Churn Feature Store Prototype - A pandas and PostgreSQL prototype that materialises reusable customer features for the churn model, documented in a notebook.
+
+EDUCATION
+Lakeside Institute of Technology - MSc in Data Science, 2021 - 2023
+Relevant Coursework: Statistical Learning, Optimisation, Applied Deep Learning, Experiment Design
+Lakeside Institute of Technology - BSc in Industrial Engineering, 2017 - 2021
+
+CERTIFICATIONS
+DeepLearning Specialisation certificate, 2023
+
+LANGUAGES
+Turkish (native), English (C1)

@@ -1,0 +1,49 @@
+Aday A
+Kıdemli Backend Geliştirici
+
+HAKKIMDA
+Ölçeklenebilir REST API servisleri ve mikroservis mimarileri kuran, dört yılı aşkın üretim deneyimine sahip bir backend geliştiricisiyim. Python ve FastAPI ile yüksek trafikli servisler geliştiriyor, PostgreSQL üzerinde veri modeli ve sorgu performansı iyileştirmeleri yapıyorum. Docker ve Kubernetes ile konteynerleştirilmiş dağıtım süreçlerini GitHub Actions üzerinde kurduğum CI/CD hatlarıyla otomatikleştiriyorum. Servis izlenebilirliğini Prometheus ve Grafana ile takip etmeyi, her değişikliği test ve kod incelemesiyle korumayı alışkanlık hâline getirdim.
+
+TEKNİK YETKİNLİKLER
+Programlama dilleri: Python, SQL, Bash
+Backend: FastAPI, Django, REST API, Celery, RabbitMQ, Microservices, JWT
+Veritabanı: PostgreSQL, Redis, Elasticsearch, Database Design
+DevOps: Docker, Kubernetes, GitHub Actions, CI/CD, Nginx, Prometheus, Grafana, Linux
+Test: Unit Testing, Integration Testing, TDD
+Bulut: AWS
+Sürüm kontrolü: Git, Code Review
+
+İŞ DENEYİMİ
+Kıdemli Backend Geliştirici | Vektör Yazılım | Ocak 2023 - Günümüz
+- Python ve FastAPI ile on iki mikroservisten oluşan sipariş platformunu geliştirdim; ortalama yanıt süresini 480 ms'den 120 ms'ye düşürdüm.
+- PostgreSQL şema tasarımı ve indeks optimizasyonu ile günlük 4 milyon isteği tek küme üzerinde karşıladık.
+- Celery ve RabbitMQ tabanlı asenkron iş kuyruğu kurarak toplu raporlama süresini yüzde 70 kısalttım.
+- Kubernetes üzerinde mavi-yeşil dağıtım kurgusu tasarladım; dağıtım kaynaklı kesinti sayısını yılda 9'dan 1'e indirdim.
+- Prometheus ve Grafana panoları ile hata bütçesi takibini ekibe yaygınlaştırdım.
+
+Backend Geliştirici | Deniz Bilişim | Temmuz 2021 - Aralık 2022
+- Django ve REST API ile B2B entegrasyon servisleri yazdım; 18 iş ortağı sistemini tek arayüzde topladım.
+- Birim ve entegrasyon testleri yazarak kod kapsamını yüzde 41'den yüzde 86'ya çıkardım.
+- GitHub Actions üzerinde CI/CD hattı kurdum; sürüm çıkma süresini 2 saatten 15 dakikaya indirdim.
+- Redis önbelleği ile en yoğun uç noktanın veritabanı yükünü yüzde 60 azalttım.
+
+STAJ
+Yazılım Stajyeri | Kuzey Yazılım Atölyesi | Haziran 2020 - Ağustos 2020
+- Flask ile iç kullanıma yönelik bir raporlama servisi geliştirdim ve Docker ile paketledim.
+
+PROJELER
+- İdempotent Ödeme Kuyruğu - FastAPI, Redis ve Celery ile yazılmış açık kaynak ödeme kuyruğu; tek düğümde saniyede 1200 isteği kayıpsız işledi ve yeniden denemelerde çift kayıt üretmedi.
+- Log Toplama Aracı - Elasticsearch ve Docker Compose ile beş servisten log toplayan araç; arama süresini 3 saniyeden 400 ms'ye düşürdü.
+- Servis Yük Testi Kiti - Python ile yazılmış yük testi kiti; sürüm öncesi darboğaz tespit süresini 2 günden 3 saate indirdi ve sonuçları Grafana panosuna aktardı.
+
+EĞİTİM
+Kuzey Anadolu Teknik Üniversitesi - Bilgisayar Mühendisliği, Lisans, 2016 - 2020
+Not Ortalaması: 3,41/4,00
+Dersler: Veri Yapıları, Veritabanı Yönetim Sistemleri, Dağıtık Sistemler, Yazılım Mühendisliği
+
+SERTİFİKALAR
+AWS Certified Developer - Associate, 2023
+Certified Kubernetes Application Developer, 2022
+
+DİLLER
+Türkçe (ana dil), İngilizce (C1)

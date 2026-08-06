@@ -1,0 +1,2740 @@
+{
+  "generated_by": "backend/scripts/evaluate_matcher.py",
+  "generated_at": "2026-08-06T16:40:51.177227+00:00",
+  "disclaimer": "Every number in this file was computed by the script from real pipeline output. No value is hand-written.",
+  "dataset": {
+    "path": "evaluation/datasets/synthetic_pairs.json",
+    "version": "1.0.0",
+    "pair_count": 32,
+    "sha256": "3a1fbfa2dff20a67d7ff50f6c707013f26a830aac4f519c0cf3f306d3607cf47"
+  },
+  "run": {
+    "requested_backend": "lexical",
+    "embedding_backend": "lexical_tfidf",
+    "model_name": "hashing-char3-5+word1-2",
+    "embedding_dimension": 24576,
+    "is_degraded": true,
+    "degradation_reason": "ENABLE_TRANSFORMER_EMBEDDINGS=false — sözlüksel yedek kullanılıyor.",
+    "taxonomy_version": "1.0.0",
+    "scoring_version": "1.0",
+    "python_version": "3.13.1",
+    "failed_pairs": []
+  },
+  "label_bands": {
+    "low": {
+      "min_inclusive": 0.0,
+      "max_exclusive": 40.0
+    },
+    "medium": {
+      "min_inclusive": 40.0,
+      "max_exclusive": 75.0
+    },
+    "high": {
+      "min_inclusive": 75.0,
+      "max_exclusive": 100.0
+    }
+  },
+  "metrics": {
+    "pair_count": 32,
+    "score_agreement": {
+      "mae": 18.3438,
+      "rmse": 21.2253,
+      "median_absolute_error": 21.78,
+      "max_absolute_error": 34.39,
+      "within_expected_range": 11,
+      "within_expected_range_rate": 0.3438,
+      "mae_by_expected_label": {
+        "low": 5.2,
+        "medium": 19.4091,
+        "high": 29.2273
+      }
+    },
+    "rank_correlation": {
+      "spearman_rho": 0.9438,
+      "p_value": 5.75207e-16,
+      "note": "predicted score vs expected-label rank (low=0, medium=1, high=2)"
+    },
+    "classification": {
+      "accuracy": 0.4688,
+      "macro_f1": 0.3799,
+      "per_class": {
+        "low": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692,
+          "support": 10
+        },
+        "medium": {
+          "precision": 0.3125,
+          "recall": 0.4545,
+          "f1": 0.3704,
+          "support": 11
+        },
+        "high": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "rows_are": "expected_label",
+        "columns_are": "predicted_label",
+        "counts": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            5,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    "score_distribution": {
+      "min": 14.67,
+      "p25": 21.3,
+      "median": 40.03,
+      "mean": 37.96,
+      "p75": 51.2,
+      "max": 58.39,
+      "stdev": 15.22,
+      "histogram": {
+        "0-10": 0,
+        "10-20": 7,
+        "20-30": 4,
+        "30-40": 5,
+        "40-50": 4,
+        "50-60": 12,
+        "60-70": 0,
+        "70-80": 0,
+        "80-90": 0,
+        "90-100": 0
+      },
+      "by_expected_label": {
+        "low": {
+          "count": 10,
+          "min": 14.67,
+          "mean": 18.57,
+          "max": 28.85
+        },
+        "medium": {
+          "count": 11,
+          "min": 29.95,
+          "mean": 39.23,
+          "max": 50.34
+        },
+        "high": {
+          "count": 11,
+          "min": 50.61,
+          "mean": 54.32,
+          "max": 58.39
+        }
+      }
+    },
+    "skill_extraction": {
+      "gold_label_count": 291,
+      "overall": {
+        "true_positive": 276,
+        "false_positive": 8,
+        "false_negative": 15,
+        "precision": 0.9718,
+        "recall": 0.9485,
+        "f1": 0.96
+      },
+      "in_vocabulary": {
+        "true_positive": 276,
+        "false_positive": 8,
+        "false_negative": 4,
+        "precision": 0.9718,
+        "recall": 0.9857,
+        "f1": 0.9787
+      },
+      "macro_f1_per_pair": 0.958,
+      "gold_labels_outside_taxonomy": {
+        "count": 11,
+        "share": 0.0378,
+        "skills": {
+          "Buildroot": 1,
+          "Embedded Linux": 1,
+          "Playwright": 3,
+          "Selenium": 3,
+          "SwiftUI": 1,
+          "UIKit": 1,
+          "Yocto": 1
+        }
+      },
+      "most_common_false_positives": {
+        "Linux Administration": 2,
+        "Design Patterns": 1,
+        "Docker": 1,
+        "End-to-End Testing": 1,
+        "Machine Learning": 1,
+        "Monitoring": 1,
+        "Test Automation": 1
+      }
+    },
+    "confidence": {
+      "mean_overall_confidence": 0.7216,
+      "min_overall_confidence": 0.6712
+    },
+    "engine_match_levels": {
+      "improvable": 16,
+      "low": 16
+    },
+    "components_without_data": {
+      "education": 20,
+      "project_relevance": 1
+    },
+    "runtime": {
+      "mean_duration_ms": 92.9,
+      "max_duration_ms": 787
+    }
+  },
+  "predictions": [
+    {
+      "id": "pair-01",
+      "role": "Junior Python Backend Developer",
+      "domain": "backend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 56.37,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 26.63,
+      "in_expected_range": false,
+      "overall_confidence": 0.7701,
+      "sub_scores": {
+        "semantic_similarity": 7.79,
+        "required_skills": 94.18,
+        "preferred_skills": 48.59,
+        "experience": 90.0,
+        "education": 100.0,
+        "keyword_coverage": 39.13,
+        "project_relevance": 17.78
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 787,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "FastAPI",
+          "Flask",
+          "REST API",
+          "PostgreSQL",
+          "SQL",
+          "Docker",
+          "Git",
+          "Unit Testing"
+        ],
+        "extracted": [
+          "Git",
+          "Docker",
+          "FastAPI",
+          "Flask",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "SQL",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Docker",
+          "FastAPI",
+          "Flask",
+          "Git",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "SQL",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-02",
+      "role": "Senior Java Backend Engineer",
+      "domain": "backend",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52.0,
+        68.0
+      ],
+      "expected_midpoint": 60.0,
+      "predicted_score": 29.95,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 30.05,
+      "in_expected_range": false,
+      "overall_confidence": 0.7255,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 38.06,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 75.0,
+        "keyword_coverage": 7.69,
+        "project_relevance": 4.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 120,
+      "required_skills": {
+        "truth": [
+          "Java",
+          "Spring Boot",
+          "REST API",
+          "Apache Kafka",
+          "Kubernetes",
+          "Docker",
+          "PostgreSQL",
+          "SQL",
+          "AWS",
+          "Microservices"
+        ],
+        "extracted": [
+          "AWS",
+          "Apache Kafka",
+          "Docker",
+          "Java",
+          "Kubernetes",
+          "Microservices",
+          "PostgreSQL",
+          "REST API",
+          "SQL",
+          "Spring Boot"
+        ],
+        "matched": [
+          "AWS",
+          "Apache Kafka",
+          "Docker",
+          "Java",
+          "Kubernetes",
+          "Microservices",
+          "PostgreSQL",
+          "REST API",
+          "SQL",
+          "Spring Boot"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-03",
+      "role": "Node.js Backend Developer",
+      "domain": "backend",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        32.0
+      ],
+      "expected_midpoint": 22.0,
+      "predicted_score": 14.67,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 7.33,
+      "in_expected_range": true,
+      "overall_confidence": 0.6886,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 97,
+      "required_skills": {
+        "truth": [
+          "Node.js",
+          "TypeScript",
+          "Express.js",
+          "NestJS",
+          "REST API",
+          "MongoDB",
+          "Docker",
+          "Microservices",
+          "Integration Testing"
+        ],
+        "extracted": [
+          "Docker",
+          "Express.js",
+          "Integration Testing",
+          "Microservices",
+          "MongoDB",
+          "NestJS",
+          "Node.js",
+          "REST API",
+          "TypeScript"
+        ],
+        "matched": [
+          "Docker",
+          "Express.js",
+          "Integration Testing",
+          "Microservices",
+          "MongoDB",
+          "NestJS",
+          "Node.js",
+          "REST API",
+          "TypeScript"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-04",
+      "role": "React Frontend Developer",
+      "domain": "frontend",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        78.0,
+        92.0
+      ],
+      "expected_midpoint": 85.0,
+      "predicted_score": 50.61,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 34.39,
+      "in_expected_range": false,
+      "overall_confidence": 0.7533,
+      "sub_scores": {
+        "semantic_similarity": 2.65,
+        "required_skills": 75.46,
+        "preferred_skills": 98.61,
+        "experience": 90.49,
+        "education": 0.0,
+        "keyword_coverage": 40.0,
+        "project_relevance": 8.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 80,
+      "required_skills": {
+        "truth": [
+          "React",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "Redux",
+          "REST API",
+          "Responsive Design",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "CSS",
+          "Docker",
+          "Git",
+          "HTML",
+          "REST API",
+          "React",
+          "Redux",
+          "Responsive Design",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "matched": [
+          "CSS",
+          "Git",
+          "HTML",
+          "REST API",
+          "React",
+          "Redux",
+          "Responsive Design",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": [
+          "Docker"
+        ]
+      }
+    },
+    {
+      "id": "pair-05",
+      "role": "Vue.js Frontend Developer",
+      "domain": "frontend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        66.0
+      ],
+      "expected_midpoint": 58.0,
+      "predicted_score": 46.67,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 11.33,
+      "in_expected_range": false,
+      "overall_confidence": 0.7238,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 91.55,
+        "preferred_skills": 32.49,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 40.0,
+        "project_relevance": 5.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 63,
+      "required_skills": {
+        "truth": [
+          "Vue.js",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "REST API",
+          "Responsive Design",
+          "Git"
+        ],
+        "extracted": [
+          "CSS",
+          "Git",
+          "HTML",
+          "JavaScript",
+          "REST API",
+          "Responsive Design",
+          "TypeScript",
+          "Vue.js"
+        ],
+        "matched": [
+          "CSS",
+          "Git",
+          "HTML",
+          "JavaScript",
+          "REST API",
+          "Responsive Design",
+          "TypeScript",
+          "Vue.js"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-06",
+      "role": "Frontend Developer (React)",
+      "domain": "frontend",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        10.0,
+        30.0
+      ],
+      "expected_midpoint": 20.0,
+      "predicted_score": 28.85,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 8.85,
+      "in_expected_range": true,
+      "overall_confidence": 0.7239,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 28.28,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 100.0,
+        "keyword_coverage": 4.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 53,
+      "required_skills": {
+        "truth": [
+          "React",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "REST API",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "CSS",
+          "HTML",
+          "REST API",
+          "React",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "matched": [
+          "CSS",
+          "Git",
+          "HTML",
+          "REST API",
+          "React",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-07",
+      "role": "Data Scientist",
+      "domain": "data-science",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 55.13,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 27.87,
+      "in_expected_range": false,
+      "overall_confidence": 0.7608,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 89.94,
+        "preferred_skills": 72.05,
+        "experience": 90.0,
+        "education": 100.0,
+        "keyword_coverage": 40.0,
+        "project_relevance": 11.43
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 82,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "SQL",
+          "Statistics",
+          "A/B Testing",
+          "Model Evaluation"
+        ],
+        "extracted": [
+          "A/B Testing",
+          "Model Evaluation",
+          "Python",
+          "SQL",
+          "Statistics",
+          "pandas",
+          "scikit-learn"
+        ],
+        "matched": [
+          "A/B Testing",
+          "Model Evaluation",
+          "Python",
+          "SQL",
+          "Statistics",
+          "pandas",
+          "scikit-learn"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-08",
+      "role": "Data Scientist (NLP)",
+      "domain": "data-science",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        66.0
+      ],
+      "expected_midpoint": 58.0,
+      "predicted_score": 33.21,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 24.79,
+      "in_expected_range": false,
+      "overall_confidence": 0.7058,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 48.56,
+        "preferred_skills": 32.49,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 18.52,
+        "project_relevance": 3.64
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 82,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "pandas",
+          "Natural Language Processing",
+          "spaCy",
+          "NLTK",
+          "Transformers",
+          "PyTorch",
+          "scikit-learn",
+          "Model Evaluation",
+          "SQL",
+          "Statistics"
+        ],
+        "extracted": [
+          "Model Evaluation",
+          "NLTK",
+          "Natural Language Processing",
+          "PyTorch",
+          "Python",
+          "SQL",
+          "Statistics",
+          "Transformers",
+          "pandas",
+          "scikit-learn",
+          "spaCy"
+        ],
+        "matched": [
+          "Model Evaluation",
+          "NLTK",
+          "Natural Language Processing",
+          "PyTorch",
+          "Python",
+          "SQL",
+          "Statistics",
+          "Transformers",
+          "pandas",
+          "scikit-learn",
+          "spaCy"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-09",
+      "role": "Data Scientist",
+      "domain": "data-science",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        32.0
+      ],
+      "expected_midpoint": 22.0,
+      "predicted_score": 20.06,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 1.94,
+      "in_expected_range": true,
+      "overall_confidence": 0.7103,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 75.0,
+        "keyword_coverage": 8.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 60,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "pandas",
+          "NumPy",
+          "scikit-learn",
+          "Machine Learning",
+          "SQL",
+          "Statistics",
+          "Model Evaluation"
+        ],
+        "extracted": [
+          "Statistics",
+          "Machine Learning",
+          "Model Evaluation",
+          "NumPy",
+          "Python",
+          "SQL",
+          "pandas",
+          "scikit-learn"
+        ],
+        "matched": [
+          "Machine Learning",
+          "Model Evaluation",
+          "NumPy",
+          "Python",
+          "SQL",
+          "Statistics",
+          "pandas",
+          "scikit-learn"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-10",
+      "role": "Machine Learning Engineer",
+      "domain": "machine-learning",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        78.0,
+        92.0
+      ],
+      "expected_midpoint": 85.0,
+      "predicted_score": 55.45,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 29.55,
+      "in_expected_range": false,
+      "overall_confidence": 0.7183,
+      "sub_scores": {
+        "semantic_similarity": 7.33,
+        "required_skills": 88.42,
+        "preferred_skills": 90.43,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 60.0,
+        "project_relevance": 3.33
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 54,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "PyTorch",
+          "TensorFlow",
+          "Docker",
+          "Kubernetes",
+          "Apache Airflow",
+          "SQL",
+          "pandas",
+          "Model Evaluation",
+          "MLOps",
+          "Monitoring"
+        ],
+        "extracted": [
+          "Apache Airflow",
+          "Docker",
+          "Kubernetes",
+          "MLOps",
+          "Machine Learning",
+          "Model Evaluation",
+          "Monitoring",
+          "PyTorch",
+          "Python",
+          "SQL",
+          "TensorFlow",
+          "pandas"
+        ],
+        "matched": [
+          "Apache Airflow",
+          "Docker",
+          "Kubernetes",
+          "MLOps",
+          "Model Evaluation",
+          "Monitoring",
+          "PyTorch",
+          "Python",
+          "SQL",
+          "TensorFlow",
+          "pandas"
+        ],
+        "missed": [],
+        "spurious": [
+          "Machine Learning"
+        ]
+      }
+    },
+    {
+      "id": "pair-11",
+      "role": "Computer Vision Engineer",
+      "domain": "machine-learning",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52.0,
+        68.0
+      ],
+      "expected_midpoint": 60.0,
+      "predicted_score": 45.6,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 14.4,
+      "in_expected_range": false,
+      "overall_confidence": 0.7247,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 67.7,
+        "preferred_skills": 27.89,
+        "experience": 90.0,
+        "education": 100.0,
+        "keyword_coverage": 50.0,
+        "project_relevance": 8.89
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 78,
+      "required_skills": {
+        "truth": [
+          "Computer Vision",
+          "Python",
+          "PyTorch",
+          "OpenCV",
+          "Deep Learning",
+          "CNN",
+          "Docker",
+          "ONNX",
+          "Model Evaluation"
+        ],
+        "extracted": [
+          "CNN",
+          "Computer Vision",
+          "Deep Learning",
+          "Docker",
+          "Model Evaluation",
+          "ONNX",
+          "OpenCV",
+          "PyTorch",
+          "Python"
+        ],
+        "matched": [
+          "CNN",
+          "Computer Vision",
+          "Deep Learning",
+          "Docker",
+          "Model Evaluation",
+          "ONNX",
+          "OpenCV",
+          "PyTorch",
+          "Python"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-12",
+      "role": "MLOps Engineer",
+      "domain": "machine-learning",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        34.0
+      ],
+      "expected_midpoint": 23.0,
+      "predicted_score": 19.5,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 3.5,
+      "in_expected_range": true,
+      "overall_confidence": 0.7103,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 75.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 85,
+      "required_skills": {
+        "truth": [
+          "MLOps",
+          "Python",
+          "Docker",
+          "Kubernetes",
+          "Apache Airflow",
+          "MLflow",
+          "Terraform",
+          "Prometheus",
+          "Grafana",
+          "Linux",
+          "CI/CD"
+        ],
+        "extracted": [
+          "Apache Airflow",
+          "CI/CD",
+          "Docker",
+          "Grafana",
+          "Kubernetes",
+          "Linux",
+          "MLOps",
+          "MLflow",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "matched": [
+          "Apache Airflow",
+          "CI/CD",
+          "Docker",
+          "Grafana",
+          "Kubernetes",
+          "Linux",
+          "MLOps",
+          "MLflow",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-13",
+      "role": "DevOps Engineer",
+      "domain": "devops",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        77.0,
+        91.0
+      ],
+      "expected_midpoint": 84.0,
+      "predicted_score": 57.38,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 26.62,
+      "in_expected_range": false,
+      "overall_confidence": 0.748,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 98.45,
+        "preferred_skills": 98.99,
+        "experience": 90.0,
+        "education": 75.0,
+        "keyword_coverage": 40.0,
+        "project_relevance": 5.71
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 49,
+      "required_skills": {
+        "truth": [
+          "Docker",
+          "Kubernetes",
+          "Terraform",
+          "CI/CD",
+          "GitLab CI",
+          "GitHub Actions",
+          "Jenkins",
+          "Linux",
+          "Prometheus",
+          "Grafana",
+          "Bash",
+          "Python",
+          "AWS"
+        ],
+        "extracted": [
+          "AWS",
+          "Bash",
+          "CI/CD",
+          "Docker",
+          "GitHub Actions",
+          "GitLab CI",
+          "Grafana",
+          "Jenkins",
+          "Kubernetes",
+          "Linux",
+          "Linux Administration",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "matched": [
+          "AWS",
+          "Bash",
+          "CI/CD",
+          "Docker",
+          "GitHub Actions",
+          "GitLab CI",
+          "Grafana",
+          "Jenkins",
+          "Kubernetes",
+          "Linux",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "missed": [],
+        "spurious": [
+          "Linux Administration"
+        ]
+      }
+    },
+    {
+      "id": "pair-14",
+      "role": "Site Reliability Engineer",
+      "domain": "devops",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        66.0
+      ],
+      "expected_midpoint": 58.0,
+      "predicted_score": 40.76,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 17.24,
+      "in_expected_range": false,
+      "overall_confidence": 0.7075,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 65.17,
+        "preferred_skills": 49.49,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 34.62,
+        "project_relevance": 3.33
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 70,
+      "required_skills": {
+        "truth": [
+          "Linux",
+          "Linux Administration",
+          "Kubernetes",
+          "Terraform",
+          "Docker",
+          "Prometheus",
+          "Grafana",
+          "Monitoring",
+          "Bash",
+          "Python",
+          "AWS",
+          "GCP"
+        ],
+        "extracted": [
+          "Docker",
+          "Terraform",
+          "AWS",
+          "Bash",
+          "GCP",
+          "Grafana",
+          "Kubernetes",
+          "Linux",
+          "Linux Administration",
+          "Monitoring",
+          "Prometheus",
+          "Python"
+        ],
+        "matched": [
+          "AWS",
+          "Bash",
+          "Docker",
+          "GCP",
+          "Grafana",
+          "Kubernetes",
+          "Linux",
+          "Linux Administration",
+          "Monitoring",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-15",
+      "role": "DevOps Engineer (AWS)",
+      "domain": "devops",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        34.0
+      ],
+      "expected_midpoint": 23.0,
+      "predicted_score": 14.67,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 8.33,
+      "in_expected_range": true,
+      "overall_confidence": 0.6712,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 72,
+      "required_skills": {
+        "truth": [
+          "AWS",
+          "Terraform",
+          "Kubernetes",
+          "Docker",
+          "Linux",
+          "CI/CD",
+          "GitHub Actions",
+          "GitLab CI",
+          "Python",
+          "Bash",
+          "Prometheus",
+          "Grafana"
+        ],
+        "extracted": [
+          "AWS",
+          "Bash",
+          "CI/CD",
+          "Docker",
+          "GitHub Actions",
+          "GitLab CI",
+          "Grafana",
+          "Kubernetes",
+          "Linux Administration",
+          "Monitoring",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "matched": [
+          "AWS",
+          "Bash",
+          "CI/CD",
+          "Docker",
+          "GitHub Actions",
+          "GitLab CI",
+          "Grafana",
+          "Kubernetes",
+          "Prometheus",
+          "Python",
+          "Terraform"
+        ],
+        "missed": [
+          "Linux"
+        ],
+        "spurious": [
+          "Linux Administration",
+          "Monitoring"
+        ]
+      }
+    },
+    {
+      "id": "pair-16",
+      "role": "Android Developer (Kotlin)",
+      "domain": "mobile",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 58.39,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 24.61,
+      "in_expected_range": false,
+      "overall_confidence": 0.7477,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 94.08,
+        "preferred_skills": 83.67,
+        "experience": 90.0,
+        "education": 100.0,
+        "keyword_coverage": 60.0,
+        "project_relevance": 8.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 53,
+      "required_skills": {
+        "truth": [
+          "Android",
+          "Kotlin",
+          "REST API",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "Android",
+          "Git",
+          "Kotlin",
+          "REST API",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Android",
+          "Git",
+          "Kotlin",
+          "REST API",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-17",
+      "role": "iOS Developer (Swift)",
+      "domain": "mobile",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        66.0
+      ],
+      "expected_midpoint": 58.0,
+      "predicted_score": 42.02,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 15.98,
+      "in_expected_range": false,
+      "overall_confidence": 0.7115,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 71.31,
+        "preferred_skills": 31.27,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 60.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 69,
+      "required_skills": {
+        "truth": [
+          "iOS",
+          "Swift",
+          "REST API",
+          "Unit Testing",
+          "Git",
+          "UIKit",
+          "SwiftUI"
+        ],
+        "extracted": [
+          "iOS",
+          "Git",
+          "REST API",
+          "Swift",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Git",
+          "REST API",
+          "Swift",
+          "Unit Testing",
+          "iOS"
+        ],
+        "missed": [
+          "SwiftUI",
+          "UIKit"
+        ],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-18",
+      "role": "Flutter Developer",
+      "domain": "mobile",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        34.0
+      ],
+      "expected_midpoint": 23.0,
+      "predicted_score": 14.67,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 8.33,
+      "in_expected_range": true,
+      "overall_confidence": 0.6886,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 51,
+      "required_skills": {
+        "truth": [
+          "Flutter",
+          "Dart",
+          "REST API",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "Dart",
+          "Flutter",
+          "REST API",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Dart",
+          "Flutter",
+          "Git",
+          "REST API",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-19",
+      "role": "QA Automation Engineer",
+      "domain": "qa",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 51.24,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 31.76,
+      "in_expected_range": false,
+      "overall_confidence": 0.6971,
+      "sub_scores": {
+        "semantic_similarity": 1.49,
+        "required_skills": 75.54,
+        "preferred_skills": 96.15,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 60.0,
+        "project_relevance": 5.71
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 58,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "Selenium",
+          "REST API",
+          "Test Automation",
+          "End-to-End Testing",
+          "CI/CD",
+          "SQL",
+          "Git",
+          "Playwright"
+        ],
+        "extracted": [
+          "End-to-End Testing",
+          "Git",
+          "CI/CD",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "matched": [
+          "CI/CD",
+          "End-to-End Testing",
+          "Git",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "missed": [
+          "Playwright",
+          "Selenium"
+        ],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-20",
+      "role": "QA Engineer (Test Automation)",
+      "domain": "qa",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        66.0
+      ],
+      "expected_midpoint": 58.0,
+      "predicted_score": 35.14,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 22.86,
+      "in_expected_range": false,
+      "overall_confidence": 0.6985,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 54.49,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 68.0,
+        "project_relevance": 4.44
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 72,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "Selenium",
+          "REST API",
+          "Test Automation",
+          "End-to-End Testing",
+          "CI/CD",
+          "GitHub Actions",
+          "Jenkins",
+          "SQL",
+          "Git",
+          "Playwright"
+        ],
+        "extracted": [
+          "End-to-End Testing",
+          "CI/CD",
+          "Git",
+          "GitHub Actions",
+          "Jenkins",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "matched": [
+          "CI/CD",
+          "End-to-End Testing",
+          "Git",
+          "GitHub Actions",
+          "Jenkins",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "missed": [
+          "Playwright",
+          "Selenium"
+        ],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-21",
+      "role": "QA Automation Engineer",
+      "domain": "qa",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        10.0,
+        30.0
+      ],
+      "expected_midpoint": 20.0,
+      "predicted_score": 18.33,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 1.67,
+      "in_expected_range": true,
+      "overall_confidence": 0.6776,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 12.37,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 3.85,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 66,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "JavaScript",
+          "Selenium",
+          "REST API",
+          "Test Automation",
+          "CI/CD",
+          "SQL",
+          "Git",
+          "Playwright"
+        ],
+        "extracted": [
+          "End-to-End Testing",
+          "CI/CD",
+          "Git",
+          "JavaScript",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "matched": [
+          "CI/CD",
+          "Git",
+          "JavaScript",
+          "Python",
+          "REST API",
+          "SQL",
+          "Test Automation"
+        ],
+        "missed": [
+          "Playwright",
+          "Selenium"
+        ],
+        "spurious": [
+          "End-to-End Testing"
+        ]
+      }
+    },
+    {
+      "id": "pair-22",
+      "role": "Embedded Software Engineer",
+      "domain": "embedded",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 57.65,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 25.35,
+      "in_expected_range": false,
+      "overall_confidence": 0.748,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 94.18,
+        "preferred_skills": 83.67,
+        "experience": 92.38,
+        "education": 100.0,
+        "keyword_coverage": 44.0,
+        "project_relevance": 8.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 60,
+      "required_skills": {
+        "truth": [
+          "C",
+          "Embedded C",
+          "STM32",
+          "RTOS",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "C",
+          "Embedded C",
+          "RTOS",
+          "STM32"
+        ],
+        "matched": [
+          "C",
+          "Embedded C",
+          "Git",
+          "RTOS",
+          "STM32"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-23",
+      "role": "Embedded Linux Engineer",
+      "domain": "embedded",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        48.0,
+        66.0
+      ],
+      "expected_midpoint": 57.0,
+      "predicted_score": 32.46,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 24.54,
+      "in_expected_range": false,
+      "overall_confidence": 0.7117,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 38.99,
+        "preferred_skills": 33.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 36.0,
+        "project_relevance": 8.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 65,
+      "required_skills": {
+        "truth": [
+          "C",
+          "C++",
+          "Linux",
+          "Python",
+          "Git",
+          "Embedded Linux",
+          "Yocto",
+          "Buildroot"
+        ],
+        "extracted": [
+          "C++",
+          "Git",
+          "Linux",
+          "Python",
+          "Test Automation"
+        ],
+        "matched": [
+          "C++",
+          "Git",
+          "Linux",
+          "Python"
+        ],
+        "missed": [
+          "Buildroot",
+          "C",
+          "Embedded Linux",
+          "Yocto"
+        ],
+        "spurious": [
+          "Test Automation"
+        ]
+      }
+    },
+    {
+      "id": "pair-24",
+      "role": "Embedded Firmware Engineer",
+      "domain": "embedded",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        10.0,
+        32.0
+      ],
+      "expected_midpoint": 21.0,
+      "predicted_score": 14.67,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 6.33,
+      "in_expected_range": true,
+      "overall_confidence": 0.706,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 0.0,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 65,
+      "required_skills": {
+        "truth": [
+          "C",
+          "Embedded C",
+          "STM32",
+          "RTOS",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "C",
+          "Embedded C",
+          "RTOS",
+          "STM32"
+        ],
+        "matched": [
+          "C",
+          "Embedded C",
+          "Git",
+          "RTOS",
+          "STM32"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-25",
+      "role": "Data Engineer",
+      "domain": "data-engineering",
+      "language": "en",
+      "cv_language": "en",
+      "job_language": "en",
+      "expected_label": "high",
+      "expected_score_range": [
+        77.0,
+        91.0
+      ],
+      "expected_midpoint": 84.0,
+      "predicted_score": 50.74,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 33.26,
+      "in_expected_range": false,
+      "overall_confidence": 0.718,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 81.88,
+        "preferred_skills": 87.05,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 52.0,
+        "project_relevance": 3.64
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 88,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "SQL",
+          "Apache Airflow",
+          "Apache Spark",
+          "ETL",
+          "dbt",
+          "Snowflake",
+          "BigQuery",
+          "Docker",
+          "Git",
+          "Code Review"
+        ],
+        "extracted": [
+          "Apache Airflow",
+          "Apache Spark",
+          "BigQuery",
+          "Code Review",
+          "Docker",
+          "ETL",
+          "Git",
+          "Python",
+          "SQL",
+          "Snowflake",
+          "dbt"
+        ],
+        "matched": [
+          "Apache Airflow",
+          "Apache Spark",
+          "BigQuery",
+          "Code Review",
+          "Docker",
+          "ETL",
+          "Git",
+          "Python",
+          "SQL",
+          "Snowflake",
+          "dbt"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-26",
+      "role": "Data Engineer (Spark, Airflow)",
+      "domain": "data-engineering",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        68.0
+      ],
+      "expected_midpoint": 59.0,
+      "predicted_score": 36.05,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 22.95,
+      "in_expected_range": false,
+      "overall_confidence": 0.7524,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 56.13,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 75.0,
+        "keyword_coverage": 36.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.25,
+        "required_skills": 0.25,
+        "preferred_skills": 0.1,
+        "experience": 0.15,
+        "education": 0.08,
+        "keyword_coverage": 0.07,
+        "project_relevance": 0.1
+      },
+      "components_without_data": [],
+      "duration_ms": 78,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "SQL",
+          "Apache Airflow",
+          "Apache Spark",
+          "ETL",
+          "Docker",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "Apache Airflow",
+          "Apache Spark",
+          "Docker",
+          "ETL",
+          "Python",
+          "SQL"
+        ],
+        "matched": [
+          "Apache Airflow",
+          "Apache Spark",
+          "Docker",
+          "ETL",
+          "Git",
+          "Python",
+          "SQL"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-27",
+      "role": "Data Engineer",
+      "domain": "data-engineering",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        34.0
+      ],
+      "expected_midpoint": 23.0,
+      "predicted_score": 18.57,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 4.43,
+      "in_expected_range": true,
+      "overall_confidence": 0.7119,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 12.18,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 7.69,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 60,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "SQL",
+          "Apache Airflow",
+          "Apache Spark",
+          "ETL",
+          "Docker",
+          "Git",
+          "Code Review"
+        ],
+        "extracted": [
+          "Apache Airflow",
+          "Apache Spark",
+          "Code Review",
+          "Docker",
+          "ETL",
+          "Git",
+          "Python",
+          "SQL"
+        ],
+        "matched": [
+          "Apache Airflow",
+          "Apache Spark",
+          "Code Review",
+          "Docker",
+          "ETL",
+          "Git",
+          "Python",
+          "SQL"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-28",
+      "role": "Full-stack Developer (Django, React)",
+      "domain": "full-stack",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 53.36,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 29.64,
+      "in_expected_range": false,
+      "overall_confidence": 0.7884,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 89.44,
+        "preferred_skills": 98.08,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 33.33,
+        "project_relevance": 10.91
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 87,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "Django",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "SQL",
+          "REST API",
+          "Docker",
+          "Unit Testing",
+          "Integration Testing",
+          "Git",
+          "Code Review"
+        ],
+        "extracted": [
+          "Django",
+          "Docker",
+          "Git",
+          "Integration Testing",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Django",
+          "Docker",
+          "Git",
+          "Integration Testing",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "missed": [
+          "Code Review"
+        ],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-29",
+      "role": "Full-stack Developer (MERN)",
+      "domain": "full-stack",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "medium",
+      "expected_score_range": [
+        50.0,
+        68.0
+      ],
+      "expected_midpoint": 59.0,
+      "predicted_score": 50.34,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 8.66,
+      "in_expected_range": true,
+      "overall_confidence": 0.7399,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 83.01,
+        "preferred_skills": 88.74,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 36.0,
+        "project_relevance": 6.67
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 77,
+      "required_skills": {
+        "truth": [
+          "Node.js",
+          "Express.js",
+          "REST API",
+          "React",
+          "JavaScript",
+          "TypeScript",
+          "MongoDB",
+          "HTML",
+          "CSS",
+          "Docker",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "CSS",
+          "Docker",
+          "Express.js",
+          "HTML",
+          "JavaScript",
+          "MongoDB",
+          "Node.js",
+          "REST API",
+          "React",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "matched": [
+          "CSS",
+          "Docker",
+          "Express.js",
+          "Git",
+          "HTML",
+          "JavaScript",
+          "MongoDB",
+          "Node.js",
+          "REST API",
+          "React",
+          "TypeScript",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-30",
+      "role": "Full-stack Developer",
+      "domain": "full-stack",
+      "language": "tr",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "expected_label": "low",
+      "expected_score_range": [
+        12.0,
+        34.0
+      ],
+      "expected_midpoint": 23.0,
+      "predicted_score": 21.71,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 1.29,
+      "in_expected_range": true,
+      "overall_confidence": 0.7219,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 9.75,
+        "preferred_skills": 0.0,
+        "experience": 90.0,
+        "education": 45.0,
+        "keyword_coverage": 0.0,
+        "project_relevance": 0.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2778,
+        "required_skills": 0.2778,
+        "preferred_skills": 0.1111,
+        "experience": 0.1667,
+        "education": 0.0889,
+        "keyword_coverage": 0.0778,
+        "project_relevance": 0.0
+      },
+      "components_without_data": [
+        "project_relevance"
+      ],
+      "duration_ms": 63,
+      "required_skills": {
+        "truth": [
+          "Python",
+          "Django",
+          "React",
+          "JavaScript",
+          "PostgreSQL",
+          "SQL",
+          "REST API",
+          "Docker",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "Git",
+          "Django",
+          "Docker",
+          "JavaScript",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL",
+          "Unit Testing"
+        ],
+        "matched": [
+          "Django",
+          "Docker",
+          "Git",
+          "JavaScript",
+          "PostgreSQL",
+          "Python",
+          "REST API",
+          "React",
+          "SQL",
+          "Unit Testing"
+        ],
+        "missed": [],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-31",
+      "role": "Go Backend Developer",
+      "domain": "backend",
+      "language": "mixed",
+      "cv_language": "en",
+      "job_language": "tr",
+      "expected_label": "high",
+      "expected_score_range": [
+        76.0,
+        90.0
+      ],
+      "expected_midpoint": 83.0,
+      "predicted_score": 51.18,
+      "predicted_label": "medium",
+      "engine_match_level": "improvable",
+      "absolute_error": 31.82,
+      "in_expected_range": false,
+      "overall_confidence": 0.7205,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 90.07,
+        "preferred_skills": 87.05,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 28.0,
+        "project_relevance": 4.0
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 57,
+      "required_skills": {
+        "truth": [
+          "Go",
+          "REST API",
+          "gRPC",
+          "PostgreSQL",
+          "SQL",
+          "Apache Kafka",
+          "Docker",
+          "Kubernetes",
+          "Microservices",
+          "Prometheus",
+          "Grafana"
+        ],
+        "extracted": [
+          "Apache Kafka",
+          "Docker",
+          "Grafana",
+          "Kubernetes",
+          "Microservices",
+          "PostgreSQL",
+          "Prometheus",
+          "REST API",
+          "SQL",
+          "gRPC"
+        ],
+        "matched": [
+          "Apache Kafka",
+          "Docker",
+          "Grafana",
+          "Kubernetes",
+          "Microservices",
+          "PostgreSQL",
+          "Prometheus",
+          "REST API",
+          "SQL",
+          "gRPC"
+        ],
+        "missed": [
+          "Go"
+        ],
+        "spurious": []
+      }
+    },
+    {
+      "id": "pair-32",
+      "role": "Frontend Developer (Next.js)",
+      "domain": "frontend",
+      "language": "mixed",
+      "cv_language": "tr",
+      "job_language": "en",
+      "expected_label": "medium",
+      "expected_score_range": [
+        52.0,
+        68.0
+      ],
+      "expected_midpoint": 60.0,
+      "predicted_score": 39.3,
+      "predicted_label": "low",
+      "engine_match_level": "low",
+      "absolute_error": 20.7,
+      "in_expected_range": false,
+      "overall_confidence": 0.7108,
+      "sub_scores": {
+        "semantic_similarity": 0.0,
+        "required_skills": 66.59,
+        "preferred_skills": 25.66,
+        "experience": 90.0,
+        "education": 0.0,
+        "keyword_coverage": 44.0,
+        "project_relevance": 3.64
+      },
+      "weights_used": {
+        "semantic_similarity": 0.2717,
+        "required_skills": 0.2717,
+        "preferred_skills": 0.1087,
+        "experience": 0.163,
+        "education": 0.0,
+        "keyword_coverage": 0.0761,
+        "project_relevance": 0.1087
+      },
+      "components_without_data": [
+        "education"
+      ],
+      "duration_ms": 72,
+      "required_skills": {
+        "truth": [
+          "React",
+          "TypeScript",
+          "Next.js",
+          "HTML",
+          "CSS",
+          "REST API",
+          "Web Accessibility",
+          "Responsive Design",
+          "Unit Testing",
+          "Git"
+        ],
+        "extracted": [
+          "CSS",
+          "Design Patterns",
+          "Git",
+          "HTML",
+          "Next.js",
+          "REST API",
+          "React",
+          "Responsive Design",
+          "TypeScript",
+          "Unit Testing",
+          "Web Accessibility"
+        ],
+        "matched": [
+          "CSS",
+          "Git",
+          "HTML",
+          "Next.js",
+          "REST API",
+          "React",
+          "Responsive Design",
+          "TypeScript",
+          "Unit Testing",
+          "Web Accessibility"
+        ],
+        "missed": [],
+        "spurious": [
+          "Design Patterns"
+        ]
+      }
+    }
+  ]
+}
