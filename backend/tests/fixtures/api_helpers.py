@@ -79,7 +79,9 @@ def read_result(client: TestClient, analysis_id: str) -> dict[str, Any]:
     return payload
 
 
-def validate_response_model(model: type[ModelT], payload: dict[str, Any]) -> ModelT:
+def validate_response_model[ModelT: BaseModel](
+    model: type[ModelT], payload: dict[str, Any]
+) -> ModelT:
     """Validate a response body against its schema.
 
     The project's models forbid unknown fields, so the computed fields that the

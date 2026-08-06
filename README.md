@@ -18,6 +18,10 @@ English | [Türkçe](README.tr.md)
   <img alt="Docker" src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white">
 </p>
 
+> **Live demo coming soon.** The application can currently be run locally
+> with `docker compose up --build`; the screenshots below are captured from
+> that build.
+
 ---
 
 ## The problem

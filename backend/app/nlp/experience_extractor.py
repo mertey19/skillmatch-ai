@@ -19,7 +19,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
-from typing import Generic, Literal, TypeVar
+from typing import Literal
 
 from app.core.logging import get_logger
 from app.domain.enums import CVSectionType, EmploymentType
@@ -431,7 +431,6 @@ class DateRangeParser:
 
 
 # ------------------------------------------------------------ marker matching
-_MarkerKeyT = TypeVar("_MarkerKeyT")
 
 #: Markers at least this long tolerate a short inflectional suffix so that
 #: ``Üniversitesi`` still matches ``üniversite`` and ``stajyeri`` matches
@@ -442,10 +441,10 @@ EXACT_ONLY_MARKERS: frozenset[str] = frozenset({"intern"})
 
 
 @dataclass(frozen=True, slots=True)
-class CompiledMarker(Generic[_MarkerKeyT]):
+class CompiledMarker[MarkerKeyT]:
     """A vocabulary marker compiled into a word-boundary aware pattern."""
 
-    key: _MarkerKeyT
+    key: MarkerKeyT
     text: str
     pattern: re.Pattern[str]
 
@@ -459,11 +458,11 @@ def marker_regex(folded_marker: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w){re.escape(folded_marker)}{suffix}(?!\w)")
 
 
-def compile_markers(
-    markers: Mapping[_MarkerKeyT, tuple[str, ...]],
-) -> tuple[CompiledMarker[_MarkerKeyT], ...]:
+def compile_markers[MarkerKeyT](
+    markers: Mapping[MarkerKeyT, tuple[str, ...]],
+) -> tuple[CompiledMarker[MarkerKeyT], ...]:
     """Flatten a marker vocabulary into a longest-first list of patterns."""
-    compiled: list[CompiledMarker[_MarkerKeyT]] = []
+    compiled: list[CompiledMarker[MarkerKeyT]] = []
     for key, values in markers.items():
         for value in values:
             folded_value = fold(value).strip()
@@ -473,9 +472,9 @@ def compile_markers(
     return tuple(compiled)
 
 
-def best_marker(
-    markers: Sequence[CompiledMarker[_MarkerKeyT]], folded_text: str
-) -> tuple[_MarkerKeyT, re.Match[str]] | None:
+def best_marker[MarkerKeyT](
+    markers: Sequence[CompiledMarker[MarkerKeyT]], folded_text: str
+) -> tuple[MarkerKeyT, re.Match[str]] | None:
     """Return the longest marker occurring in ``folded_text``.
 
     Longest-first ordering is what keeps ``yüksek lisans`` from being read as

@@ -22,7 +22,6 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
 from types import MappingProxyType
-from typing import TypeVar
 
 from rapidfuzz import fuzz, process
 
@@ -117,9 +116,6 @@ _CONTACT_MARKER_RE = re.compile(
     r"|\[(?:e-posta|telefon|baglanti|adres|kimlik-no|dogum-tarihi|kisisel-bilgi)\]"
 )
 
-_KeyT = TypeVar("_KeyT")
-_EnumT = TypeVar("_EnumT", bound=StrEnum)
-
 
 # --------------------------------------------------------------- normalising
 def normalize_heading(value: str) -> str:
@@ -178,13 +174,13 @@ class JobHeadingMatch:
     inline_content: str
 
 
-def _lookup_heading(
+def _lookup_heading[KeyT](
     text: str,
-    lookup: Mapping[str, _KeyT],
+    lookup: Mapping[str, KeyT],
     choices: Sequence[str],
     *,
     allow_fuzzy: bool = True,
-) -> tuple[_KeyT, float] | None:
+) -> tuple[KeyT, float] | None:
     """Resolve one heading candidate exactly, then approximately."""
     key = normalize_heading(text)
     if not key:
@@ -206,11 +202,11 @@ def _lookup_heading(
     return lookup[matched], FUZZY_HEADING_CONFIDENCE
 
 
-def _match_line(
+def _match_line[KeyT](
     line: str,
-    lookup: Mapping[str, _KeyT],
+    lookup: Mapping[str, KeyT],
     choices: Sequence[str],
-) -> tuple[_KeyT, str, float, str] | None:
+) -> tuple[KeyT, str, float, str] | None:
     """Match a whole line, falling back to the part before a colon.
 
     Returns ``(key, heading_text, confidence, inline_content)``.
@@ -323,16 +319,16 @@ class HeadingVocabulary:
         )
 
 
-def _build_lookup(
-    mapping: Mapping[_KeyT, tuple[str, ...]],
+def _build_lookup[KeyT](
+    mapping: Mapping[KeyT, tuple[str, ...]],
     context: str,
-) -> dict[str, _KeyT]:
+) -> dict[str, KeyT]:
     """Invert a ``{key: headings}`` mapping into ``{normalised heading: key}``.
 
     A heading claimed by two different keys is a data bug that would make
     detection order-dependent, so it fails loudly at load time.
     """
-    lookup: dict[str, _KeyT] = {}
+    lookup: dict[str, KeyT] = {}
     for key, headings in mapping.items():
         for heading in headings:
             normalized = normalize_heading(heading)
@@ -370,14 +366,14 @@ def _object_section(payload: Mapping[str, object], key: str) -> Mapping[str, obj
     return {str(name): value for name, value in raw.items()}
 
 
-def _enum_map(
+def _enum_map[EnumT: StrEnum](
     payload: Mapping[str, object],
     key: str,
-    enum_cls: type[_EnumT],
+    enum_cls: type[EnumT],
     normalizer: Callable[[str], str],
-) -> dict[_EnumT, tuple[str, ...]]:
+) -> dict[EnumT, tuple[str, ...]]:
     """Read a ``{enum value: [strings]}`` block, rejecting unknown members."""
-    result: dict[_EnumT, tuple[str, ...]] = {}
+    result: dict[EnumT, tuple[str, ...]] = {}
     for name, values in _object_section(payload, key).items():
         try:
             member = enum_cls(name)
