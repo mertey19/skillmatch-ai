@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 /** Suffix every route title carries, matching the `<title>` in `index.html`. */
-export const APP_TITLE = 'CV Job Matcher'
+export const APP_TITLE = 'SkillMatch AI'
 
 /**
  * Set `document.title` for the lifetime of a route.

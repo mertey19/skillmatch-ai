@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-border bg-muted/40">
       <div className="container flex flex-col gap-6 py-10 md:flex-row md:items-start md:justify-between">
         <div className="max-w-md space-y-2">
-          <p className="text-sm font-semibold">CV Job Matcher</p>
+          <p className="text-sm font-semibold">SkillMatch AI</p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             CV ve iş ilanı arasındaki uyumu yerel NLP modelleriyle, açıklanabilir alt skorlar
             üreterek analiz eder. Bir işe alım kararı aracı değildir.

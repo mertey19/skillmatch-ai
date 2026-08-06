@@ -31,7 +31,7 @@ export function Header() {
             <ScanSearch className="size-5" aria-hidden="true" />
           </span>
           <span className="text-[15px] leading-tight">
-            CV&nbsp;Job&nbsp;Matcher
+            SkillMatch&nbsp;AI
             <span className="block text-[11px] font-normal text-muted-foreground">
               Açıklanabilir uyum analizi
             </span>

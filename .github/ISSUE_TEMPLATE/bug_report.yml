@@ -1,0 +1,110 @@
+name: Bug report
+description: Something behaves incorrectly
+title: '[Bug] '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report.
+
+        **Never attach a real CV.** Reproduce the problem with a synthetic
+        document and attach that instead. If you cannot, describe the structure
+        (which sections exist, how dates are written) rather than sharing
+        personal data.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what actually happened.
+      placeholder: |
+        1. Uploaded a two-page Turkish CV as PDF
+        2. Pasted an English backend posting
+        3. Expected the experience sub-score to be filled in
+        4. It came back as "undetermined"
+    validations:
+      required: true
+
+  - type: input
+    id: error-code
+    attributes:
+      label: Error code and request id
+      description: From the API error envelope, if there was one.
+      placeholder: 'CV_TEXT_EXTRACTION_FAILED · 5f2c1a9b7d3e4088'
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Embedding backend
+      description: Shown in `/api/v1/readiness` and in the result's `model_info`.
+      options:
+        - sentence_transformers
+        - transformers_mean_pooling
+        - lexical_tfidf (degraded)
+        - not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: document-type
+    attributes:
+      label: Document type
+      options:
+        - PDF CV
+        - DOCX CV
+        - Job posting as text
+        - Job posting as file
+        - Not document related
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Document language
+      options:
+        - Turkish CV, Turkish posting
+        - English CV, English posting
+        - Turkish CV, English posting
+        - English CV, Turkish posting
+        - Other / not applicable
+    validations:
+      required: true
+
+  - type: dropdown
+    id: how-run
+    attributes:
+      label: How are you running it
+      options:
+        - docker compose
+        - Local dev servers (make backend / make frontend)
+        - Tests only
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA
+      placeholder: 'git rev-parse --short HEAD'
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: >
+        Backend log lines or browser console output. These contain no document
+        text by design, so they are safe to paste.
+      render: shell
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I did not attach a real CV or any personal data
+          required: true
+        - label: I searched existing issues
+          required: true

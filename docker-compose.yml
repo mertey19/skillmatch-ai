@@ -1,4 +1,4 @@
-name: cv-job-matcher
+name: skillmatch-ai
 
 services:
   backend:
@@ -9,7 +9,7 @@ services:
         # Set to "false" for a small, model-free image. The API then runs on the
         # deterministic lexical backend and reports every result as degraded.
         INSTALL_ML: "true"
-    image: cv-job-matcher-backend:latest
+    image: skillmatch-ai-backend:latest
     restart: unless-stopped
     environment:
       APP_ENV: production
@@ -47,7 +47,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    image: cv-job-matcher-frontend:latest
+    image: skillmatch-ai-frontend:latest
     restart: unless-stopped
     depends_on:
       backend:

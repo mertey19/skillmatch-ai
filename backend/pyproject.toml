@@ -1,5 +1,5 @@
 [project]
-name = "cv-job-matcher-backend"
+name = "skillmatch-ai-backend"
 version = "1.0.0"
 description = "Explainable CV / job posting matching engine (FastAPI + local NLP)."
 readme = "../README.md"
