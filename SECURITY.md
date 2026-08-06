@@ -8,7 +8,7 @@ fixes.
 | Version | Supported |
 |---|---|
 | `main` | ✅ |
-| tagged releases below `v1.0.0` | ❌ (upgrade to `main`) |
+| tagged releases below the latest | ❌ (upgrade to `main`) |
 
 ## Reporting a vulnerability
 

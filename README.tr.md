@@ -17,6 +17,10 @@ Açıklanabilir, çok dilli ve gizlilik öncelikli CV–iş ilanı eşleştirme 
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
+> **Canlı demo yakında.** Uygulama şimdilik `docker compose up --build` ile
+> yerel olarak çalıştırılabiliyor; aşağıdaki ekran görüntüleri o build’den
+> alınmıştır.
+
 ---
 
 ## Problem

@@ -4,12 +4,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Sequence
-from typing import TypeVar
 
 from app.nlp.experience_extractor import CompiledMarker
 from app.nlp.text_preprocessor import fold
-
-_MarkerKeyT = TypeVar("_MarkerKeyT")
 
 
 def lookup(values: Sequence[str]) -> dict[str, str]:
@@ -33,14 +30,16 @@ def marker_words(markers: Iterable[str]) -> frozenset[str]:
     return frozenset(word for marker in markers for word in fold(marker).split() if word)
 
 
-def matched_keys(markers: Sequence[CompiledMarker[_MarkerKeyT]], folded: str) -> list[_MarkerKeyT]:
+def matched_keys[MarkerKeyT](
+    markers: Sequence[CompiledMarker[MarkerKeyT]], folded: str
+) -> list[MarkerKeyT]:
     """Every marker key present in ``folded``, longest form winning an overlap.
 
     Claiming spans is what keeps "yüksek lisans" from also counting as
     "lisans", and "lisans" from also counting as "lise".
     """
     claimed: list[tuple[int, int]] = []
-    keys: list[_MarkerKeyT] = []
+    keys: list[MarkerKeyT] = []
     for marker in markers:
         for match in marker.pattern.finditer(folded):
             start, end = match.span()
