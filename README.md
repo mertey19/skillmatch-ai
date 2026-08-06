@@ -310,6 +310,9 @@ a named Docker volume, so subsequent starts are fast. For a small, model-free
 image set `INSTALL_ML` to `"false"` in `docker-compose.yml`; the system then
 runs on the lexical fallback and marks every result as degraded.
 
+For production TLS, rate limiting, readiness checks, and single-worker
+constraints, see [`docs/deployment.md`](docs/deployment.md).
+
 ### Local
 
 Requirements: Python 3.12+, Node.js 20+.
