@@ -1,0 +1,18 @@
+# Runtime dependencies (see pyproject.toml for the authoritative spec).
+# Transformer extras live in requirements-ml.txt so that a CPU-only, model-free
+# deployment stays small and the CI lint/test job does not download torch.
+
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.9,<3.0
+pydantic-settings>=2.5
+python-multipart>=0.0.9
+PyMuPDF>=1.24
+pypdf>=4.2
+python-docx>=1.1
+rapidfuzz>=3.9
+scikit-learn>=1.5
+numpy>=1.26
+pandas>=2.2
+reportlab>=4.2
+tenacity>=8.5

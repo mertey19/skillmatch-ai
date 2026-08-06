@@ -1,0 +1,3546 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CV Job Matcher",
+    "summary": "Açıklanabilir CV / iş ilanı uyum motoru.",
+    "description": "CV ile iş ilanı arasındaki teknik uyumu **açıklanabilir** biçimde ölçen API. Her skor bir alt skor kırılımına, her alt skor kanıta ve bir güven değerine bağlıdır.\n\nBu bir işe alım karar aracı değildir: cinsiyet, yaş, uyruk, medeni durum gibi kişisel özellikler maskelenir ve hiçbir skora girmez. Yüklenen belgeler kalıcı olarak saklanmaz; sonuçlar yalnızca yapılandırılan TTL boyunca bellekte tutulur ve `DELETE /analyses/{analysis_id}` ile hemen silinebilir.\n\nBaşarısız her istek aynı zarfı döner: `{\"error\": {\"code\", \"message\", \"details\", \"request_id\"}}`.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Sistem"
+        ],
+        "summary": "Servis ayakta mı",
+        "description": "Sürecin çalışıp çalışmadığını bildirir. Dil modeli henüz yüklenmemiş olsa bile `200` döner; bu uç nokta yalnızca canlılık kontrolü içindir ve hiçbir ağır kaynağa dokunmaz.",
+        "operationId": "read_health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/readiness": {
+      "get": {
+        "tags": [
+          "Sistem"
+        ],
+        "summary": "Analiz alınabilir mi",
+        "description": "Motorun şu anda hangi embedding backend'i ile çalıştığını, yetkinlik sözlüğünün büyüklüğünü ve bellekte tutulan analiz sayısını bildirir. Sözlüksel yedek backend devredeyse durum `degraded` olur ve `detail` alanında nedeni yazar — bu durumda da analiz kabul edilir, sonuç `is_degraded` işaretiyle döner.",
+        "operationId": "read_readiness_api_v1_readiness_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servis geçici olarak kullanılamıyor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses": {
+      "post": {
+        "tags": [
+          "Analiz"
+        ],
+        "summary": "Yeni analiz başlat",
+        "description": "CV dosyasını ve iş ilanını alır, doğrular ve analizi arka planda kuyruğa alır. `job_file` ve `job_text` alanlarından en az biri zorunludur; ikisi birlikte gönderilirse **dosya** kullanılır ve sonuçtaki `job.parse_warnings` listesine bu durum eklenir.\n\nYanıt hemen döner (`202`); ilerleme `status_url` adresinden izlenir. Yüklenen belgeler diske kalıcı olarak yazılmaz ve sonuç yalnızca yapılandırılmış TTL boyunca bellekte tutulur.",
+        "operationId": "create_analysis_api_v1_analyses_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_analysis_api_v1_analyses_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisCreatedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "İstek ya da yüklenen belge geçersiz.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Dosya boyutu izin verilen sınırın üzerinde.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Dosya biçimi desteklenmiyor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servis geçici olarak kullanılamıyor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/status": {
+      "get": {
+        "tags": [
+          "Analiz"
+        ],
+        "summary": "Analiz durumunu sorgula",
+        "description": "Hafif durum sorgusu; istemci bunu saniyede bir çeker. `progress` değeri gerçek aşama sırasından türetilir, bir zamanlayıcıdan değil. Analiz başarısız olduysa `error` alanı doldurulur ve `is_terminal` `true` olur.",
+        "operationId": "read_analysis_status_api_v1_analyses__analysis_id__status_get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`).",
+              "title": "Analysis Id"
+            },
+            "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}": {
+      "get": {
+        "tags": [
+          "Analiz"
+        ],
+        "summary": "Analiz sonucunu getir",
+        "description": "Tamamlanmış analizin tüm çıktısını döner: skor kırılımı, yetkinlik eşleşmeleri, deneyim ve eğitim değerlendirmesi, açıklamalar ve öneriler. Analiz sürüyorsa `409 ANALYSIS_NOT_READY`, başarısız olduysa `422 ANALYSIS_FAILED` döner. Yanıt ham CV veya ilan metni içermez; yalnızca kişisel bilgileri maskelenmiş kısa alıntılar taşır.",
+        "operationId": "read_analysis_result_api_v1_analyses__analysis_id__get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`).",
+              "title": "Analysis Id"
+            },
+            "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Analiz henüz tamamlanmadı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Analiz"
+        ],
+        "summary": "Analizi sil",
+        "description": "Analizi ve sonucunu bellekten hemen siler; TTL'in dolmasını beklemez. Silinen bir kimlik için sonraki istekler `404` alır.",
+        "operationId": "delete_analysis_api_v1_analyses__analysis_id__delete",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`).",
+              "title": "Analysis Id"
+            },
+            "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`)."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/reports/json": {
+      "get": {
+        "tags": [
+          "Raporlar"
+        ],
+        "summary": "JSON raporunu indir",
+        "description": "Analiz çıktısını makine tarafından okunabilir bir rapor olarak döner. Rapor bir *sonuç* dışa aktarımıdır: ayrıştırılmış CV ve ilan yapıları ile ham belge metni bilinçli olarak dışarıda bırakılır. Yanıt `Content-Disposition` başlığıyla indirilebilir dosya olarak işaretlenir.",
+        "operationId": "download_json_report_api_v1_analyses__analysis_id__reports_json_get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`).",
+              "title": "Analysis Id"
+            },
+            "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonReport"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Analiz henüz tamamlanmadı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Beklenmeyen sunucu hatası.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{analysis_id}/reports/pdf": {
+      "get": {
+        "tags": [
+          "Raporlar"
+        ],
+        "summary": "PDF raporunu indir",
+        "description": "Aynı analiz çıktısını yazdırılabilir bir PDF olarak döner: skor kırılımı, eşleşen ve eksik yetkinlik tabloları, deneyim ve eğitim değerlendirmesi, önceliklendirilmiş öneriler, yöntem özeti ve gizlilik notu. Kişisel bilgiler varsayılan olarak maskelenmiştir.",
+        "operationId": "download_pdf_report_api_v1_analyses__analysis_id__reports_pdf_get",
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`).",
+              "title": "Analysis Id"
+            },
+            "description": "Analiz kimliği (POST /analyses yanıtındaki `analysis_id`)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF raporu.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Analiz henüz tamamlanmadı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Beklenmeyen sunucu hatası.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/demo-scenarios": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "Demo senaryolarını listele",
+        "description": "Kendi CV'sini yüklemek istemeyen bir kullanıcı için hazırlanmış, tamamen kurgusal üç CV / ilan çiftinin metadata'sını döner. Metinlerde gerçek kişisel veri yoktur; sonuçlar önceden hesaplanmış değildir.",
+        "operationId": "list_demo_scenarios_api_v1_demo_scenarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoScenarioList"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servis geçici olarak kullanılamıyor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/demo-scenarios/{scenario_id}/analyses": {
+      "post": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "Demo senaryosunu çalıştır",
+        "description": "Seçilen senaryoyu gerçek yüklemelerle **aynı** boru hattından geçirir ve `POST /analyses` ile birebir aynı yanıtı döner. Sonuç önceden hesaplanmış değildir; skorlama değişirse demo çıktısı da değişir.",
+        "operationId": "create_demo_analysis_api_v1_demo_scenarios__scenario_id__analyses_post",
+        "parameters": [
+          {
+            "name": "scenario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9-]+$",
+              "description": "Demo senaryo kimliği (örn. `strong-python-backend`).",
+              "title": "Scenario Id"
+            },
+            "description": "Demo senaryo kimliği (örn. `strong-python-backend`)."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisCreatedResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Kayıt bulunamadı veya süresi dolmuş.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Alan doğrulaması başarısız oldu ya da analiz başarısız sonuçlandı.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servis geçici olarak kullanılamıyor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisCreatedResponse": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/AnalysisStage"
+          },
+          "status_url": {
+            "type": "string",
+            "title": "Status Url"
+          },
+          "result_url": {
+            "type": "string",
+            "title": "Result Url"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "stage",
+          "status_url",
+          "result_url",
+          "expires_at"
+        ],
+        "title": "AnalysisCreatedResponse"
+      },
+      "AnalysisMetadata": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "options": {
+            "$ref": "#/components/schemas/AnalysisOptions"
+          },
+          "cv_document": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentMetadata"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "job_document": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentMetadata"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_info": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "demo_scenario_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demo Scenario Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "created_at",
+          "expires_at",
+          "options",
+          "model_info"
+        ],
+        "title": "AnalysisMetadata"
+      },
+      "AnalysisOptions": {
+        "properties": {
+          "language_preference": {
+            "$ref": "#/components/schemas/LanguagePreference",
+            "default": "auto"
+          },
+          "include_optional_skills": {
+            "type": "boolean",
+            "title": "Include Optional Skills",
+            "default": true
+          },
+          "include_semantic_details": {
+            "type": "boolean",
+            "title": "Include Semantic Details",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AnalysisOptions",
+        "description": "User-selectable knobs for a single analysis run."
+      },
+      "AnalysisResult": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AnalysisMetadata"
+          },
+          "score": {
+            "$ref": "#/components/schemas/MatchScoreBreakdown"
+          },
+          "skills": {
+            "$ref": "#/components/schemas/SkillMatchReport"
+          },
+          "semantic": {
+            "$ref": "#/components/schemas/SemanticMatchResult"
+          },
+          "experience": {
+            "$ref": "#/components/schemas/ExperienceMatchResult"
+          },
+          "education": {
+            "$ref": "#/components/schemas/EducationMatchResult"
+          },
+          "keywords": {
+            "$ref": "#/components/schemas/KeywordCoverageResult"
+          },
+          "projects": {
+            "$ref": "#/components/schemas/ProjectRelevanceResult"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/MatchExplanation"
+          },
+          "recommendations": {
+            "$ref": "#/components/schemas/RecommendationBundle"
+          },
+          "cv": {
+            "$ref": "#/components/schemas/ParsedCV"
+          },
+          "job": {
+            "$ref": "#/components/schemas/ParsedJobDescription"
+          },
+          "overall_score": {
+            "type": "number",
+            "title": "Overall Score",
+            "readOnly": true
+          },
+          "confidence_level": {
+            "$ref": "#/components/schemas/ConfidenceLevel",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "metadata",
+          "score",
+          "skills",
+          "semantic",
+          "experience",
+          "education",
+          "keywords",
+          "projects",
+          "explanation",
+          "recommendations",
+          "cv",
+          "job",
+          "overall_score",
+          "confidence_level"
+        ],
+        "title": "AnalysisResult",
+        "description": "The complete, self-contained analysis outcome.\n\nNote the absence of any raw document text: the parsed structures carry\nonly short, PII-redacted evidence excerpts."
+      },
+      "AnalysisStage": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "extracting_text",
+          "parsing_documents",
+          "extracting_features",
+          "matching",
+          "generating_recommendations",
+          "generating_report",
+          "completed",
+          "failed"
+        ],
+        "title": "AnalysisStage",
+        "description": "Ordered pipeline stages reported to the client while work is running.\n\nThe order of declaration is meaningful: :func:`progress_ratio` uses it to\nderive a *real* progress percentage from the currently executing stage.\nNo stage is ever emitted unless the pipeline actually entered it."
+      },
+      "AnalysisStatusResponse": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/AnalysisStage"
+          },
+          "progress": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "stage_label_tr": {
+            "type": "string",
+            "title": "Stage Label Tr"
+          },
+          "stage_label_en": {
+            "type": "string",
+            "title": "Stage Label En"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_terminal": {
+            "type": "boolean",
+            "title": "Is Terminal",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "stage",
+          "progress",
+          "stage_label_tr",
+          "stage_label_en",
+          "started_at",
+          "updated_at",
+          "expires_at",
+          "is_terminal"
+        ],
+        "title": "AnalysisStatusResponse",
+        "description": "Polled by the client while the pipeline runs."
+      },
+      "Body_create_analysis_api_v1_analyses_post": {
+        "properties": {
+          "cv_file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Cv File",
+            "description": "CV dosyası (PDF veya DOCX)."
+          },
+          "job_file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job File",
+            "description": "İş ilanı dosyası (PDF, DOCX veya TXT). İsteğe bağlı."
+          },
+          "job_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Text",
+            "description": "İş ilanı metni. Dosya gönderilmediyse zorunludur."
+          },
+          "language_preference": {
+            "$ref": "#/components/schemas/LanguagePreference",
+            "description": "Dil tercihi; `auto` belgeden tespit eder.",
+            "default": "auto"
+          },
+          "include_optional_skills": {
+            "type": "boolean",
+            "title": "Include Optional Skills",
+            "description": "Tercih edilen (opsiyonel) yetkinlikler puanlansın mı.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "cv_file"
+        ],
+        "title": "Body_create_analysis_api_v1_analyses_post"
+      },
+      "CVSection": {
+        "properties": {
+          "section_type": {
+            "$ref": "#/components/schemas/CVSectionType"
+          },
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start Line"
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "End Line"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "section_type",
+          "content",
+          "start_line",
+          "end_line",
+          "confidence"
+        ],
+        "title": "CVSection",
+        "description": "A contiguous, classified block of the CV."
+      },
+      "CVSectionType": {
+        "type": "string",
+        "enum": [
+          "summary",
+          "skills",
+          "experience",
+          "internship",
+          "projects",
+          "education",
+          "certifications",
+          "languages",
+          "publications",
+          "awards",
+          "volunteering",
+          "references",
+          "contact",
+          "unknown"
+        ],
+        "title": "CVSectionType",
+        "description": "Canonical CV section identifiers detected by the section detector."
+      },
+      "CertificationEntry": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1950.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CertificationEntry"
+      },
+      "ConfidenceLevel": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "ConfidenceLevel",
+        "description": "Coarse confidence bucket exposed to the UI."
+      },
+      "DateRange": {
+        "properties": {
+          "start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "is_current": {
+            "type": "boolean",
+            "title": "Is Current",
+            "default": false
+          },
+          "raw_text": {
+            "type": "string",
+            "title": "Raw Text",
+            "description": "Belgedeki ham tarih ifadesi."
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Months",
+            "description": "Duration in whole months, or ``None`` when the range is unusable.",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "raw_text",
+          "confidence",
+          "months"
+        ],
+        "title": "DateRange",
+        "description": "A parsed start/end period with an explicit certainty flag."
+      },
+      "DemoScenario": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title_tr": {
+            "type": "string",
+            "title": "Title Tr"
+          },
+          "title_en": {
+            "type": "string",
+            "title": "Title En"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "expected_band": {
+            "type": "string",
+            "title": "Expected Band",
+            "description": "Senaryonun tasarım amacı (strong/moderate/weak) — sonuç değil."
+          },
+          "description_tr": {
+            "type": "string",
+            "title": "Description Tr"
+          },
+          "description_en": {
+            "type": "string",
+            "title": "Description En"
+          },
+          "cv_language": {
+            "type": "string",
+            "title": "Cv Language"
+          },
+          "job_language": {
+            "type": "string",
+            "title": "Job Language"
+          },
+          "highlights": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Highlights"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title_tr",
+          "title_en",
+          "role",
+          "expected_band",
+          "description_tr",
+          "description_en",
+          "cv_language",
+          "job_language"
+        ],
+        "title": "DemoScenario",
+        "description": "A fully synthetic CV + posting pair used for one-click demos.\n\nThe CV and posting text are fictional; they contain no real person's\ndata. The analysis they trigger runs through the *same* pipeline as a\nuser upload — nothing about the result is pre-computed."
+      },
+      "DemoScenarioList": {
+        "properties": {
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/DemoScenario"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenarios"
+        ],
+        "title": "DemoScenarioList"
+      },
+      "DocumentFormat": {
+        "type": "string",
+        "enum": [
+          "pdf",
+          "docx",
+          "txt"
+        ],
+        "title": "DocumentFormat",
+        "description": "Supported upload container formats."
+      },
+      "DocumentMetadata": {
+        "properties": {
+          "file_format": {
+            "$ref": "#/components/schemas/DocumentFormat"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Size Bytes"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "character_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Character Count"
+          },
+          "detected_language": {
+            "$ref": "#/components/schemas/Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "file_format",
+          "size_bytes",
+          "character_count",
+          "detected_language"
+        ],
+        "title": "DocumentMetadata",
+        "description": "Non-identifying facts about an uploaded document."
+      },
+      "EducationEntry": {
+        "properties": {
+          "institution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "field_of_study": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Of Study"
+          },
+          "degree_level": {
+            "$ref": "#/components/schemas/EducationLevel",
+            "default": "unknown"
+          },
+          "degree_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degree Text"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_ongoing": {
+            "type": "boolean",
+            "title": "Is Ongoing",
+            "default": false
+          },
+          "gpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 4.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa"
+          },
+          "relevant_courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relevant Courses"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "confidence"
+        ],
+        "title": "EducationEntry"
+      },
+      "EducationFitVerdict": {
+        "type": "string",
+        "enum": [
+          "meets",
+          "in_progress",
+          "partial",
+          "insufficient",
+          "not_required",
+          "undetermined"
+        ],
+        "title": "EducationFitVerdict",
+        "description": "Outcome of comparing the posting's education demand against the CV."
+      },
+      "EducationLevel": {
+        "type": "string",
+        "enum": [
+          "high_school",
+          "associate",
+          "bachelor",
+          "master",
+          "phd",
+          "unknown"
+        ],
+        "title": "EducationLevel",
+        "description": "Formal education degrees, ordered by :pyattr:`rank`."
+      },
+      "EducationMatchResult": {
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/EducationFitVerdict"
+          },
+          "required_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Level"
+          },
+          "detected_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Level"
+          },
+          "field_match": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Match"
+          },
+          "matched_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matched Fields"
+          },
+          "is_ongoing": {
+            "type": "boolean",
+            "title": "Is Ongoing",
+            "default": false
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verdict",
+          "score",
+          "confidence",
+          "explanation"
+        ],
+        "title": "EducationMatchResult"
+      },
+      "EducationRequirement": {
+        "properties": {
+          "minimum_level": {
+            "$ref": "#/components/schemas/EducationLevel",
+            "default": "unknown"
+          },
+          "preferred_level": {
+            "$ref": "#/components/schemas/EducationLevel",
+            "default": "unknown"
+          },
+          "fields_of_study": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fields Of Study"
+          },
+          "accepts_students": {
+            "type": "boolean",
+            "title": "Accepts Students",
+            "default": false
+          },
+          "accepts_new_graduates": {
+            "type": "boolean",
+            "title": "Accepts New Graduates",
+            "default": false
+          },
+          "raw_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Text"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          },
+          "is_specified": {
+            "type": "boolean",
+            "title": "Is Specified",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "EducationRequirement",
+        "description": "Education expectation extracted from the posting."
+      },
+      "EmbeddingBackendKind": {
+        "type": "string",
+        "enum": [
+          "sentence_transformers",
+          "transformers_mean_pooling",
+          "lexical_tfidf"
+        ],
+        "title": "EmbeddingBackendKind",
+        "description": "Which embedding implementation produced a similarity value."
+      },
+      "EmploymentType": {
+        "type": "string",
+        "enum": [
+          "full_time",
+          "part_time",
+          "internship",
+          "freelance",
+          "contract",
+          "unknown"
+        ],
+        "title": "EmploymentType",
+        "description": "Nature of an experience entry, when it can be determined."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "Makine tarafından okunabilir hata kodu."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Kullanıcıya gösterilebilir hata mesajı."
+          },
+          "details": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details",
+            "description": "Ek, kişisel veri içermeyen bağlam."
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "description": "İzlenebilirlik için istek kimliği."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "description": "The single error envelope returned by every failing endpoint."
+      },
+      "EvidenceKind": {
+        "type": "string",
+        "enum": [
+          "summary",
+          "skills",
+          "experience",
+          "project",
+          "education",
+          "certification",
+          "other"
+        ],
+        "title": "EvidenceKind",
+        "description": "Where in the CV the supporting evidence for a match was found."
+      },
+      "ExperienceEntry": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "organization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "employment_type": {
+            "$ref": "#/components/schemas/EmploymentType",
+            "default": "unknown"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "technologies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Technologies"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "is_internship": {
+            "type": "boolean",
+            "title": "Is Internship",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "confidence",
+          "is_internship"
+        ],
+        "title": "ExperienceEntry"
+      },
+      "ExperienceFitVerdict": {
+        "type": "string",
+        "enum": [
+          "exceeds",
+          "meets",
+          "partial",
+          "insufficient",
+          "not_required",
+          "undetermined"
+        ],
+        "title": "ExperienceFitVerdict",
+        "description": "Outcome of comparing required years against detected years."
+      },
+      "ExperienceMatchResult": {
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/ExperienceFitVerdict"
+          },
+          "required_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Required Years"
+          },
+          "detected_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Years"
+          },
+          "detected_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Months"
+          },
+          "internship_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Internship Months"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "relevant_experience_similarity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevant Experience Similarity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verdict",
+          "score",
+          "confidence",
+          "explanation"
+        ],
+        "title": "ExperienceMatchResult"
+      },
+      "ExperienceRequirement": {
+        "properties": {
+          "min_years": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Years"
+          },
+          "max_years": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Years"
+          },
+          "raw_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Text"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          },
+          "is_specified": {
+            "type": "boolean",
+            "title": "Is Specified",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ExperienceRequirement",
+        "description": "Years-of-experience expectation extracted from the posting."
+      },
+      "ExperienceSummary": {
+        "properties": {
+          "total_months": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Months",
+            "description": "Örtüşen dönemler tek kez sayılarak hesaplanan toplam süre."
+          },
+          "professional_months": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Professional Months"
+          },
+          "internship_months": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Internship Months"
+          },
+          "entries_with_dates": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Entries With Dates",
+            "default": 0
+          },
+          "entries_without_dates": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Entries Without Dates",
+            "default": 0
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          },
+          "is_determinable": {
+            "type": "boolean",
+            "title": "Is Determinable",
+            "description": "False ise CV'den güvenilir bir deneyim süresi çıkarılamadı.",
+            "default": false
+          },
+          "total_years": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Years",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_years"
+        ],
+        "title": "ExperienceSummary",
+        "description": "Aggregated, de-overlapped experience figures."
+      },
+      "ExplanationItem": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impact",
+            "description": "Toplam puana katkısı (pozitif) veya kaybı (negatif), 0-100 üzerinden."
+          },
+          "component": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreComponent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "detail"
+        ],
+        "title": "ExplanationItem",
+        "description": "One bullet of the human readable explanation."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "app_name": {
+            "type": "string",
+            "title": "App Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "app_name",
+          "version",
+          "environment"
+        ],
+        "title": "HealthResponse"
+      },
+      "JobSection": {
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "requirement_level": {
+            "$ref": "#/components/schemas/RequirementLevel",
+            "default": "unspecified"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "JobSection"
+      },
+      "JsonReport": {
+        "properties": {
+          "report_version": {
+            "type": "string",
+            "title": "Report Version",
+            "default": "1.0"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AnalysisMetadata"
+          },
+          "score": {
+            "$ref": "#/components/schemas/MatchScoreBreakdown"
+          },
+          "skills": {
+            "$ref": "#/components/schemas/SkillMatchReport"
+          },
+          "experience": {
+            "$ref": "#/components/schemas/ExperienceMatchResult"
+          },
+          "education": {
+            "$ref": "#/components/schemas/EducationMatchResult"
+          },
+          "keywords": {
+            "$ref": "#/components/schemas/KeywordCoverageResult"
+          },
+          "projects": {
+            "$ref": "#/components/schemas/ProjectRelevanceResult"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/MatchExplanation"
+          },
+          "recommendations": {
+            "$ref": "#/components/schemas/RecommendationBundle"
+          },
+          "privacy": {
+            "$ref": "#/components/schemas/ReportPrivacyNotice"
+          },
+          "disclaimer_tr": {
+            "type": "string",
+            "title": "Disclaimer Tr",
+            "default": "Bu rapor otomatik bir uyum analizidir; işe alım kararı yerine geçmez ve kişisel özellikler puanlamaya dahil edilmemiştir."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generated_at",
+          "metadata",
+          "score",
+          "skills",
+          "experience",
+          "education",
+          "keywords",
+          "projects",
+          "explanation",
+          "recommendations",
+          "privacy"
+        ],
+        "title": "JsonReport",
+        "description": "The downloadable JSON artefact.\n\nDeliberately excludes ``ParsedCV.sections`` content and any raw text; it\nis a *result* export, not a document export."
+      },
+      "KeywordCoverageResult": {
+        "properties": {
+          "covered_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Covered Keywords"
+          },
+          "missing_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Keywords"
+          },
+          "coverage_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Coverage Ratio"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "coverage_ratio",
+          "score",
+          "confidence"
+        ],
+        "title": "KeywordCoverageResult"
+      },
+      "Language": {
+        "type": "string",
+        "enum": [
+          "tr",
+          "en",
+          "unknown"
+        ],
+        "title": "Language",
+        "description": "Detected natural language of a document."
+      },
+      "LanguagePreference": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "tr",
+          "en"
+        ],
+        "title": "LanguagePreference",
+        "description": "User supplied hint about which language the pipeline should assume."
+      },
+      "MatchExplanation": {
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "strengths": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationItem"
+            },
+            "type": "array",
+            "title": "Strengths"
+          },
+          "gaps": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationItem"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "top_contributors": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationItem"
+            },
+            "type": "array",
+            "title": "Top Contributors"
+          },
+          "top_detractors": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationItem"
+            },
+            "type": "array",
+            "title": "Top Detractors"
+          },
+          "low_confidence_areas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Low Confidence Areas"
+          },
+          "data_quality_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Data Quality Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary"
+        ],
+        "title": "MatchExplanation",
+        "description": "Everything the results page needs to justify the score."
+      },
+      "MatchLevel": {
+        "type": "string",
+        "enum": [
+          "low",
+          "improvable",
+          "moderate",
+          "strong",
+          "excellent"
+        ],
+        "title": "MatchLevel",
+        "description": "Human readable band for the overall compatibility score."
+      },
+      "MatchScoreBreakdown": {
+        "properties": {
+          "overall_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Overall Score"
+          },
+          "match_level": {
+            "$ref": "#/components/schemas/MatchLevel"
+          },
+          "sub_scores": {
+            "items": {
+              "$ref": "#/components/schemas/SubScore"
+            },
+            "type": "array",
+            "title": "Sub Scores"
+          },
+          "overall_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Overall Confidence"
+          },
+          "weights_used": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Weights Used"
+          },
+          "components_without_data": {
+            "items": {
+              "$ref": "#/components/schemas/ScoreComponent"
+            },
+            "type": "array",
+            "title": "Components Without Data"
+          },
+          "confidence_level": {
+            "$ref": "#/components/schemas/ConfidenceLevel",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "overall_score",
+          "match_level",
+          "sub_scores",
+          "overall_confidence",
+          "weights_used",
+          "confidence_level"
+        ],
+        "title": "MatchScoreBreakdown",
+        "description": "The full, reproducible score decomposition."
+      },
+      "MatchType": {
+        "type": "string",
+        "enum": [
+          "exact",
+          "normalized",
+          "alias",
+          "token",
+          "fuzzy",
+          "semantic"
+        ],
+        "title": "MatchType",
+        "description": "Technique that produced a skill match, ordered from strongest to weakest."
+      },
+      "ModelInfo": {
+        "properties": {
+          "embedding_backend": {
+            "$ref": "#/components/schemas/EmbeddingBackendKind"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "embedding_dimension": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedding Dimension"
+          },
+          "taxonomy_version": {
+            "type": "string",
+            "title": "Taxonomy Version"
+          },
+          "scoring_version": {
+            "type": "string",
+            "title": "Scoring Version"
+          },
+          "is_degraded": {
+            "type": "boolean",
+            "title": "Is Degraded",
+            "description": "True ise transformer modeli yerine sözlüksel yedek kullanıldı.",
+            "default": false
+          },
+          "degradation_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degradation Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "embedding_backend",
+          "model_name",
+          "taxonomy_version",
+          "scoring_version"
+        ],
+        "title": "ModelInfo",
+        "description": "Exactly which machinery produced the numbers, for reproducibility."
+      },
+      "ParsedCV": {
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "language_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Language Confidence"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/CVSection"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/Skill"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "experiences": {
+            "items": {
+              "$ref": "#/components/schemas/ExperienceEntry"
+            },
+            "type": "array",
+            "title": "Experiences"
+          },
+          "education": {
+            "items": {
+              "$ref": "#/components/schemas/EducationEntry"
+            },
+            "type": "array",
+            "title": "Education"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectEntry"
+            },
+            "type": "array",
+            "title": "Projects"
+          },
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationEntry"
+            },
+            "type": "array",
+            "title": "Certifications"
+          },
+          "spoken_languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Spoken Languages"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords"
+          },
+          "experience_summary": {
+            "$ref": "#/components/schemas/ExperienceSummary"
+          },
+          "pii_redactions": {
+            "$ref": "#/components/schemas/PiiRedactionSummary"
+          },
+          "word_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Word Count",
+            "default": 0
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "parse_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parse Warnings"
+          },
+          "skill_count": {
+            "type": "integer",
+            "title": "Skill Count",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "language",
+          "language_confidence",
+          "skill_count"
+        ],
+        "title": "ParsedCV",
+        "description": "Structured representation of an uploaded CV.\n\nThe raw document text is intentionally *not* part of this model: nothing\ndownstream (reports, logs, API responses) should be able to leak it."
+      },
+      "ParsedJobDescription": {
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "language_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Language Confidence"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "seniority": {
+            "$ref": "#/components/schemas/SeniorityLevel",
+            "default": "unknown"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/JobSection"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "required_skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillRequirement"
+            },
+            "type": "array",
+            "title": "Required Skills"
+          },
+          "preferred_skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillRequirement"
+            },
+            "type": "array",
+            "title": "Preferred Skills"
+          },
+          "responsibilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Responsibilities"
+          },
+          "soft_skill_expectations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Soft Skill Expectations"
+          },
+          "domain_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Domain Keywords"
+          },
+          "language_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Language Requirements"
+          },
+          "experience_requirement": {
+            "$ref": "#/components/schemas/ExperienceRequirement"
+          },
+          "education_requirement": {
+            "$ref": "#/components/schemas/EducationRequirement"
+          },
+          "word_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Word Count",
+            "default": 0
+          },
+          "parse_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parse Warnings"
+          },
+          "required_skill_count": {
+            "type": "integer",
+            "title": "Required Skill Count",
+            "readOnly": true
+          },
+          "preferred_skill_count": {
+            "type": "integer",
+            "title": "Preferred Skill Count",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "language",
+          "language_confidence",
+          "required_skill_count",
+          "preferred_skill_count"
+        ],
+        "title": "ParsedJobDescription",
+        "description": "Structured representation of a job posting."
+      },
+      "PiiRedactionSummary": {
+        "properties": {
+          "emails": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Emails",
+            "default": 0
+          },
+          "phones": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Phones",
+            "default": 0
+          },
+          "urls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Urls",
+            "default": 0
+          },
+          "addresses": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Addresses",
+            "default": 0
+          },
+          "identity_numbers": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Identity Numbers",
+            "default": 0
+          },
+          "dates_of_birth": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Dates Of Birth",
+            "default": 0
+          },
+          "demographic_mentions": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Demographic Mentions",
+            "default": 0
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total"
+        ],
+        "title": "PiiRedactionSummary",
+        "description": "What the PII filter removed, reported as counts only — never values."
+      },
+      "ProjectEntry": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "technologies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Technologies"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_quantified_outcome": {
+            "type": "boolean",
+            "title": "Has Quantified Outcome",
+            "description": "Açıklamada ölçülebilir bir sonuç (%, sayı, süre) geçiyor mu.",
+            "default": false
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "confidence"
+        ],
+        "title": "ProjectEntry"
+      },
+      "ProjectRelevanceItem": {
+        "properties": {
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Name"
+          },
+          "similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Similarity"
+          },
+          "shared_technologies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shared Technologies"
+          },
+          "has_quantified_outcome": {
+            "type": "boolean",
+            "title": "Has Quantified Outcome",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "similarity"
+        ],
+        "title": "ProjectRelevanceItem"
+      },
+      "ProjectRelevanceResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectRelevanceItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "best_similarity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Similarity"
+          },
+          "technology_overlap_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Technology Overlap Ratio",
+            "default": 0.0
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "has_projects": {
+            "type": "boolean",
+            "title": "Has Projects",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "score",
+          "confidence"
+        ],
+        "title": "ProjectRelevanceResult"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "embedding_backend": {
+            "type": "string",
+            "title": "Embedding Backend"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded"
+          },
+          "taxonomy_skills": {
+            "type": "integer",
+            "title": "Taxonomy Skills"
+          },
+          "active_analyses": {
+            "type": "integer",
+            "title": "Active Analyses"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "embedding_backend",
+          "model_name",
+          "model_loaded",
+          "taxonomy_skills",
+          "active_analyses"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Bu önerinin neden verildiği."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/RecommendationPriority"
+          },
+          "category": {
+            "$ref": "#/components/schemas/RecommendationCategory"
+          },
+          "related_cv_section": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CVSectionType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "related_job_requirement": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Job Requirement"
+          },
+          "related_skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Related Skills"
+          },
+          "expected_impact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Impact",
+            "description": "Hangi alt skoru etkileyebileceği."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "detail",
+          "reason",
+          "priority",
+          "category"
+        ],
+        "title": "Recommendation",
+        "description": "A single, evidence-backed suggestion.\n\nRecommendations never instruct the user to add a skill they do not have.\n``skill_gap`` items suggest *acquiring and then evidencing* the skill."
+      },
+      "RecommendationBundle": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "critical_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Critical Count",
+            "default": 0
+          },
+          "important_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Important Count",
+            "default": 0
+          },
+          "optional_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Optional Count",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RecommendationBundle"
+      },
+      "RecommendationCategory": {
+        "type": "string",
+        "enum": [
+          "skill_gap",
+          "skill_visibility",
+          "keyword_coverage",
+          "experience_framing",
+          "project_evidence",
+          "education",
+          "structure"
+        ],
+        "title": "RecommendationCategory",
+        "description": "Thematic grouping of a recommendation.\n\n``SKILL_GAP`` recommendations never tell the user to *claim* a skill; they\nsuggest acquiring it and evidencing it afterwards."
+      },
+      "RecommendationPriority": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "important",
+          "optional"
+        ],
+        "title": "RecommendationPriority",
+        "description": "How urgently the user should act on a recommendation."
+      },
+      "ReportPrivacyNotice": {
+        "properties": {
+          "statement_tr": {
+            "type": "string",
+            "title": "Statement Tr"
+          },
+          "statement_en": {
+            "type": "string",
+            "title": "Statement En"
+          },
+          "pii_redacted": {
+            "type": "boolean",
+            "title": "Pii Redacted"
+          },
+          "raw_text_included": {
+            "type": "boolean",
+            "title": "Raw Text Included",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statement_tr",
+          "statement_en",
+          "pii_redacted"
+        ],
+        "title": "ReportPrivacyNotice"
+      },
+      "RequirementLevel": {
+        "type": "string",
+        "enum": [
+          "required",
+          "preferred",
+          "unspecified"
+        ],
+        "title": "RequirementLevel",
+        "description": "How strongly the job posting demands a skill."
+      },
+      "ScoreComponent": {
+        "type": "string",
+        "enum": [
+          "semantic_similarity",
+          "required_skills",
+          "preferred_skills",
+          "experience",
+          "education",
+          "keyword_coverage",
+          "project_relevance"
+        ],
+        "title": "ScoreComponent",
+        "description": "Identifiers of the seven weighted sub-scores."
+      },
+      "SemanticMatchResult": {
+        "properties": {
+          "backend": {
+            "$ref": "#/components/schemas/EmbeddingBackendKind"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "summary_vs_job_similarity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Vs Job Similarity"
+          },
+          "experience_vs_responsibilities": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Vs Responsibilities"
+          },
+          "projects_vs_responsibilities": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projects Vs Responsibilities"
+          },
+          "skills_context_similarity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": -1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skills Context Similarity"
+          },
+          "aggregate_similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Aggregate Similarity"
+          },
+          "calibrated_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Calibrated Score"
+          },
+          "top_pairs": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticPair"
+            },
+            "type": "array",
+            "title": "Top Pairs"
+          },
+          "comparisons_made": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Comparisons Made",
+            "default": 0
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "backend",
+          "model_name",
+          "aggregate_similarity",
+          "calibrated_score"
+        ],
+        "title": "SemanticMatchResult",
+        "description": "Section- and sentence-level semantic comparison output."
+      },
+      "SemanticPair": {
+        "properties": {
+          "cv_text": {
+            "type": "string",
+            "title": "Cv Text"
+          },
+          "job_text": {
+            "type": "string",
+            "title": "Job Text"
+          },
+          "similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Similarity"
+          },
+          "cv_source": {
+            "$ref": "#/components/schemas/EvidenceKind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cv_text",
+          "job_text",
+          "similarity",
+          "cv_source"
+        ],
+        "title": "SemanticPair",
+        "description": "A single CV-fragment / job-fragment similarity observation."
+      },
+      "SeniorityLevel": {
+        "type": "string",
+        "enum": [
+          "intern",
+          "junior",
+          "mid",
+          "senior",
+          "lead",
+          "unknown"
+        ],
+        "title": "SeniorityLevel",
+        "description": "Seniority ladder used for both job postings and CV inference."
+      },
+      "Skill": {
+        "properties": {
+          "canonical_name": {
+            "type": "string",
+            "title": "Canonical Name",
+            "description": "Taksonomideki normalize edilmiş ad."
+          },
+          "surface_form": {
+            "type": "string",
+            "title": "Surface Form",
+            "description": "Belgede geçen ham ifade."
+          },
+          "category": {
+            "$ref": "#/components/schemas/SkillCategory"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "evidence_kind": {
+            "$ref": "#/components/schemas/EvidenceKind",
+            "default": "other"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence",
+            "description": "Beceriyi destekleyen kısa alıntı."
+          },
+          "occurrences": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Occurrences",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "canonical_name",
+          "surface_form",
+          "category",
+          "confidence"
+        ],
+        "title": "Skill",
+        "description": "A skill occurrence detected in a document."
+      },
+      "SkillCategory": {
+        "type": "string",
+        "enum": [
+          "Programming Languages",
+          "Frontend",
+          "Backend",
+          "Mobile",
+          "Databases",
+          "Data Science",
+          "Machine Learning",
+          "Deep Learning",
+          "NLP",
+          "Computer Vision",
+          "Cloud",
+          "DevOps",
+          "Testing",
+          "Version Control",
+          "Operating Systems",
+          "Embedded Systems",
+          "Project Management",
+          "Soft Skills"
+        ],
+        "title": "SkillCategory",
+        "description": "Top level buckets of the skill taxonomy."
+      },
+      "SkillMatch": {
+        "properties": {
+          "canonical_skill": {
+            "type": "string",
+            "title": "Canonical Skill"
+          },
+          "job_skill": {
+            "type": "string",
+            "title": "Job Skill"
+          },
+          "cv_skill": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Skill"
+          },
+          "category": {
+            "$ref": "#/components/schemas/SkillCategory"
+          },
+          "requirement_level": {
+            "$ref": "#/components/schemas/RequirementLevel"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SkillMatchStatus"
+          },
+          "match_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "evidence_kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence_level": {
+            "$ref": "#/components/schemas/ConfidenceLevel",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "canonical_skill",
+          "job_skill",
+          "category",
+          "requirement_level",
+          "status",
+          "confidence_level"
+        ],
+        "title": "SkillMatch",
+        "description": "The outcome of comparing one job requirement against the CV."
+      },
+      "SkillMatchReport": {
+        "properties": {
+          "matched_required": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Matched Required"
+          },
+          "partial_required": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Partial Required"
+          },
+          "missing_required": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Missing Required"
+          },
+          "matched_preferred": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Matched Preferred"
+          },
+          "partial_preferred": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Partial Preferred"
+          },
+          "missing_preferred": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Missing Preferred"
+          },
+          "additional_cv_skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillMatch"
+            },
+            "type": "array",
+            "title": "Additional Cv Skills",
+            "description": "İlanda istenmeyen ancak CV'de bulunan güçlü teknik beceriler."
+          },
+          "required_total": {
+            "type": "integer",
+            "title": "Required Total",
+            "readOnly": true
+          },
+          "preferred_total": {
+            "type": "integer",
+            "title": "Preferred Total",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "required_total",
+          "preferred_total"
+        ],
+        "title": "SkillMatchReport",
+        "description": "All skill comparisons plus the CV's extra strengths."
+      },
+      "SkillMatchStatus": {
+        "type": "string",
+        "enum": [
+          "matched",
+          "partial",
+          "missing"
+        ],
+        "title": "SkillMatchStatus",
+        "description": "Bucket a job requirement falls into after matching."
+      },
+      "SkillRequirement": {
+        "properties": {
+          "canonical_name": {
+            "type": "string",
+            "title": "Canonical Name"
+          },
+          "surface_form": {
+            "type": "string",
+            "title": "Surface Form"
+          },
+          "category": {
+            "$ref": "#/components/schemas/SkillCategory"
+          },
+          "requirement_level": {
+            "$ref": "#/components/schemas/RequirementLevel"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence",
+            "description": "İlan içindeki kısa kanıt alıntısı."
+          },
+          "is_required": {
+            "type": "boolean",
+            "title": "Is Required",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "canonical_name",
+          "surface_form",
+          "category",
+          "requirement_level",
+          "confidence",
+          "is_required"
+        ],
+        "title": "SkillRequirement",
+        "description": "A single skill demanded (or preferred) by the posting."
+      },
+      "SubScore": {
+        "properties": {
+          "component": {
+            "$ref": "#/components/schemas/ScoreComponent"
+          },
+          "label_tr": {
+            "type": "string",
+            "title": "Label Tr"
+          },
+          "label_en": {
+            "type": "string",
+            "title": "Label En"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "data_available": {
+            "type": "boolean",
+            "title": "Data Available",
+            "default": true
+          },
+          "weighted_points": {
+            "type": "number",
+            "title": "Weighted Points",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "component",
+          "label_tr",
+          "label_en",
+          "score",
+          "weight",
+          "confidence",
+          "explanation",
+          "weighted_points"
+        ],
+        "title": "SubScore",
+        "description": "One weighted component of the overall score."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Sistem",
+      "description": "Canlılık ve hazırlık kontrolleri; aktif embedding backend'i."
+    },
+    {
+      "name": "Analiz",
+      "description": "Analiz başlatma, aşama izleme, sonuç okuma ve silme."
+    },
+    {
+      "name": "Raporlar",
+      "description": "Tamamlanmış bir analizin JSON ve PDF dışa aktarımı."
+    },
+    {
+      "name": "Demo",
+      "description": "Tamamen sentetik demo senaryoları; sonuçlar canlı hesaplanır."
+    }
+  ]
+}

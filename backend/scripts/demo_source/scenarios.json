@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "description": "Fully synthetic CV / job-posting pairs used by the one-click demo. No real person, no contact details; every candidate is called 'Aday A'. Nothing here is a pre-computed result: the texts are fed through the same pipeline as a user upload.",
+  "scenarios": [
+    {
+      "id": "strong-python-backend",
+      "title_tr": "Güçlü uyum: Python backend geliştirici",
+      "title_en": "Strong fit: Python backend developer",
+      "role": "Python Backend Developer",
+      "expected_band": "strong",
+      "description_tr": "Dört yılı aşkın Python/FastAPI deneyimi olan bir adayın, aynı yığını arayan kıdemli backend ilanıyla karşılaştırılması. Zorunlu yetkinliklerin çoğu CV'de doğrudan kanıtlıdır.",
+      "description_en": "A candidate with four-plus years of Python/FastAPI work measured against a senior backend posting that asks for the same stack. Most mandatory skills are evidenced directly in the CV.",
+      "cv_language": "tr",
+      "job_language": "tr",
+      "highlights": [
+        "Zorunlu yetkinliklerin büyük bölümü doğrudan eşleşir",
+        "Deneyim süresi ilanın istediği asgari süreyi karşılar",
+        "Projeler ölçülebilir sonuç içerir"
+      ]
+    },
+    {
+      "id": "moderate-ml-engineer",
+      "title_tr": "Orta uyum: Makine öğrenmesi mühendisi",
+      "title_en": "Moderate fit: Machine learning engineer",
+      "role": "Machine Learning Engineer",
+      "expected_band": "moderate",
+      "description_tr": "Klasik makine öğrenmesi ve veri analizi geçmişi olan bir adayın, derin öğrenme ve MLOps ağırlıklı bir ilanla karşılaştırılması. Temel yetkinlikler örtüşür, üretimleştirme tarafı eksiktir.",
+      "description_en": "A candidate with classical machine learning and analytics experience measured against a posting weighted towards deep learning and MLOps. The fundamentals overlap; the productionisation side does not.",
+      "cv_language": "en",
+      "job_language": "en",
+      "highlights": [
+        "Modelleme yetkinlikleri eşleşir, dağıtım yetkinlikleri eksiktir",
+        "Deneyim süresi ilanın istediğinin altındadır",
+        "Projeler ilgili ancak ölçülebilir sonuç içermez"
+      ]
+    },
+    {
+      "id": "weak-devops-frontend",
+      "title_tr": "Düşük uyum: Frontend adayı, DevOps ilanı",
+      "title_en": "Weak fit: Frontend candidate, DevOps posting",
+      "role": "Site Reliability / DevOps Engineer",
+      "expected_band": "weak",
+      "description_tr": "Arayüz geliştirme geçmişi olan bir adayın, altyapı ve güvenilirlik ağırlıklı bir DevOps ilanıyla karşılaştırılması. Alanlar farklıdır; öneriler gerçek bir yön değişikliğini anlatmalıdır.",
+      "description_en": "A candidate with a user-interface background measured against an infrastructure and reliability posting. The domains differ, so the recommendations have to describe a genuine change of direction.",
+      "cv_language": "mixed",
+      "job_language": "en",
+      "highlights": [
+        "Zorunlu altyapı yetkinliklerinin çoğu CV'de yoktur",
+        "CV iki dilde karışık yazılmıştır",
+        "Deneyim ilanın istediği kıdemin altındadır"
+      ]
+    }
+  ]
+}

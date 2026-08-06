@@ -1,0 +1,36 @@
+Kıdemli Python Backend Geliştirici
+
+ŞİRKET HAKKINDA
+Ödeme altyapısı geliştiren bir teknoloji şirketiyiz. Günde 6 milyon işlem gören platformumuzu büyütecek, üretim ortamının sorumluluğunu paylaşacak bir kıdemli backend geliştirici arıyoruz. Ekip uzaktan çalışıyor, kararlarını yazılı olarak alıyor ve her mimari değişikliği kısa bir tasarım notuyla belgeliyor. Nöbet rotasyonu ekip içinde paylaşılıyor; üretim olaylarından sonra suçlayıcı olmayan değerlendirme toplantıları yapılıyor.
+
+GÖREV VE SORUMLULUKLAR
+- Python ve FastAPI ile yüksek trafikli REST API servisleri tasarlamak ve geliştirmek.
+- Mikroservis mimarisinde servisler arası asenkron iletişimi RabbitMQ ile kurgulamak.
+- PostgreSQL üzerinde veri modeli tasarlamak, sorgu performansını ölçmek ve iyileştirmek.
+- Redis önbellek katmanını tasarlamak ve önbellek tutarlılığını izlemek.
+- Docker ile paketlenen servislerin Kubernetes üzerindeki dağıtım süreçlerini iyileştirmek.
+- CI/CD hatlarını GitHub Actions üzerinde kurmak ve sürdürmek.
+- Prometheus ve Grafana ile servis izlenebilirliğini artırmak, uyarı eşiklerini belirlemek.
+- Kod incelemelerine katılmak; birim ve entegrasyon testleriyle kaliteyi korumak.
+
+ARANAN NİTELİKLER
+- Bilgisayar Mühendisliği veya ilgili bir bölümden lisans derecesi.
+- En az 3 yıl Python ile backend geliştirme deneyimi zorunludur.
+- FastAPI veya Django ile üretim ortamında servis geliştirmiş olmak gereklidir.
+- PostgreSQL ve Redis ile çalışma deneyimi zorunludur.
+- Docker ile konteynerleştirme ve Kubernetes üzerinde dağıtım bilgisi şarttır.
+- REST API tasarımı, JWT ile kimlik doğrulama ve sürümleme konularında deneyim gereklidir.
+- Git ile ekip içi sürüm yönetimi ve kod inceleme pratiği zorunludur.
+- Birim testi ve entegrasyon testi yazma alışkanlığı aranmaktadır.
+- Linux üzerinde servis işletme bilgisi gereklidir.
+- İyi seviyede İngilizce (en az B2) gereklidir.
+
+TERCİH SEBEBİ
+- Apache Kafka veya Celery ile asenkron iş akışı deneyimi tercih sebebidir.
+- AWS üzerinde servis işletme deneyimi avantajdır.
+- Elasticsearch ile arama altyapısı kurmuş olmak artıdır.
+- Terraform ile altyapı kodlama bilgisi bonus olarak değerlendirilir.
+- Prometheus ve Grafana ile gözlemlenebilirlik kurgusu tercihen aranır.
+
+YAN HAKLAR
+Uzaktan çalışma, yıllık eğitim bütçesi, özel sağlık sigortası ve donanım desteği.

@@ -1,0 +1,36 @@
+Site Reliability Engineer (DevOps)
+
+ABOUT THE TEAM
+We run the platform that every product team in the company deploys onto. The team owns the Kubernetes clusters, the delivery pipelines, the observability stack and the on-call rotation that keeps a payments workload available around the clock.
+
+KEY RESPONSIBILITIES
+- Operate and scale production Kubernetes clusters across three regions.
+- Describe all infrastructure as code with Terraform and keep drift at zero.
+- Automate host and cluster configuration with Ansible.
+- Build and maintain delivery pipelines with GitLab CI and GitHub Actions.
+- Own the observability stack: Prometheus metrics, Grafana dashboards and alert routing.
+- Tune Nginx and Linux hosts for throughput and predictable latency.
+- Write internal tooling in Go or Python to remove repetitive operational work.
+- Take part in the on-call rotation, lead incident response and write blameless postmortems.
+- Review infrastructure changes and enforce least privilege access on AWS.
+
+REQUIREMENTS
+- At least 5 years of experience operating production infrastructure is mandatory.
+- Deep Linux administration knowledge is required.
+- Production experience with Kubernetes is required, including upgrades and capacity planning.
+- Terraform is required; you must be able to review someone else's modules.
+- Ansible or an equivalent configuration management tool is required.
+- Strong AWS experience is required across networking, IAM and managed databases.
+- CI/CD pipeline ownership with GitLab CI or Jenkins is required.
+- Monitoring with Prometheus and Grafana is required.
+- Scripting in Go, Python or Bash is essential for day to day automation.
+- Experience with Docker image hardening and registry management is required.
+- Comfortable being on call for a payments workload.
+
+NICE TO HAVE
+- Service mesh experience is a plus.
+- Experience with database operations on PostgreSQL is desirable.
+- Security certification or hardening experience would be great.
+
+WHAT WE OFFER
+On-call compensation, a hardware budget and dedicated time for reliability work.

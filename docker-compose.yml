@@ -1,0 +1,73 @@
+name: cv-job-matcher
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        # Set to "false" for a small, model-free image. The API then runs on the
+        # deterministic lexical backend and reports every result as degraded.
+        INSTALL_ML: "true"
+    image: cv-job-matcher-backend:latest
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: INFO
+      LOG_JSON: "true"
+      API_V1_PREFIX: /api/v1
+      # The browser only ever talks to nginx, so no cross-origin call is
+      # expected in production; the entry keeps local `vite dev` working.
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173
+      TRUSTED_HOSTS: "*"
+      ENABLE_TRANSFORMER_EMBEDDINGS: "true"
+      MODEL_NAME: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      MODEL_CACHE_DIR: /home/appuser/.cache/huggingface
+      ANALYSIS_TTL_MINUTES: "30"
+      MAX_CONCURRENT_ANALYSES: "2"
+    volumes:
+      # Keeps the model download across rebuilds.
+      - model-cache:/home/appuser/.cache/huggingface
+    expose:
+      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: cv-job-matcher-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - app
+
+volumes:
+  model-cache:
+
+networks:
+  app:
+    driver: bridge

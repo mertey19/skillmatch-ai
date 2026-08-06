@@ -1,0 +1,12 @@
+# Optional transformer stack. Install to enable semantic embeddings.
+# Without it the engine runs on the deterministic lexical backend and marks
+# every result as `model_info.is_degraded = true`.
+#
+#   pip install -r requirements.txt -r requirements-ml.txt
+#
+# For a CPU-only install (much smaller download) use:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+sentence-transformers>=3.0
+transformers>=4.41
+torch>=2.2

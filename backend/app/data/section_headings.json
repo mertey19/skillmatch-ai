@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "description": "Turkish and English heading vocabulary for CV section detection and job posting parsing.",
+  "cv_sections": {
+    "summary": [
+      "hakkımda", "hakkimda", "özet", "ozet", "profil", "kişisel özet", "kisisel ozet",
+      "profesyonel özet", "kariyer hedefi", "kariyer özeti", "önsöz", "tanıtım",
+      "summary", "profile", "about me", "about", "professional summary", "career objective",
+      "objective", "personal statement", "career summary", "overview", "introduction"
+    ],
+    "skills": [
+      "yetkinlikler", "beceriler", "yetenekler", "teknik beceriler", "teknik yetkinlikler",
+      "uzmanlık alanları", "programlama dilleri", "teknolojiler", "araçlar ve teknolojiler",
+      "temel yetkinlikler", "bilgisayar bilgisi", "yazılım bilgisi", "teknik bilgiler",
+      "skills", "technical skills", "core competencies", "competencies", "expertise",
+      "technologies", "tech stack", "tools", "tools and technologies", "programming languages",
+      "frameworks", "technical proficiencies", "areas of expertise", "hard skills"
+    ],
+    "experience": [
+      "deneyim", "deneyimler", "iş deneyimi", "is deneyimi", "iş deneyimleri",
+      "profesyonel deneyim", "çalışma deneyimi", "kariyer geçmişi", "iş geçmişi",
+      "mesleki deneyim", "istihdam geçmişi",
+      "experience", "work experience", "professional experience", "employment history",
+      "career history", "work history", "professional background", "relevant experience"
+    ],
+    "internship": [
+      "staj", "stajlar", "staj deneyimi", "staj deneyimleri", "yaz stajı", "zorunlu staj",
+      "internship", "internships", "internship experience", "co-op", "summer internship"
+    ],
+    "projects": [
+      "projeler", "proje", "kişisel projeler", "akademik projeler", "bitirme projesi",
+      "yan projeler", "portföy", "seçilmiş projeler", "geliştirilen projeler",
+      "projects", "personal projects", "academic projects", "side projects", "portfolio",
+      "selected projects", "key projects", "capstone project", "notable projects"
+    ],
+    "education": [
+      "eğitim", "egitim", "eğitim bilgileri", "öğrenim", "öğrenim durumu", "akademik geçmiş",
+      "okul bilgileri", "eğitim geçmişi", "akademik bilgiler",
+      "education", "academic background", "educational background", "academic qualifications",
+      "qualifications", "academic history", "degrees"
+    ],
+    "certifications": [
+      "sertifikalar", "sertifika", "kurslar", "eğitimler", "katıldığım eğitimler",
+      "online kurslar", "sertifikalar ve kurslar", "belgeler",
+      "certifications", "certificates", "courses", "licenses", "licenses and certifications",
+      "professional development", "training", "online courses", "moocs"
+    ],
+    "languages": [
+      "yabancı diller", "diller", "dil bilgisi", "dil becerileri", "yabancı dil",
+      "languages", "language skills", "spoken languages", "foreign languages"
+    ],
+    "publications": [
+      "yayınlar", "makaleler", "bildiriler", "akademik yayınlar",
+      "publications", "papers", "research", "conference papers", "articles"
+    ],
+    "awards": [
+      "ödüller", "başarılar", "burslar", "başarılarım", "onur belgeleri",
+      "awards", "achievements", "honors", "honours", "scholarships", "accomplishments"
+    ],
+    "volunteering": [
+      "gönüllü çalışmalar", "gönüllülük", "sosyal sorumluluk", "kulüp faaliyetleri",
+      "topluluk deneyimi", "öğrenci kulüpleri",
+      "volunteering", "volunteer experience", "community involvement", "extracurricular",
+      "student clubs", "activities"
+    ],
+    "references": [
+      "referanslar", "referans",
+      "references", "referees"
+    ],
+    "contact": [
+      "iletişim", "iletişim bilgileri", "kişisel bilgiler", "kisisel bilgiler",
+      "contact", "contact information", "personal information", "personal details", "details"
+    ]
+  },
+  "job_sections": {
+    "responsibilities": [
+      "sorumluluklar", "görev tanımı", "iş tanımı", "temel sorumluluklar", "görev ve sorumluluklar",
+      "yapacaklarınız", "rolün kapsamı", "günlük görevler", "pozisyonun amacı",
+      "responsibilities", "key responsibilities", "what you will do", "the role",
+      "job description", "duties", "your mission", "day to day", "role overview"
+    ],
+    "required": [
+      "aranan nitelikler", "aradığımız nitelikler", "gereksinimler", "zorunlu nitelikler",
+      "genel nitelikler", "adaylarda aradığımız", "olmazsa olmazlar", "temel gereksinimler",
+      "nitelikler", "beklentilerimiz", "aranan özellikler", "sahip olmanız gerekenler",
+      "requirements", "required qualifications", "must have", "what we require",
+      "minimum qualifications", "essential skills", "qualifications", "who you are",
+      "what you bring", "basic qualifications"
+    ],
+    "preferred": [
+      "tercih sebebi", "tercih sebepleri", "avantaj sağlayacak", "artı olacak nitelikler",
+      "tercihen", "bonus", "ek olarak değerlendirilecek", "olması güzel olurdu",
+      "preferred qualifications", "nice to have", "nice-to-have", "bonus points",
+      "preferred skills", "desirable", "a plus", "good to have", "additional skills"
+    ],
+    "benefits": [
+      "yan haklar", "sunduklarımız", "avantajlar", "olanaklar", "neden biz",
+      "benefits", "what we offer", "perks", "why join us", "compensation"
+    ],
+    "company": [
+      "şirket hakkında", "hakkımızda", "biz kimiz", "firma tanıtımı",
+      "about us", "about the company", "who we are", "our team", "company overview"
+    ]
+  },
+  "requirement_markers": {
+    "required": [
+      "zorunlu", "zorunludur", "gereklidir", "gerekli", "mutlaka", "şart", "şarttır",
+      "aranmaktadır", "sahip olmak", "olmazsa olmaz", "en az", "asgari", "minimum",
+      "required", "must have", "must-have", "mandatory", "essential", "minimum requirement",
+      "at least", "requires", "you must", "necessary", "should have"
+    ],
+    "preferred": [
+      "tercihen", "tercih sebebi", "tercih edilir", "avantaj", "avantajdır", "artı",
+      "artıdır", "bonus", "olması güzel", "bilmesi iyi olur", "ek olarak",
+      "preferred", "nice to have", "nice-to-have", "plus", "a plus", "bonus",
+      "desirable", "advantageous", "ideally", "would be great", "good to have"
+    ]
+  },
+  "seniority_markers": {
+    "intern": ["stajyer", "intern", "internship", "staj", "trainee", "öğrenci"],
+    "junior": ["junior", "jr.", "jr ", "yeni mezun", "new grad", "new graduate", "entry level", "entry-level", "başlangıç seviyesi", "0-2 yıl"],
+    "mid": ["mid level", "mid-level", "orta seviye", "middle", "regular", "2-5 yıl", "experienced"],
+    "senior": ["senior", "sr.", "sr ", "kıdemli", "uzman", "5+ yıl", "deneyimli"],
+    "lead": ["lead", "team lead", "takım lideri", "principal", "staff engineer", "architect", "mimar", "manager", "yönetici", "head of"]
+  },
+  "education_markers": {
+    "phd": ["doktora", "phd", "ph.d", "doctorate", "doctoral"],
+    "master": ["yüksek lisans", "yuksek lisans", "master", "msc", "m.sc", "ma", "mba", "master's", "master of"],
+    "bachelor": ["lisans", "bachelor", "bsc", "b.sc", "ba", "b.s.", "undergraduate", "üniversite", "universite", "bachelor's", "mühendisliği", "mühendislik bölümü", "fakültesi"],
+    "associate": ["ön lisans", "onlisans", "on lisans", "associate degree", "associate's", "meslek yüksekokulu", "myo"],
+    "high_school": ["lise", "high school", "anadolu lisesi", "fen lisesi"]
+  },
+  "employment_markers": {
+    "internship": ["staj", "stajyer", "intern", "internship", "co-op", "yaz stajı"],
+    "part_time": ["part time", "part-time", "yarı zamanlı", "yari zamanli"],
+    "full_time": ["full time", "full-time", "tam zamanlı", "tam zamanli"],
+    "freelance": ["freelance", "serbest", "serbest çalışan"],
+    "contract": ["contract", "sözleşmeli", "danışman", "consultant"]
+  },
+  "ongoing_markers": [
+    "devam ediyor", "devam etmekte", "halen", "hâlen", "günümüz", "gunumuz", "şu an",
+    "present", "current", "currently", "ongoing", "now", "to date", "date"
+  ]
+}
