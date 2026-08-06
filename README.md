@@ -58,8 +58,22 @@ uymuyor?"*
 
 ## Demo
 
-> Ekran görüntüleri `docs/screenshots/` altına eklenecektir. Aşağıdaki sayılar
-> bu depodaki üç sentetik demo senaryosunun **gerçek** çalıştırma çıktısıdır.
+| | |
+|---|---|
+| ![Ana sayfa](docs/screenshots/01-home.png) | ![Yükleme ekranı](docs/screenshots/02-analysis-form.png) |
+| **Ana sayfa** — problem, özellikler ve tek tıkla demo | **Analiz ekranı** — CV yükleme + ilan metni/dosyası |
+| ![Sonuç](docs/screenshots/04-results.png) | ![Karşılaştırma](docs/screenshots/05-comparison.png) |
+| **Sonuç** — genel skor, yedi alt skor, radar ve bar grafikleri | **Detaylı karşılaştırma** — eşleşen / kısmi / eksik yetkinlikler |
+| ![Öneriler](docs/screenshots/06-recommendations.png) | ![Metodoloji](docs/screenshots/07-methodology.png) |
+| **CV önerileri** — önceliklendirilmiş, gerekçeli | **Metodoloji** — ağırlıklar, kalibrasyon, gerçek metrikler |
+
+Ayrıca: [analiz ilerleme ekranı](docs/screenshots/03-progress.png),
+[mobil ana sayfa](docs/screenshots/08-mobile-home.png),
+[mobil sonuç ekranı](docs/screenshots/09-mobile-results.png).
+
+> Ekran görüntüleri, çalışan yığına karşı Playwright ile otomatik olarak
+> alınmıştır; hiçbiri mockup değildir. Aşağıdaki sayılar da bu depodaki üç
+> sentetik demo senaryosunun **gerçek** çalıştırma çıktısıdır.
 
 Üç senaryo da kullanıcı yüklemesiyle **aynı boru hattından** geçer; hiçbir
 sonuç önceden hesaplanmış değildir.
