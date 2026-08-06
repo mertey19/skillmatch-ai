@@ -69,6 +69,11 @@ class LexicalEmbeddingBackend:
     _CHAR_FEATURES = 2**14
     _WORD_FEATURES = 2**13
 
+    #: Character n-grams carry most of the signal for Turkish morphology; word
+    #: n-grams keep multi-word technology names distinguishable.
+    CHAR_WEIGHT = 0.65
+    WORD_WEIGHT = 0.35
+
     def __init__(self) -> None:
         from sklearn.feature_extraction.text import HashingVectorizer
 
@@ -96,7 +101,12 @@ class LexicalEmbeddingBackend:
         safe = [text if text.strip() else " " for text in texts]
         char_part = np.asarray(self._char.transform(safe).todense(), dtype=np.float32)
         word_part = np.asarray(self._word.transform(safe).todense(), dtype=np.float32)
-        dense = np.hstack([char_part * 0.65, word_part * 0.35])
+        # The explicit cast is not cosmetic: numpy's stubs widen
+        # `float32_array * python_float` to float64, and the vectors must stay
+        # float32 to satisfy the backend contract and keep memory predictable.
+        dense: FloatArray = np.hstack(
+            [char_part * self.CHAR_WEIGHT, word_part * self.WORD_WEIGHT]
+        ).astype(np.float32)
         return _l2_normalize(dense)
 
 
