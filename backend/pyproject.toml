@@ -5,7 +5,7 @@ description = "Explainable CV / job posting matching engine (FastAPI + local NLP
 readme = "../README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Mert Erdoğan Yıldırım", email = "merterdoganyildirim@gmail.com" }]
+authors = [{ name = "Mert Erdoğan Yıldırım" }]
 
 dependencies = [
     "fastapi>=0.115,<1.0",
