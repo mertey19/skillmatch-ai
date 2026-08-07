@@ -9,11 +9,14 @@ refuse to start instead of silently producing skewed scores.
 from __future__ import annotations
 
 import functools
+import json
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BeforeValidator, Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic.fields import FieldInfo
+from pydantic_settings import BaseSettings, PydanticBaseSettingsSource, SettingsConfigDict
+from pydantic_settings.sources import DotEnvSettingsSource, EnvSettingsSource
 
 from app.domain.enums import ScoreComponent
 
@@ -34,18 +37,66 @@ DEFAULT_MATCHING_WEIGHTS: dict[str, float] = {
 
 
 def _split_csv(value: object) -> object:
-    """Allow ``A,B`` style environment variables for list fields."""
-    if isinstance(value, str):
-        stripped = value.strip()
-        if not stripped:
-            return []
-        if stripped.startswith("["):
-            return value
-        return [item.strip() for item in stripped.split(",") if item.strip()]
-    return value
+    """Accept either ``A,B`` or a JSON array for list-valued settings.
+
+    Both forms have to work: docker-compose and shell exports naturally produce
+    the comma form, while existing deployments and pydantic's own documentation
+    use the JSON form.
+    """
+    if not isinstance(value, str):
+        return value
+    stripped = value.strip()
+    if not stripped:
+        return []
+    if stripped.startswith("["):
+        try:
+            return json.loads(stripped)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"Value looks like a JSON array but is invalid: {error}") from error
+    return [item.strip() for item in stripped.split(",") if item.strip()]
 
 
 CsvList = Annotated[list[str], BeforeValidator(_split_csv)]
+
+#: Fields that accept a plain comma-separated environment value.
+CSV_FIELDS = frozenset({"cors_origins", "trusted_hosts"})
+
+
+class CsvAwareEnvSource(EnvSettingsSource):
+    """Env source that hands CSV fields to the validator as a raw string.
+
+    pydantic-settings JSON-decodes any "complex" field (here ``list[str]``)
+    *before* validators run, so ``CORS_ORIGINS=http://localhost:8080`` used to
+    raise ``SettingsError`` long before :func:`_split_csv` could see it — which
+    meant the application could not start under its own docker-compose file.
+    Marking these fields as non-complex lets the ``BeforeValidator`` do the
+    splitting, while a JSON list value still works because ``_split_csv``
+    passes anything starting with ``[`` straight through.
+    """
+
+    def prepare_field_value(
+        self, field_name: str, field: FieldInfo, value: Any, value_is_complex: bool
+    ) -> Any:
+        if field_name in CSV_FIELDS:
+            # Return the raw string untouched: the base implementation decides
+            # on its own that a list field is "complex" and JSON-decodes it,
+            # so the `value_is_complex` flag alone is not enough to opt out.
+            return value
+        return super().prepare_field_value(field_name, field, value, value_is_complex)
+
+
+class CsvAwareDotEnvSource(DotEnvSettingsSource):
+    """Same exemption for values coming from a ``.env`` file."""
+
+    def prepare_field_value(
+        self, field_name: str, field: FieldInfo, value: Any, value_is_complex: bool
+    ) -> Any:
+        if field_name in CSV_FIELDS:
+            # Return the raw string untouched: the base implementation decides
+            # on its own that a list field is "complex" and JSON-decodes it,
+            # so the `value_is_complex` flag alone is not enough to opt out.
+            return value
+        return super().prepare_field_value(field_name, field, value, value_is_complex)
 
 
 class Settings(BaseSettings):
@@ -117,6 +168,27 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------ privacy
     redact_pii_in_reports: bool = True
     temp_dir: str | None = None
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,  # noqa: ARG003 - replaced below
+        dotenv_settings: PydanticBaseSettingsSource,  # noqa: ARG003 - replaced below
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        """Swap in the sources that leave CSV fields undecoded.
+
+        ``env_settings`` and ``dotenv_settings`` are deliberately discarded:
+        the CSV-aware subclasses take their place.
+        """
+        return (
+            init_settings,
+            CsvAwareEnvSource(settings_cls),
+            CsvAwareDotEnvSource(settings_cls),
+            file_secret_settings,
+        )
 
     @field_validator("cors_origins")
     @classmethod
