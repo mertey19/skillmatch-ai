@@ -9,6 +9,8 @@ English | [Türkçe](README.tr.md)
 > opaque cosine similarity.
 
 <p align="left">
+  <a href="https://github.com/mertey19/skillmatch-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mertey19/skillmatch-ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/mertey19/skillmatch-ai/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/mertey19/skillmatch-ai?display_name=tag"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white">
@@ -452,6 +454,25 @@ On the same dataset the lexical fallback yields MAE 18.34, macro-F1 0.38 and a
 
 Honest limitations and the per-class breakdown:
 [`evaluation/README.md`](evaluation/README.md).
+
+---
+
+## Verification
+
+Every claim in this README is produced by a check that runs in CI on every push
+([workflow](.github/workflows/ci.yml)). The badge above reflects `main`.
+
+| Check | Result |
+|---|---|
+| Backend tests | 912 passing, 95% coverage (`--cov-fail-under=80` enforced) |
+| Backend lint / format | Ruff clean |
+| Backend types | `mypy --strict`, 79 files, clean |
+| Frontend tests | 58 passing (Vitest + React Testing Library) |
+| Frontend lint / types | ESLint clean, `tsc -b` clean |
+| Frontend build | Vite production build succeeds |
+| Docker | Both images build; backend image passes a container healthcheck smoke test |
+| End-to-end | 14 Playwright scenarios (7 desktop + 7 mobile) against the full Dockerised stack |
+| Evaluation | 32 labelled pairs through the real pipeline — see [evaluation](#evaluation) |
 
 ---
 
