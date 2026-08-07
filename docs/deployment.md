@@ -85,7 +85,7 @@ server {
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto https;
 
         proxy_connect_timeout 10s;
@@ -95,7 +95,7 @@ server {
 }
 ```
 
-The edge proxy should overwrite incoming `X-Forwarded-*` headers, not append to values supplied by the client.
+The edge proxy should overwrite incoming `X-Forwarded-*` headers, not append to values supplied by the client. The examples use `$remote_addr` deliberately for `X-Forwarded-For`; if you chain trusted proxies, overwrite the header at the edge from the client-facing address instead of using `$proxy_add_x_forwarded_for`, which can preserve a client-supplied value.
 
 ## Rate limiting
 
@@ -112,7 +112,7 @@ location = /api/v1/analyses {
     proxy_pass http://backend:8000;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
