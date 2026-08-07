@@ -81,9 +81,13 @@ First public release.
 
 **Quality**
 
-- 898 backend tests, 95% coverage; Ruff and `mypy --strict` clean.
+- 912 backend tests, 95% coverage; Ruff and `mypy --strict` clean.
 - 58 frontend component tests; ESLint and `tsc` clean.
-- 14 Playwright end-to-end scenarios (desktop and mobile) against a real stack.
+- 14 Playwright end-to-end scenarios (desktop and mobile) against the full
+  Dockerised stack, run in CI.
+- Regression tests for environment parsing, added after CI caught that the
+  application could not boot with the `CORS_ORIGINS` value its own
+  `docker-compose.yml` sets.
 - 32-pair labelled synthetic evaluation dataset and a script that computes MAE,
   Spearman ρ, accuracy, macro-F1, a confusion matrix, the score distribution and
   skill-extraction precision/recall. With the transformer backend: MAE 8.50,

@@ -9,6 +9,8 @@ Açıklanabilir, çok dilli ve gizlilik öncelikli CV–iş ilanı eşleştirme 
 > önerileri üretir. Anahtar kelime saymaz, tek bir kosinüs benzerliği göstermez.
 
 <p align="left">
+  <a href="https://github.com/mertey19/skillmatch-ai/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mertey19/skillmatch-ai/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/mertey19/skillmatch-ai/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/mertey19/skillmatch-ai?display_name=tag"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
@@ -453,6 +455,26 @@ Sıralama korunur (ρ = 0.94) ama mutlak kalibrasyon çöker — sonucun
 
 Dürüst sınırlamalar ve sınıf bazında kırılım:
 [`evaluation/README.md`](evaluation/README.md).
+
+---
+
+## Doğrulama
+
+Bu README'deki her iddia, her push'ta CI'da çalışan bir kontrol tarafından
+üretiliyor ([workflow](.github/workflows/ci.yml)). Yukarıdaki rozet `main`
+dalını gösterir.
+
+| Kontrol | Sonuç |
+|---|---|
+| Backend testleri | 912 geçiyor, %95 kapsam (`--cov-fail-under=80` zorunlu) |
+| Backend lint / format | Ruff temiz |
+| Backend tipleri | `mypy --strict`, 79 dosya, temiz |
+| Frontend testleri | 58 geçiyor (Vitest + React Testing Library) |
+| Frontend lint / tipler | ESLint temiz, `tsc -b` temiz |
+| Frontend build | Vite üretim build'i başarılı |
+| Docker | İki imaj da build oluyor; backend imajı konteyner healthcheck duman testini geçiyor |
+| Uçtan uca | Tam Docker yığınına karşı 14 Playwright senaryosu (7 masaüstü + 7 mobil) |
+| Değerlendirme | 32 etiketli çift gerçek boru hattından — [değerlendirme](#değerlendirme) |
 
 ---
 
